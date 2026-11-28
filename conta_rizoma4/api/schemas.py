@@ -31,6 +31,7 @@ class LineaOut(BaseModel):
 class AsientoOut(BaseModel):
     indice: int
     caso_id: Optional[str] = None
+    documento_ref: Optional[str] = None
     fecha: date
     concepto: str
     lineas: list[LineaOut]

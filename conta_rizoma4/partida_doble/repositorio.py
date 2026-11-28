@@ -48,7 +48,7 @@ class RepositorioAsiento:
         with self._conn() as conn:
             with conn.cursor() as cur:
                 cur.execute(
-                    "SELECT indice, caso_id, fecha, concepto, hash_previo, hash, metadatos "
+                    "SELECT indice, caso_id, documento_ref, fecha, concepto, hash_previo, hash, metadatos "
                     "FROM asiento_contable "
                     "WHERE empresa_id = %s AND indice = %s",
                     (self._empresa_id, indice),
