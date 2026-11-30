@@ -16,6 +16,18 @@ rizoma4. rizoma4 consume la API de conta (Fase 4a).
 - La consolidación normativa completa sigue aplazada en `COLA_ESPERA_2.md`; las capacidades avanzadas de inmovilizado/existencias existen en el código heredado y tienen 57 pruebas que pasan, pero no están activadas ni integradas en el núcleo.
 - No hay una cifra de cobertura integral acreditada: la suite completa en este entorno terminó con 47 fallos y 91 errores. Las suites focales de dominio (138) y actos avanzados (57) sí pasaron; ejecuta las relevantes para el alcance que vayas a modificar.
 
+## Matiz de funcionalidades (2026-11-30)
+
+Matices sobre el estado de 2026-11-26, con evidencia en `git log`:
+
+- **Integración con attestia (visado)**: el visado de asientos invoca attestia y devuelve `firma_hex`; integración profunda conta-rizoma4 ↔ attestia (`19b822f`, `dc86d23`, `3f6cc4b`).
+- **Configuración admin/usuario**: router `config` con endpoints de visado admin/user y formulario web (`bb180b1`, `c8c461e`); loader `config_json` en `main` (`30d2072`).
+- **Datos sintéticos**: apertura de ejercicio para constructora (`30ac0bc`).
+- **Contrato de asiento**: `documento_ref` expuesto en `AsientoOut` y `RepositorioAsiento.obtener` (`9eab83c`).
+- **Cliente RIZOMA4**: catálogo de casos y asociación empresa↔caso (Bloque 1, `CHANGELOG.md` 2026-11-18).
+
+La finalidad no cambia: contabilidad doctrinal sobre el PGC español, cada asiento trazado a un párrafo del PGC, como cliente del kernel epistémico rizoma4. El estado de producción sigue limitado (API heredada no habilitada para producción; brechas en `PLAN_CIERRE_BRECHAS.md` y `COLA_ESPERA.md`).
+
 ## Instalación
 
     cd ~/MyProyecto/rizoma4 && pip install -e .
