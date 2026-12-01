@@ -331,17 +331,19 @@ def visar(
             actor_id = usuario.get("sub") or usuario.get("usuario_id")
             if actor_id == row[1]:
                 raise HTTPException(status_code=409, detail="El creador no puede visar su propio asiento")
-            try:
-                from ...integracion.attestia_client import AttestiaClient
-                firma = AttestiaClient().firmar(f"asiento:{target_empresa}:{indice}:{actor_id}")
-                firma_hex = firma.get("firma_hex")
-            except Exception:
-                firma_hex = None
+            from ...integracion.attestia_client import AttestiaClient
+            firma = AttestiaClient().firmar(f"asiento:{target_empresa}:{indice}:{actor_id}")
+            firma_hex = firma.get("firma_hex")
+            if not firma_hex:
+                raise HTTPException(
+                    status_code=503,
+                    detail="attestia no disponible: imposible habilitar el asiento",
+                )
             cur.execute(
                 "UPDATE asiento_contable SET estado = 'VISADO', "
-                "operario_visador = %s "
+                "operario_visador = %s, firma_hex = %s "
                 "WHERE empresa_id = %s AND indice = %s AND estado = 'BORRADOR'",
-                (actor_id, target_empresa, indice),
+                (actor_id, firma_hex, target_empresa, indice),
             )
         conn.commit()
     return {"ok": True, "estado": "VISADO", "firma_hex": firma_hex}

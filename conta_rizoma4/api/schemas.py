@@ -38,6 +38,10 @@ class AsientoOut(BaseModel):
     hash_previo: str
     hash: str
     metadatos: dict = Field(default_factory=dict)
+    # Habilitacion de attestia: firma criptografica que acredita que el asiento
+    # fue visado y habilitado para ser proporcionado a rizoma4 u otras apps.
+    firma_hex: Optional[str] = None
+    operario_visador: Optional[str] = None
 
 
 class AsientoIn(BaseModel):
