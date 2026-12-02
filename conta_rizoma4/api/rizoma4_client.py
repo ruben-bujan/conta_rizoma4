@@ -20,7 +20,7 @@ _RIZOMA4_CLIENT_DIR = os.environ.get("RIZOMA4_CLIENT_DIR")
 if not _RIZOMA4_CLIENT_DIR:
     _candidates = [
         os.path.abspath(
-            os.path.join(os.path.dirname(__file__), os.pardir, os.pardir, os.pardir, os.pardir, "rizoma4")
+            os.path.join(os.path.dirname(__file__), os.pardir, os.pardir, os.pardir, "rizoma4")
         ),
         "/app/rizoma4",
     ]
