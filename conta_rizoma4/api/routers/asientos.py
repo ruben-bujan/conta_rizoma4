@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 from datetime import date
+import inspect
 from typing import Optional
 
 from fastapi import APIRouter, HTTPException, Query, Depends
@@ -189,7 +190,7 @@ def crear_asiento(
     from ...operativo.asiento import GENESIS
     hash_previo = ultimo_data["hash"] if ultimo_data else GENESIS
 
-    # 3. Crear acto
+    # 3. Crear acto — filtrar parámetros a los que acepta la firma del acto
     params = dict(entrada.parametros)
     params.update({
         "indice": indice,
@@ -198,9 +199,15 @@ def crear_asiento(
         "concepto": entrada.concepto,
     })
     try:
-        acto = fn(**params, creado_por=entrada.creado_por)
+        sig = inspect.signature(fn)
+        aceptados = set(sig.parameters.keys())
+        kwargs = {k: v for k, v in params.items() if k in aceptados}
+        kwargs["creado_por"] = entrada.creado_por
+        acto = fn(**kwargs)
     except TypeError:
-        acto = fn(**params)
+        # Fallback: reintentar sin creado_por (actos antiguos sin ese parámetro)
+        kwargs_sin_creado = {k: v for k, v in params.items() if k in aceptados}
+        acto = fn(**kwargs_sin_creado)
     except ValueError as e:
         raise HTTPException(status_code=400, detail=str(e))
 

@@ -1,0 +1,5875 @@
+[
+  {
+    "IdRegAsientoDiario": "22",
+    "NºAsiento": "22",
+    "FechaAsientoDiario": "01/02/09 00:00:00",
+    "Concepto": "Fra. 500/290034 Grupisa",
+    "DocsRef": "22"
+  },
+  {
+    "IdRegAsientoDiario": "49",
+    "NºAsiento": "49",
+    "FechaAsientoDiario": "02/10/09 00:00:00",
+    "Concepto": "Regularizacion",
+    "DocsRef": "49"
+  },
+  {
+    "IdRegAsientoDiario": "214",
+    "NºAsiento": "214",
+    "FechaAsientoDiario": "04/15/09 11:55:12",
+    "Concepto": "Financieros aplazamiento deuda Control 7",
+    "DocsRef": "214"
+  },
+  {
+    "IdRegAsientoDiario": "1225",
+    "NºAsiento": "1215",
+    "FechaAsientoDiario": "06/29/10 17:51:14",
+    "Concepto": "Fra. Comision OIE CajaMadrid",
+    "DocsRef": "1225"
+  },
+  {
+    "IdRegAsientoDiario": "1292",
+    "NºAsiento": "1292",
+    "FechaAsientoDiario": "07/21/10 12:20:40",
+    "Concepto": "Pago aval Bgalicia",
+    "DocsRef": "1292"
+  },
+  {
+    "IdRegAsientoDiario": "1303",
+    "NºAsiento": "1303",
+    "FechaAsientoDiario": "07/27/10 10:18:05",
+    "Concepto": "Fra. Fro20103669547 Correos",
+    "DocsRef": "1303"
+  },
+  {
+    "IdRegAsientoDiario": "1304",
+    "NºAsiento": "1304",
+    "FechaAsientoDiario": "07/27/10 10:19:55",
+    "Concepto": "Fra. Fro20103669546 Correos",
+    "DocsRef": "1304"
+  },
+  {
+    "IdRegAsientoDiario": "1305",
+    "NºAsiento": "1305",
+    "FechaAsientoDiario": "07/27/10 10:22:09",
+    "Concepto": "Fra. 10_10 emitida Certificacion 13  DCEE",
+    "DocsRef": "1305"
+  },
+  {
+    "IdRegAsientoDiario": "1306",
+    "NºAsiento": "1306",
+    "FechaAsientoDiario": "07/27/10 10:24:38",
+    "Concepto": "Fra. 034617/D/10/003196 Repsol",
+    "DocsRef": "1306"
+  },
+  {
+    "IdRegAsientoDiario": "1287",
+    "NºAsiento": "1287",
+    "FechaAsientoDiario": "07/14/10 17:33:04",
+    "Concepto": "Recibo 11 Prestamo CajaMadrid",
+    "DocsRef": "1287"
+  },
+  {
+    "IdRegAsientoDiario": "1243",
+    "NºAsiento": "1232",
+    "FechaAsientoDiario": "07/05/10 09:29:48",
+    "Concepto": "Fra. 28-G084-274546 Movistar",
+    "DocsRef": "1243"
+  },
+  {
+    "IdRegAsientoDiario": "1568",
+    "NºAsiento": "1567",
+    "FechaAsientoDiario": "01/17/11 19:49:22",
+    "Concepto": "Regularizacion IVA pagado Liq 1T 2009",
+    "DocsRef": "1568"
+  },
+  {
+    "IdRegAsientoDiario": "1244",
+    "NºAsiento": "1233",
+    "FechaAsientoDiario": "07/05/10 09:33:13",
+    "Concepto": "Fra. 10/0140/V Valle (Almendral)",
+    "DocsRef": "1244"
+  },
+  {
+    "IdRegAsientoDiario": "1245",
+    "NºAsiento": "1234",
+    "FechaAsientoDiario": "07/05/10 09:36:40",
+    "Concepto": "Fra. 01/1017272 Poly-Klyn",
+    "DocsRef": "1245"
+  },
+  {
+    "IdRegAsientoDiario": "1246",
+    "NºAsiento": "1235",
+    "FechaAsientoDiario": "07/05/10 09:40:41",
+    "Concepto": "Fra. ZA/200381 Trade",
+    "DocsRef": "1246"
+  },
+  {
+    "IdRegAsientoDiario": "1247",
+    "NºAsiento": "1236",
+    "FechaAsientoDiario": "07/05/10 09:44:02",
+    "Concepto": "Fra. 10 100649 Imtex",
+    "DocsRef": "1247"
+  },
+  {
+    "IdRegAsientoDiario": "1248",
+    "NºAsiento": "1237",
+    "FechaAsientoDiario": "07/05/10 09:46:51",
+    "Concepto": "Fra. 230/10 STK (M-607)",
+    "DocsRef": "1248"
+  },
+  {
+    "IdRegAsientoDiario": "1249",
+    "NºAsiento": "1238",
+    "FechaAsientoDiario": "07/05/10 09:54:16",
+    "Concepto": "Fra. 146/2010 Track (M-607)",
+    "DocsRef": "1249"
+  },
+  {
+    "IdRegAsientoDiario": "1240",
+    "NºAsiento": "1229",
+    "FechaAsientoDiario": "07/02/10 11:29:58",
+    "Concepto": "Presentacion cuentas RMM",
+    "DocsRef": "1240"
+  },
+  {
+    "IdRegAsientoDiario": "1252",
+    "NºAsiento": "1241",
+    "FechaAsientoDiario": "07/12/10 10:38:56",
+    "Concepto": "Fra. A00032444 MRW",
+    "DocsRef": "1252"
+  },
+  {
+    "IdRegAsientoDiario": "1238",
+    "NºAsiento": "1227",
+    "FechaAsientoDiario": "07/01/10 17:33:12",
+    "Concepto": "Fra. 14_10 emitida Cima",
+    "DocsRef": "1238"
+  },
+  {
+    "IdRegAsientoDiario": "1239",
+    "NºAsiento": "1228",
+    "FechaAsientoDiario": "07/02/10 11:26:15",
+    "Concepto": "Presentacion libros RMM",
+    "DocsRef": "1239"
+  },
+  {
+    "IdRegAsientoDiario": "1254",
+    "NºAsiento": "1243",
+    "FechaAsientoDiario": "07/12/10 10:52:11",
+    "Concepto": "Fra. Fro20103383704 Correos",
+    "DocsRef": "1254"
+  },
+  {
+    "IdRegAsientoDiario": "1255",
+    "NºAsiento": "1244",
+    "FechaAsientoDiario": "07/12/10 10:53:40",
+    "Concepto": "Fra. Fro20103383705 Correos",
+    "DocsRef": "1255"
+  },
+  {
+    "IdRegAsientoDiario": "1256",
+    "NºAsiento": "1245",
+    "FechaAsientoDiario": "07/12/10 10:55:48",
+    "Concepto": "Fra. Junio10 Credito Y Caucion",
+    "DocsRef": "1256"
+  },
+  {
+    "IdRegAsientoDiario": "1257",
+    "NºAsiento": "1257",
+    "FechaAsientoDiario": "07/12/10 11:00:46",
+    "Concepto": "Fra. A-74 Taller Mecanico",
+    "DocsRef": "1257"
+  },
+  {
+    "IdRegAsientoDiario": "1258",
+    "NºAsiento": "1258",
+    "FechaAsientoDiario": "07/12/10 11:06:09",
+    "Concepto": "Fra. 14 Dionisio e Hijo Excavaciones",
+    "DocsRef": "1258"
+  },
+  {
+    "IdRegAsientoDiario": "1259",
+    "NºAsiento": "1259",
+    "FechaAsientoDiario": "07/12/10 11:09:08",
+    "Concepto": "Fra. 10/106 Aridos Blobasa",
+    "DocsRef": "1259"
+  },
+  {
+    "IdRegAsientoDiario": "1261",
+    "NºAsiento": "1261",
+    "FechaAsientoDiario": "07/12/10 11:20:02",
+    "Concepto": "Fra. 59 Nevers",
+    "DocsRef": "1261"
+  },
+  {
+    "IdRegAsientoDiario": "1307",
+    "NºAsiento": "1307",
+    "FechaAsientoDiario": "07/29/10 16:55:48",
+    "Concepto": "Fra. R7 Aridos y Excavaciones 2008 (Almendral)",
+    "DocsRef": "1307"
+  },
+  {
+    "IdRegAsientoDiario": "1262",
+    "NºAsiento": "1262",
+    "FechaAsientoDiario": "07/12/10 11:22:36",
+    "Concepto": "Fra. 58 Nevers",
+    "DocsRef": "1262"
+  },
+  {
+    "IdRegAsientoDiario": "1282",
+    "NºAsiento": "1282",
+    "FechaAsientoDiario": "07/13/10 11:41:54",
+    "Concepto": "Cancelacion cuenta Caja Segovia",
+    "DocsRef": "1282"
+  },
+  {
+    "IdRegAsientoDiario": "1332",
+    "NºAsiento": "1332",
+    "FechaAsientoDiario": "08/05/10 10:05:24",
+    "Concepto": "Fra. 034460/D/10/002938 Repsol",
+    "DocsRef": "1332"
+  },
+  {
+    "IdRegAsientoDiario": "1300",
+    "NºAsiento": "1300",
+    "FechaAsientoDiario": "07/22/10 11:36:25",
+    "Concepto": "Pago intereses costas Maquinza",
+    "DocsRef": "1300"
+  },
+  {
+    "IdRegAsientoDiario": "1269",
+    "NºAsiento": "1269",
+    "FechaAsientoDiario": "07/13/10 09:35:11",
+    "Concepto": "Fra. 8 Solorio",
+    "DocsRef": "1269"
+  },
+  {
+    "IdRegAsientoDiario": "1251",
+    "NºAsiento": "1240",
+    "FechaAsientoDiario": "07/12/10 10:28:56",
+    "Concepto": "Pago cuotas SS Mayo",
+    "DocsRef": "1251"
+  },
+  {
+    "IdRegAsientoDiario": "1263",
+    "NºAsiento": "1263",
+    "FechaAsientoDiario": "07/12/10 11:36:19",
+    "Concepto": "Fra. 42296 Restaurante Las Mayas",
+    "DocsRef": "1263"
+  },
+  {
+    "IdRegAsientoDiario": "1270",
+    "NºAsiento": "1270",
+    "FechaAsientoDiario": "07/13/10 09:38:04",
+    "Concepto": "Fra. 10 Solorio",
+    "DocsRef": "1270"
+  },
+  {
+    "IdRegAsientoDiario": "1264",
+    "NºAsiento": "1264",
+    "FechaAsientoDiario": "07/12/10 11:38:01",
+    "Concepto": "Fra. 2901/0002 Restaurante El Cristo",
+    "DocsRef": "1264"
+  },
+  {
+    "IdRegAsientoDiario": "1265",
+    "NºAsiento": "1265",
+    "FechaAsientoDiario": "07/12/10 11:42:15",
+    "Concepto": "Fra. F. Almendral",
+    "DocsRef": "1265"
+  },
+  {
+    "IdRegAsientoDiario": "1266",
+    "NºAsiento": "1266",
+    "FechaAsientoDiario": "07/12/10 11:43:21",
+    "Concepto": "Fra. 1483 Repsol",
+    "DocsRef": "1266"
+  },
+  {
+    "IdRegAsientoDiario": "1272",
+    "NºAsiento": "1272",
+    "FechaAsientoDiario": "07/13/10 09:50:04",
+    "Concepto": "Fra. 87 Puntomira",
+    "DocsRef": "1272"
+  },
+  {
+    "IdRegAsientoDiario": "1273",
+    "NºAsiento": "1273",
+    "FechaAsientoDiario": "07/13/10 09:52:22",
+    "Concepto": "Fra. 88 Puntomira",
+    "DocsRef": "1273"
+  },
+  {
+    "IdRegAsientoDiario": "1274",
+    "NºAsiento": "1274",
+    "FechaAsientoDiario": "07/13/10 10:19:00",
+    "Concepto": "Fra. 2908-12000-5328 Repsol",
+    "DocsRef": "1274"
+  },
+  {
+    "IdRegAsientoDiario": "1355",
+    "NºAsiento": "1355",
+    "FechaAsientoDiario": "08/11/10 16:42:29",
+    "Concepto": "Fra. 28-H084-306896 Movistar",
+    "DocsRef": "1355"
+  },
+  {
+    "IdRegAsientoDiario": "1356",
+    "NºAsiento": "1356",
+    "FechaAsientoDiario": "08/11/10 16:44:16",
+    "Concepto": "Fra. 28-H084-306895 Movistar",
+    "DocsRef": "1356"
+  },
+  {
+    "IdRegAsientoDiario": "1268",
+    "NºAsiento": "1268",
+    "FechaAsientoDiario": "07/13/10 09:31:42",
+    "Concepto": "Fra. 104392440 CY II",
+    "DocsRef": "1268"
+  },
+  {
+    "IdRegAsientoDiario": "1275",
+    "NºAsiento": "1275",
+    "FechaAsientoDiario": "07/13/10 10:21:40",
+    "Concepto": "Fra. 113539-113713 Gesa",
+    "DocsRef": "1275"
+  },
+  {
+    "IdRegAsientoDiario": "1276",
+    "NºAsiento": "1276",
+    "FechaAsientoDiario": "07/13/10 10:26:12",
+    "Concepto": "Fra. 10 Rte La Mina",
+    "DocsRef": "1276"
+  },
+  {
+    "IdRegAsientoDiario": "1277",
+    "NºAsiento": "1277",
+    "FechaAsientoDiario": "07/13/10 10:28:37",
+    "Concepto": "Fra. 4706 Vait",
+    "DocsRef": "1277"
+  },
+  {
+    "IdRegAsientoDiario": "1278",
+    "NºAsiento": "1278",
+    "FechaAsientoDiario": "07/13/10 10:30:44",
+    "Concepto": "Fra. 306 Emyfa",
+    "DocsRef": "1278"
+  },
+  {
+    "IdRegAsientoDiario": "1294",
+    "NºAsiento": "1294",
+    "FechaAsientoDiario": "07/21/10 17:40:31",
+    "Concepto": "Fra. 0502/10 Serinco",
+    "DocsRef": "1294"
+  },
+  {
+    "IdRegAsientoDiario": "1295",
+    "NºAsiento": "1295",
+    "FechaAsientoDiario": "07/21/10 17:43:49",
+    "Concepto": "Fra. 454 Medios",
+    "DocsRef": "1295"
+  },
+  {
+    "IdRegAsientoDiario": "1296",
+    "NºAsiento": "1296",
+    "FechaAsientoDiario": "07/21/10 17:47:05",
+    "Concepto": "Fra. 10-221  Metalesa",
+    "DocsRef": "1296"
+  },
+  {
+    "IdRegAsientoDiario": "1297",
+    "NºAsiento": "1297",
+    "FechaAsientoDiario": "07/21/10 17:51:23",
+    "Concepto": "Fra. 20100715010366851 Iberdrola",
+    "DocsRef": "1297"
+  },
+  {
+    "IdRegAsientoDiario": "1298",
+    "NºAsiento": "1298",
+    "FechaAsientoDiario": "07/21/10 17:54:52",
+    "Concepto": "Fra. 03100710039973 UnionFenosa",
+    "DocsRef": "1298"
+  },
+  {
+    "IdRegAsientoDiario": "1289",
+    "NºAsiento": "1289",
+    "FechaAsientoDiario": "07/19/10 16:11:30",
+    "Concepto": "Pago Tasa Certificacion 11 Almendral",
+    "DocsRef": "1289"
+  },
+  {
+    "IdRegAsientoDiario": "1293",
+    "NºAsiento": "1293",
+    "FechaAsientoDiario": "07/21/10 16:57:47",
+    "Concepto": "Fra. AB01 (175/M) (Almendral)",
+    "DocsRef": "1293"
+  },
+  {
+    "IdRegAsientoDiario": "1286",
+    "NºAsiento": "1286",
+    "FechaAsientoDiario": "07/14/10 17:30:24",
+    "Concepto": "Recibo 13 Prestamo 11522192/92 (ICO)",
+    "DocsRef": "1286"
+  },
+  {
+    "IdRegAsientoDiario": "1299",
+    "NºAsiento": "1299",
+    "FechaAsientoDiario": "07/21/10 17:58:56",
+    "Concepto": "Fra. 20100389 Bommesa",
+    "DocsRef": "1299"
+  },
+  {
+    "IdRegAsientoDiario": "1161",
+    "NºAsiento": "1152",
+    "FechaAsientoDiario": "06/09/10 12:08:35",
+    "Concepto": "Aval 026231 BancoPopular",
+    "DocsRef": "1161"
+  },
+  {
+    "IdRegAsientoDiario": "1279",
+    "NºAsiento": "1279",
+    "FechaAsientoDiario": "07/13/10 11:25:32",
+    "Concepto": "Pago gastos Rafael M-607",
+    "DocsRef": "1279"
+  },
+  {
+    "IdRegAsientoDiario": "1288",
+    "NºAsiento": "1288",
+    "FechaAsientoDiario": "07/15/10 16:45:29",
+    "Concepto": "Pago contribucion Toledo",
+    "DocsRef": "1288"
+  },
+  {
+    "IdRegAsientoDiario": "1290",
+    "NºAsiento": "1290",
+    "FechaAsientoDiario": "07/19/10 16:21:01",
+    "Concepto": "Liquidacion IVA 2T 2010",
+    "DocsRef": "1290"
+  },
+  {
+    "IdRegAsientoDiario": "1291",
+    "NºAsiento": "1291",
+    "FechaAsientoDiario": "07/19/10 16:24:33",
+    "Concepto": "Liquidacion IRPF 2T 2010",
+    "DocsRef": "1291"
+  },
+  {
+    "IdRegAsientoDiario": "604",
+    "NºAsiento": "597",
+    "FechaAsientoDiario": "10/23/09 11:44:31",
+    "Concepto": "Anticipo Nevers",
+    "DocsRef": "604"
+  },
+  {
+    "IdRegAsientoDiario": "1241",
+    "NºAsiento": "1230",
+    "FechaAsientoDiario": "07/02/10 16:17:20",
+    "Concepto": "Fra. 32268810P0012775 Aqualia",
+    "DocsRef": "1241"
+  },
+  {
+    "IdRegAsientoDiario": "835",
+    "NºAsiento": "828",
+    "FechaAsientoDiario": "01/26/10 19:27:40",
+    "Concepto": "Pago anuncio periodico Ima2000",
+    "DocsRef": "835"
+  },
+  {
+    "IdRegAsientoDiario": "853",
+    "NºAsiento": "846",
+    "FechaAsientoDiario": "02/03/10 10:37:52",
+    "Concepto": "Acuerdo pago Aragon Oil",
+    "DocsRef": "853"
+  },
+  {
+    "IdRegAsientoDiario": "996",
+    "NºAsiento": "988",
+    "FechaAsientoDiario": "04/05/10 17:29:39",
+    "Concepto": "Pago Ima2000 efectos vto marzo",
+    "DocsRef": "996"
+  },
+  {
+    "IdRegAsientoDiario": "1043",
+    "NºAsiento": "1034",
+    "FechaAsientoDiario": "04/29/10 19:18:32",
+    "Concepto": "Pago anuncio Boletin M-607",
+    "DocsRef": "1043"
+  },
+  {
+    "IdRegAsientoDiario": "1066",
+    "NºAsiento": "1057",
+    "FechaAsientoDiario": "05/05/10 10:10:58",
+    "Concepto": "Recibo 11 Prestamo 11522192/92 (ICO)",
+    "DocsRef": "1066"
+  },
+  {
+    "IdRegAsientoDiario": "1067",
+    "NºAsiento": "1058",
+    "FechaAsientoDiario": "05/05/10 10:12:07",
+    "Concepto": "Recibo 9 Prestamo CajaMadrid",
+    "DocsRef": "1067"
+  },
+  {
+    "IdRegAsientoDiario": "1068",
+    "NºAsiento": "1059",
+    "FechaAsientoDiario": "05/05/10 18:01:18",
+    "Concepto": "Traspaso saldo cuenta",
+    "DocsRef": "1068"
+  },
+  {
+    "IdRegAsientoDiario": "1165",
+    "NºAsiento": "1156",
+    "FechaAsientoDiario": "06/09/10 18:59:09",
+    "Concepto": "Pago aval Maquinza",
+    "DocsRef": "1165"
+  },
+  {
+    "IdRegAsientoDiario": "1166",
+    "NºAsiento": "1157",
+    "FechaAsientoDiario": "06/09/10 19:10:01",
+    "Concepto": "Recibo 12 Prestamo 11522192/92 (ICO)",
+    "DocsRef": "1166"
+  },
+  {
+    "IdRegAsientoDiario": "1167",
+    "NºAsiento": "1158",
+    "FechaAsientoDiario": "06/09/10 19:11:57",
+    "Concepto": "Recibo 10 Prestamo CajaMadrid",
+    "DocsRef": "1167"
+  },
+  {
+    "IdRegAsientoDiario": "1175",
+    "NºAsiento": "1165",
+    "FechaAsientoDiario": "06/11/10 10:16:11",
+    "Concepto": "Cobro Cima",
+    "DocsRef": "1175"
+  },
+  {
+    "IdRegAsientoDiario": "1242",
+    "NºAsiento": "1231",
+    "FechaAsientoDiario": "07/05/10 09:26:34",
+    "Concepto": "Fra. 28-G084-274545 Movistar",
+    "DocsRef": "1242"
+  },
+  {
+    "IdRegAsientoDiario": "1250",
+    "NºAsiento": "1239",
+    "FechaAsientoDiario": "07/12/10 09:51:35",
+    "Concepto": "Fra. 1754-2882-2909 Repsol",
+    "DocsRef": "1250"
+  },
+  {
+    "IdRegAsientoDiario": "1253",
+    "NºAsiento": "1242",
+    "FechaAsientoDiario": "07/12/10 10:43:20",
+    "Concepto": "Fra. A09/002180 Proteccion",
+    "DocsRef": "1253"
+  },
+  {
+    "IdRegAsientoDiario": "1260",
+    "NºAsiento": "1260",
+    "FechaAsientoDiario": "07/12/10 11:11:52",
+    "Concepto": "Fra. 01-03 Juan Megias Nuñez",
+    "DocsRef": "1260"
+  },
+  {
+    "IdRegAsientoDiario": "1283",
+    "NºAsiento": "1283",
+    "FechaAsientoDiario": "07/14/10 12:08:36",
+    "Concepto": "Fra. TA3N00258383 Telefonica (Almendral)",
+    "DocsRef": "1283"
+  },
+  {
+    "IdRegAsientoDiario": "1284",
+    "NºAsiento": "1284",
+    "FechaAsientoDiario": "07/14/10 12:17:42",
+    "Concepto": "Liquidacion cuenta Santander",
+    "DocsRef": "1284"
+  },
+  {
+    "IdRegAsientoDiario": "1285",
+    "NºAsiento": "1285",
+    "FechaAsientoDiario": "07/14/10 12:20:20",
+    "Concepto": "Fra. 201000000126698 Leasing Molinos",
+    "DocsRef": "1285"
+  },
+  {
+    "IdRegAsientoDiario": "1387",
+    "NºAsiento": "1387",
+    "FechaAsientoDiario": "09/02/10 13:15:34",
+    "Concepto": "Fra. Fro20104132888 Correos",
+    "DocsRef": "1387"
+  },
+  {
+    "IdRegAsientoDiario": "1388",
+    "NºAsiento": "1388",
+    "FechaAsientoDiario": "09/02/10 13:23:54",
+    "Concepto": "Fra. A10/0000412 Asfaltos Los Santos",
+    "DocsRef": "1388"
+  },
+  {
+    "IdRegAsientoDiario": "1323",
+    "NºAsiento": "1323",
+    "FechaAsientoDiario": "08/04/10 09:07:21",
+    "Concepto": "Fra. 184 Excav. Monsalud",
+    "DocsRef": "1323"
+  },
+  {
+    "IdRegAsientoDiario": "1324",
+    "NºAsiento": "1324",
+    "FechaAsientoDiario": "08/04/10 09:09:54",
+    "Concepto": "Fra. 187 Excav. Monsalud",
+    "DocsRef": "1324"
+  },
+  {
+    "IdRegAsientoDiario": "1308",
+    "NºAsiento": "1308",
+    "FechaAsientoDiario": "07/30/10 10:25:10",
+    "Concepto": "Fra. 10 100746 Imtex",
+    "DocsRef": "1308"
+  },
+  {
+    "IdRegAsientoDiario": "1309",
+    "NºAsiento": "1309",
+    "FechaAsientoDiario": "07/30/10 10:32:00",
+    "Concepto": "Fra. 89/10 David Sanau",
+    "DocsRef": "1309"
+  },
+  {
+    "IdRegAsientoDiario": "1310",
+    "NºAsiento": "1310",
+    "FechaAsientoDiario": "07/30/10 10:36:09",
+    "Concepto": "Fra. TA3N10259867 Telefonica (Almendral)",
+    "DocsRef": "1310"
+  },
+  {
+    "IdRegAsientoDiario": "1311",
+    "NºAsiento": "1311",
+    "FechaAsientoDiario": "07/30/10 10:40:04",
+    "Concepto": "Fra. TA3N10247914 Telefonica",
+    "DocsRef": "1311"
+  },
+  {
+    "IdRegAsientoDiario": "1325",
+    "NºAsiento": "1325",
+    "FechaAsientoDiario": "08/04/10 09:14:08",
+    "Concepto": "Fra. 10/0167/V Valle (Almendral)",
+    "DocsRef": "1325"
+  },
+  {
+    "IdRegAsientoDiario": "1313",
+    "NºAsiento": "1313",
+    "FechaAsientoDiario": "07/30/10 11:28:09",
+    "Concepto": "Fra. Varias Campsa",
+    "DocsRef": "1313"
+  },
+  {
+    "IdRegAsientoDiario": "1314",
+    "NºAsiento": "1314",
+    "FechaAsientoDiario": "07/30/10 11:34:45",
+    "Concepto": "Fra. 51971 Vait",
+    "DocsRef": "1314"
+  },
+  {
+    "IdRegAsientoDiario": "1315",
+    "NºAsiento": "1315",
+    "FechaAsientoDiario": "07/30/10 11:39:06",
+    "Concepto": "Fra. T3-H-94133 Zena",
+    "DocsRef": "1315"
+  },
+  {
+    "IdRegAsientoDiario": "1316",
+    "NºAsiento": "1316",
+    "FechaAsientoDiario": "07/30/10 11:42:05",
+    "Concepto": "Fra. 280/1 Emyfa",
+    "DocsRef": "1316"
+  },
+  {
+    "IdRegAsientoDiario": "1317",
+    "NºAsiento": "1317",
+    "FechaAsientoDiario": "07/30/10 11:45:19",
+    "Concepto": "Fra. 8740 Rias Baixas",
+    "DocsRef": "1317"
+  },
+  {
+    "IdRegAsientoDiario": "1318",
+    "NºAsiento": "1318",
+    "FechaAsientoDiario": "07/30/10 11:47:38",
+    "Concepto": "Fra. 5534 Fassgrill",
+    "DocsRef": "1318"
+  },
+  {
+    "IdRegAsientoDiario": "1326",
+    "NºAsiento": "1326",
+    "FechaAsientoDiario": "08/04/10 09:17:16",
+    "Concepto": "Fra. 02-03 Juan Megias Nuñez",
+    "DocsRef": "1326"
+  },
+  {
+    "IdRegAsientoDiario": "1320",
+    "NºAsiento": "1320",
+    "FechaAsientoDiario": "07/30/10 12:03:37",
+    "Concepto": "Fra. 034617/D/10/003040 Repsol",
+    "DocsRef": "1320"
+  },
+  {
+    "IdRegAsientoDiario": "1327",
+    "NºAsiento": "1327",
+    "FechaAsientoDiario": "08/04/10 09:19:30",
+    "Concepto": "Fra. 03-03 Juan Megias Nuñez",
+    "DocsRef": "1327"
+  },
+  {
+    "IdRegAsientoDiario": "1328",
+    "NºAsiento": "1328",
+    "FechaAsientoDiario": "08/04/10 09:21:20",
+    "Concepto": "Fra. 04-03 Juan Megias Nuñez",
+    "DocsRef": "1328"
+  },
+  {
+    "IdRegAsientoDiario": "1329",
+    "NºAsiento": "1329",
+    "FechaAsientoDiario": "08/04/10 09:38:30",
+    "Concepto": "Fra. 2535 Cercados",
+    "DocsRef": "1329"
+  },
+  {
+    "IdRegAsientoDiario": "1350",
+    "NºAsiento": "1350",
+    "FechaAsientoDiario": "08/11/10 14:00:20",
+    "Concepto": "Fra. Comision OIE CajaMadrid",
+    "DocsRef": "1350"
+  },
+  {
+    "IdRegAsientoDiario": "1351",
+    "NºAsiento": "1351",
+    "FechaAsientoDiario": "08/11/10 16:26:27",
+    "Concepto": "Transferencia para gastos",
+    "DocsRef": "1351"
+  },
+  {
+    "IdRegAsientoDiario": "1406",
+    "NºAsiento": "1406",
+    "FechaAsientoDiario": "09/15/10 17:23:56",
+    "Concepto": "Fra. C01296 Pablo Nava",
+    "DocsRef": "1406"
+  },
+  {
+    "IdRegAsientoDiario": "1322",
+    "NºAsiento": "1322",
+    "FechaAsientoDiario": "08/03/10 10:41:08",
+    "Concepto": "Fra. Fro20103778352 Correos",
+    "DocsRef": "1322"
+  },
+  {
+    "IdRegAsientoDiario": "1337",
+    "NºAsiento": "1337",
+    "FechaAsientoDiario": "08/10/10 12:31:03",
+    "Concepto": "Fra. Curri",
+    "DocsRef": "1337"
+  },
+  {
+    "IdRegAsientoDiario": "1338",
+    "NºAsiento": "1338",
+    "FechaAsientoDiario": "08/10/10 12:33:38",
+    "Concepto": "Fra. R. Stigi",
+    "DocsRef": "1338"
+  },
+  {
+    "IdRegAsientoDiario": "1339",
+    "NºAsiento": "1339",
+    "FechaAsientoDiario": "08/10/10 12:40:12",
+    "Concepto": "Fra. 196 Excav. Monsalud",
+    "DocsRef": "1339"
+  },
+  {
+    "IdRegAsientoDiario": "1340",
+    "NºAsiento": "1340",
+    "FechaAsientoDiario": "08/10/10 12:42:59",
+    "Concepto": "Fra. 195 Excav. Monsalud",
+    "DocsRef": "1340"
+  },
+  {
+    "IdRegAsientoDiario": "1408",
+    "NºAsiento": "1408",
+    "FechaAsientoDiario": "09/15/10 17:31:21",
+    "Concepto": "Fra. 257 Fragama",
+    "DocsRef": "1408"
+  },
+  {
+    "IdRegAsientoDiario": "1404",
+    "NºAsiento": "1404",
+    "FechaAsientoDiario": "09/15/10 16:52:46",
+    "Concepto": "Fra. 11_10 emitida Certificacion 1  DGC_CM",
+    "DocsRef": "1404"
+  },
+  {
+    "IdRegAsientoDiario": "1405",
+    "NºAsiento": "1405",
+    "FechaAsientoDiario": "09/15/10 16:55:35",
+    "Concepto": "Fra. 12_10 emitida Certificacion 2  DGC_CM",
+    "DocsRef": "1405"
+  },
+  {
+    "IdRegAsientoDiario": "1407",
+    "NºAsiento": "1407",
+    "FechaAsientoDiario": "09/15/10 17:28:25",
+    "Concepto": "Fra. 271 Fragama",
+    "DocsRef": "1407"
+  },
+  {
+    "IdRegAsientoDiario": "1432",
+    "NºAsiento": "1432",
+    "FechaAsientoDiario": "09/29/10 13:06:17",
+    "Concepto": "Fra. 101017223 ES Terminal de Servicio",
+    "DocsRef": "1432"
+  },
+  {
+    "IdRegAsientoDiario": "1342",
+    "NºAsiento": "1342",
+    "FechaAsientoDiario": "08/10/10 12:47:32",
+    "Concepto": "Fra. 1881 La Toja",
+    "DocsRef": "1342"
+  },
+  {
+    "IdRegAsientoDiario": "1341",
+    "NºAsiento": "1341",
+    "FechaAsientoDiario": "08/10/10 12:44:47",
+    "Concepto": "Fra. 5554 El Meson de Fuencarral",
+    "DocsRef": "1341"
+  },
+  {
+    "IdRegAsientoDiario": "1331",
+    "NºAsiento": "1331",
+    "FechaAsientoDiario": "08/05/10 10:03:43",
+    "Concepto": "Fra. 169/2010 Track (M-607)",
+    "DocsRef": "1331"
+  },
+  {
+    "IdRegAsientoDiario": "1343",
+    "NºAsiento": "1343",
+    "FechaAsientoDiario": "08/10/10 12:49:29",
+    "Concepto": "Fra. 21 Dionisio e Hijo Excavaciones",
+    "DocsRef": "1343"
+  },
+  {
+    "IdRegAsientoDiario": "1344",
+    "NºAsiento": "1344",
+    "FechaAsientoDiario": "08/10/10 12:53:03",
+    "Concepto": "Fra. 233/M (Almendral)",
+    "DocsRef": "1344"
+  },
+  {
+    "IdRegAsientoDiario": "1345",
+    "NºAsiento": "1345",
+    "FechaAsientoDiario": "08/10/10 12:55:55",
+    "Concepto": "Fra. A-98 Taller Mecanico",
+    "DocsRef": "1345"
+  },
+  {
+    "IdRegAsientoDiario": "1352",
+    "NºAsiento": "1352",
+    "FechaAsientoDiario": "08/11/10 16:30:07",
+    "Concepto": "Pago cuotas SS Junio",
+    "DocsRef": "1352"
+  },
+  {
+    "IdRegAsientoDiario": "1353",
+    "NºAsiento": "1353",
+    "FechaAsientoDiario": "08/11/10 16:33:42",
+    "Concepto": "Fra. Julio10 Credito Y Caucion",
+    "DocsRef": "1353"
+  },
+  {
+    "IdRegAsientoDiario": "1354",
+    "NºAsiento": "1354",
+    "FechaAsientoDiario": "08/11/10 16:38:09",
+    "Concepto": "Seguro BP67 Catalana Occidente",
+    "DocsRef": "1354"
+  },
+  {
+    "IdRegAsientoDiario": "1386",
+    "NºAsiento": "1386",
+    "FechaAsientoDiario": "09/02/10 13:11:42",
+    "Concepto": "Fra. 105715424 CY II",
+    "DocsRef": "1386"
+  },
+  {
+    "IdRegAsientoDiario": "1346",
+    "NºAsiento": "1346",
+    "FechaAsientoDiario": "08/10/10 12:59:26",
+    "Concepto": "Nómina Jose Manuel 2010 GIC#InCiv",
+    "DocsRef": "1346"
+  },
+  {
+    "IdRegAsientoDiario": "1347",
+    "NºAsiento": "1347",
+    "FechaAsientoDiario": "08/10/10 13:05:58",
+    "Concepto": "Nómina Rafael Julio2010 GIC#InCiv",
+    "DocsRef": "1347"
+  },
+  {
+    "IdRegAsientoDiario": "1434",
+    "NºAsiento": "1434",
+    "FechaAsientoDiario": "09/29/10 15:58:21",
+    "Concepto": "Fra. TA3N30248910 Telefonica",
+    "DocsRef": "1434"
+  },
+  {
+    "IdRegAsientoDiario": "1359",
+    "NºAsiento": "1359",
+    "FechaAsientoDiario": "08/25/10 18:48:27",
+    "Concepto": "",
+    "DocsRef": "1359"
+  },
+  {
+    "IdRegAsientoDiario": "1435",
+    "NºAsiento": "1435",
+    "FechaAsientoDiario": "09/29/10 16:03:27",
+    "Concepto": "Fra. 20100914010369218 Iberdrola",
+    "DocsRef": "1435"
+  },
+  {
+    "IdRegAsientoDiario": "1360",
+    "NºAsiento": "1360",
+    "FechaAsientoDiario": "08/25/10 18:51:18",
+    "Concepto": "Fra. 14 Solorio",
+    "DocsRef": "1360"
+  },
+  {
+    "IdRegAsientoDiario": "1361",
+    "NºAsiento": "1361",
+    "FechaAsientoDiario": "08/25/10 18:53:42",
+    "Concepto": "Fra. 2010/1369 COPY 5",
+    "DocsRef": "1361"
+  },
+  {
+    "IdRegAsientoDiario": "1362",
+    "NºAsiento": "1362",
+    "FechaAsientoDiario": "08/25/10 18:57:37",
+    "Concepto": "Fra. 225/M (Almendral)",
+    "DocsRef": "1362"
+  },
+  {
+    "IdRegAsientoDiario": "1364",
+    "NºAsiento": "1364",
+    "FechaAsientoDiario": "08/25/10 19:29:18",
+    "Concepto": "Fra. 05-03 Juan Megias Nuñez",
+    "DocsRef": "1364"
+  },
+  {
+    "IdRegAsientoDiario": "1365",
+    "NºAsiento": "1365",
+    "FechaAsientoDiario": "08/25/10 19:34:33",
+    "Concepto": "Fra. 102 Puntomira",
+    "DocsRef": "1365"
+  },
+  {
+    "IdRegAsientoDiario": "1366",
+    "NºAsiento": "1366",
+    "FechaAsientoDiario": "08/25/10 19:36:32",
+    "Concepto": "Fra. 101 Puntomira",
+    "DocsRef": "1366"
+  },
+  {
+    "IdRegAsientoDiario": "1436",
+    "NºAsiento": "1436",
+    "FechaAsientoDiario": "09/29/10 16:06:47",
+    "Concepto": "Fra. 10 100800 Imtex",
+    "DocsRef": "1436"
+  },
+  {
+    "IdRegAsientoDiario": "1371",
+    "NºAsiento": "1371",
+    "FechaAsientoDiario": "09/01/10 10:52:28",
+    "Concepto": "Fra. TA3N20248647 Telefonica",
+    "DocsRef": "1371"
+  },
+  {
+    "IdRegAsientoDiario": "1372",
+    "NºAsiento": "1372",
+    "FechaAsientoDiario": "09/01/10 10:55:28",
+    "Concepto": "Fra. TA3N20248648 Telefonica",
+    "DocsRef": "1372"
+  },
+  {
+    "IdRegAsientoDiario": "1373",
+    "NºAsiento": "1373",
+    "FechaAsientoDiario": "09/01/10 10:57:54",
+    "Concepto": "Fra. 28-I084-365417 Movistar",
+    "DocsRef": "1373"
+  },
+  {
+    "IdRegAsientoDiario": "1401",
+    "NºAsiento": "1401",
+    "FechaAsientoDiario": "09/15/10 11:26:04",
+    "Concepto": "Fra. 03100910041353 UnionFenosa",
+    "DocsRef": "1401"
+  },
+  {
+    "IdRegAsientoDiario": "1374",
+    "NºAsiento": "1374",
+    "FechaAsientoDiario": "09/01/10 10:59:54",
+    "Concepto": "Fra. 28-I084-365416 Movistar",
+    "DocsRef": "1374"
+  },
+  {
+    "IdRegAsientoDiario": "1357",
+    "NºAsiento": "1357",
+    "FechaAsientoDiario": "08/11/10 16:59:56",
+    "Concepto": "Fra. 201000000161560 Leasing Molinos",
+    "DocsRef": "1357"
+  },
+  {
+    "IdRegAsientoDiario": "1375",
+    "NºAsiento": "1375",
+    "FechaAsientoDiario": "09/01/10 11:03:24",
+    "Concepto": "Fra. 20100819010479549 Iberdrola",
+    "DocsRef": "1375"
+  },
+  {
+    "IdRegAsientoDiario": "1376",
+    "NºAsiento": "1376",
+    "FechaAsientoDiario": "09/01/10 11:05:10",
+    "Concepto": "Fra. 20100816010375178 Iberdrola",
+    "DocsRef": "1376"
+  },
+  {
+    "IdRegAsientoDiario": "1377",
+    "NºAsiento": "1377",
+    "FechaAsientoDiario": "09/01/10 11:07:37",
+    "Concepto": "Fra. 0656/10 Serinco",
+    "DocsRef": "1377"
+  },
+  {
+    "IdRegAsientoDiario": "1378",
+    "NºAsiento": "1378",
+    "FechaAsientoDiario": "09/01/10 11:12:54",
+    "Concepto": "Fra. 195/2010 Track (M-607)",
+    "DocsRef": "1378"
+  },
+  {
+    "IdRegAsientoDiario": "1379",
+    "NºAsiento": "1379",
+    "FechaAsientoDiario": "09/01/10 11:17:54",
+    "Concepto": "Fra. 32268810P0017475 Aqualia",
+    "DocsRef": "1379"
+  },
+  {
+    "IdRegAsientoDiario": "1367",
+    "NºAsiento": "1367",
+    "FechaAsientoDiario": "08/30/10 12:25:01",
+    "Concepto": "Nómina Ruben. Agosto10 GIC#InCiv",
+    "DocsRef": "1367"
+  },
+  {
+    "IdRegAsientoDiario": "1380",
+    "NºAsiento": "1380",
+    "FechaAsientoDiario": "09/01/10 11:39:18",
+    "Concepto": "Fra. 034617/D/10/003485-003673 Repsol",
+    "DocsRef": "1380"
+  },
+  {
+    "IdRegAsientoDiario": "1381",
+    "NºAsiento": "1381",
+    "FechaAsientoDiario": "09/01/10 11:44:08",
+    "Concepto": "Fra. 006/625071 S. Rufino Navarro",
+    "DocsRef": "1381"
+  },
+  {
+    "IdRegAsientoDiario": "1382",
+    "NºAsiento": "1382",
+    "FechaAsientoDiario": "09/01/10 11:52:27",
+    "Concepto": "Fra. Varias Rias Baixas",
+    "DocsRef": "1382"
+  },
+  {
+    "IdRegAsientoDiario": "1383",
+    "NºAsiento": "1383",
+    "FechaAsientoDiario": "09/01/10 12:03:27",
+    "Concepto": "Fra. Varias Campsa",
+    "DocsRef": "1383"
+  },
+  {
+    "IdRegAsientoDiario": "1384",
+    "NºAsiento": "1384",
+    "FechaAsientoDiario": "09/01/10 12:10:59",
+    "Concepto": "Fra. 314960 Serv y Lavados SS",
+    "DocsRef": "1384"
+  },
+  {
+    "IdRegAsientoDiario": "1392",
+    "NºAsiento": "1392",
+    "FechaAsientoDiario": "09/08/10 17:38:53",
+    "Concepto": "Fra. T20100069 Teresa Carrasco",
+    "DocsRef": "1392"
+  },
+  {
+    "IdRegAsientoDiario": "1393",
+    "NºAsiento": "1393",
+    "FechaAsientoDiario": "09/08/10 17:40:16",
+    "Concepto": "Fra. T20100064 Teresa Carrasco",
+    "DocsRef": "1393"
+  },
+  {
+    "IdRegAsientoDiario": "1385",
+    "NºAsiento": "1385",
+    "FechaAsientoDiario": "09/01/10 13:17:12",
+    "Concepto": "Fra. Fro20104110396 Correos",
+    "DocsRef": "1385"
+  },
+  {
+    "IdRegAsientoDiario": "1390",
+    "NºAsiento": "1390",
+    "FechaAsientoDiario": "09/07/10 11:59:46",
+    "Concepto": "Fra. TE3J70001998 Telefonica (Almendral)",
+    "DocsRef": "1390"
+  },
+  {
+    "IdRegAsientoDiario": "1394",
+    "NºAsiento": "1394",
+    "FechaAsientoDiario": "09/08/10 17:59:30",
+    "Concepto": "Fra. A00032849 MRW",
+    "DocsRef": "1394"
+  },
+  {
+    "IdRegAsientoDiario": "1395",
+    "NºAsiento": "1395",
+    "FechaAsientoDiario": "09/10/10 10:31:23",
+    "Concepto": "Fra. 16 Solorio",
+    "DocsRef": "1395"
+  },
+  {
+    "IdRegAsientoDiario": "1397",
+    "NºAsiento": "1397",
+    "FechaAsientoDiario": "09/10/10 10:37:31",
+    "Concepto": "Fra. Agosto10 Credito Y Caucion",
+    "DocsRef": "1397"
+  },
+  {
+    "IdRegAsientoDiario": "1398",
+    "NºAsiento": "1398",
+    "FechaAsientoDiario": "09/10/10 10:41:27",
+    "Concepto": "Pago cuotas SS Julio",
+    "DocsRef": "1398"
+  },
+  {
+    "IdRegAsientoDiario": "1399",
+    "NºAsiento": "1399",
+    "FechaAsientoDiario": "09/10/10 10:43:20",
+    "Concepto": "Fra. Comision OIE CajaMadrid",
+    "DocsRef": "1399"
+  },
+  {
+    "IdRegAsientoDiario": "1539",
+    "NºAsiento": "1539",
+    "FechaAsientoDiario": "12/22/10 17:55:01",
+    "Concepto": "Fra. Fro20106013702 Correos",
+    "DocsRef": "1539"
+  },
+  {
+    "IdRegAsientoDiario": "1396",
+    "NºAsiento": "1396",
+    "FechaAsientoDiario": "09/10/10 10:34:54",
+    "Concepto": "Fra. 0722/10 Serinco",
+    "DocsRef": "1396"
+  },
+  {
+    "IdRegAsientoDiario": "1389",
+    "NºAsiento": "1389",
+    "FechaAsientoDiario": "09/07/10 11:55:35",
+    "Concepto": "Fra. 034617/D/10/003499-000638 Repsol",
+    "DocsRef": "1389"
+  },
+  {
+    "IdRegAsientoDiario": "1509",
+    "NºAsiento": "1509",
+    "FechaAsientoDiario": "11/10/10 17:37:39",
+    "Concepto": "Fra. 20101028010473371 Iberdrola",
+    "DocsRef": "1509"
+  },
+  {
+    "IdRegAsientoDiario": "1520",
+    "NºAsiento": "1520",
+    "FechaAsientoDiario": "11/23/10 11:06:00",
+    "Concepto": "Oficina A2",
+    "DocsRef": "1520"
+  },
+  {
+    "IdRegAsientoDiario": "1498",
+    "NºAsiento": "1498",
+    "FechaAsientoDiario": "11/04/10 12:09:11",
+    "Concepto": "Fra. Fro20105120145 Correos",
+    "DocsRef": "1498"
+  },
+  {
+    "IdRegAsientoDiario": "1438",
+    "NºAsiento": "1438",
+    "FechaAsientoDiario": "09/29/10 16:32:52",
+    "Concepto": "Fra. 201000000193679 Leasing Molinos",
+    "DocsRef": "1438"
+  },
+  {
+    "IdRegAsientoDiario": "1424",
+    "NºAsiento": "1424",
+    "FechaAsientoDiario": "09/23/10 16:24:30",
+    "Concepto": "Derivados CM",
+    "DocsRef": "1424"
+  },
+  {
+    "IdRegAsientoDiario": "1425",
+    "NºAsiento": "1425",
+    "FechaAsientoDiario": "09/23/10 16:27:48",
+    "Concepto": "Recibo 14 Prestamo CajaMadrid",
+    "DocsRef": "1425"
+  },
+  {
+    "IdRegAsientoDiario": "1426",
+    "NºAsiento": "1426",
+    "FechaAsientoDiario": "09/23/10 16:30:01",
+    "Concepto": "Recibo 16 Prestamo 11522192/92 (ICO)",
+    "DocsRef": "1426"
+  },
+  {
+    "IdRegAsientoDiario": "1409",
+    "NºAsiento": "1409",
+    "FechaAsientoDiario": "09/16/10 10:42:27",
+    "Concepto": "Fra. 003852-006765 Repsol",
+    "DocsRef": "1409"
+  },
+  {
+    "IdRegAsientoDiario": "1416",
+    "NºAsiento": "1416",
+    "FechaAsientoDiario": "09/17/10 10:28:31",
+    "Concepto": "Fra. 10/0175/V Valle (Almendral)",
+    "DocsRef": "1416"
+  },
+  {
+    "IdRegAsientoDiario": "1411",
+    "NºAsiento": "1411",
+    "FechaAsientoDiario": "09/16/10 15:58:12",
+    "Concepto": "Avales Caja Madrid",
+    "DocsRef": "1411"
+  },
+  {
+    "IdRegAsientoDiario": "1429",
+    "NºAsiento": "1429",
+    "FechaAsientoDiario": "09/28/10 13:06:37",
+    "Concepto": "Fra. 0808/10 Serinco",
+    "DocsRef": "1429"
+  },
+  {
+    "IdRegAsientoDiario": "1400",
+    "NºAsiento": "1400",
+    "FechaAsientoDiario": "09/15/10 11:06:27",
+    "Concepto": "Fra. 2010/1555 COPY 5",
+    "DocsRef": "1400"
+  },
+  {
+    "IdRegAsientoDiario": "1402",
+    "NºAsiento": "1402",
+    "FechaAsientoDiario": "09/15/10 16:49:14",
+    "Concepto": "Fra. Fro20104334308 Correos",
+    "DocsRef": "1402"
+  },
+  {
+    "IdRegAsientoDiario": "1403",
+    "NºAsiento": "1403",
+    "FechaAsientoDiario": "09/15/10 16:50:45",
+    "Concepto": "Fra. Fro20104334307 Correos",
+    "DocsRef": "1403"
+  },
+  {
+    "IdRegAsientoDiario": "1430",
+    "NºAsiento": "1430",
+    "FechaAsientoDiario": "09/28/10 13:26:12",
+    "Concepto": "Fra. Fro20104448772 Correos",
+    "DocsRef": "1430"
+  },
+  {
+    "IdRegAsientoDiario": "1445",
+    "NºAsiento": "1445",
+    "FechaAsientoDiario": "10/01/10 17:54:26",
+    "Concepto": "Fra. 28-J084-399451 Movistar",
+    "DocsRef": "1445"
+  },
+  {
+    "IdRegAsientoDiario": "1417",
+    "NºAsiento": "1417",
+    "FechaAsientoDiario": "09/20/10 13:03:59",
+    "Concepto": "Fra. 285 Fragama",
+    "DocsRef": "1417"
+  },
+  {
+    "IdRegAsientoDiario": "1446",
+    "NºAsiento": "1446",
+    "FechaAsientoDiario": "10/01/10 17:57:13",
+    "Concepto": "Fra. Fro20104615934 Correos",
+    "DocsRef": "1446"
+  },
+  {
+    "IdRegAsientoDiario": "1447",
+    "NºAsiento": "1447",
+    "FechaAsientoDiario": "10/01/10 17:58:37",
+    "Concepto": "Fra. Fro20104615935 Correos",
+    "DocsRef": "1447"
+  },
+  {
+    "IdRegAsientoDiario": "1450",
+    "NºAsiento": "1450",
+    "FechaAsientoDiario": "10/06/10 12:01:29",
+    "Concepto": "Fra. 211/2010 Track (M-607)",
+    "DocsRef": "1450"
+  },
+  {
+    "IdRegAsientoDiario": "1420",
+    "NºAsiento": "1420",
+    "FechaAsientoDiario": "09/21/10 12:10:58",
+    "Concepto": "Transferencia de Cima para pago efectos",
+    "DocsRef": "1420"
+  },
+  {
+    "IdRegAsientoDiario": "1421",
+    "NºAsiento": "1421",
+    "FechaAsientoDiario": "09/21/10 12:16:29",
+    "Concepto": "Transferencia de Ima para pago efectos",
+    "DocsRef": "1421"
+  },
+  {
+    "IdRegAsientoDiario": "1422",
+    "NºAsiento": "1422",
+    "FechaAsientoDiario": "09/21/10 12:18:05",
+    "Concepto": "Liquidacion cuenta",
+    "DocsRef": "1422"
+  },
+  {
+    "IdRegAsientoDiario": "1423",
+    "NºAsiento": "1423",
+    "FechaAsientoDiario": "09/23/10 16:15:02",
+    "Concepto": "Comision endoso certificaciones CM",
+    "DocsRef": "1423"
+  },
+  {
+    "IdRegAsientoDiario": "1433",
+    "NºAsiento": "1433",
+    "FechaAsientoDiario": "09/29/10 15:55:29",
+    "Concepto": "Fra. TA3N30248909 Telefonica",
+    "DocsRef": "1433"
+  },
+  {
+    "IdRegAsientoDiario": "1431",
+    "NºAsiento": "1431",
+    "FechaAsientoDiario": "09/29/10 13:02:42",
+    "Concepto": "Fra. 8401 ES Talavera",
+    "DocsRef": "1431"
+  },
+  {
+    "IdRegAsientoDiario": "1451",
+    "NºAsiento": "1451",
+    "FechaAsientoDiario": "10/06/10 12:08:27",
+    "Concepto": "Fra. 210/2010 Track (M-607)",
+    "DocsRef": "1451"
+  },
+  {
+    "IdRegAsientoDiario": "1462",
+    "NºAsiento": "1462",
+    "FechaAsientoDiario": "10/13/10 16:52:40",
+    "Concepto": "Fra. Fro20104794835 Correos",
+    "DocsRef": "1462"
+  },
+  {
+    "IdRegAsientoDiario": "1452",
+    "NºAsiento": "1452",
+    "FechaAsientoDiario": "10/06/10 12:45:36",
+    "Concepto": "Fra. A00033032 MRW",
+    "DocsRef": "1452"
+  },
+  {
+    "IdRegAsientoDiario": "1443",
+    "NºAsiento": "1443",
+    "FechaAsientoDiario": "10/01/10 12:40:50",
+    "Concepto": "Fra. 15/10 Ima2000",
+    "DocsRef": "1443"
+  },
+  {
+    "IdRegAsientoDiario": "1463",
+    "NºAsiento": "1463",
+    "FechaAsientoDiario": "10/13/10 17:06:03",
+    "Concepto": "Operaciones de cartera",
+    "DocsRef": "1463"
+  },
+  {
+    "IdRegAsientoDiario": "1449",
+    "NºAsiento": "1449",
+    "FechaAsientoDiario": "10/05/10 18:59:33",
+    "Concepto": "Fra. P-2010-06-40-001806 SPFremap",
+    "DocsRef": "1449"
+  },
+  {
+    "IdRegAsientoDiario": "1448",
+    "NºAsiento": "1448",
+    "FechaAsientoDiario": "10/05/10 18:56:31",
+    "Concepto": "Fra. P-2010-06-40-001673 SPFremap",
+    "DocsRef": "1448"
+  },
+  {
+    "IdRegAsientoDiario": "1439",
+    "NºAsiento": "1439",
+    "FechaAsientoDiario": "09/30/10 11:21:20",
+    "Concepto": "Pago cuotas SS Agosto",
+    "DocsRef": "1439"
+  },
+  {
+    "IdRegAsientoDiario": "1455",
+    "NºAsiento": "1455",
+    "FechaAsientoDiario": "10/07/10 13:23:00",
+    "Concepto": "Fra. Fro20104715366 Correos",
+    "DocsRef": "1455"
+  },
+  {
+    "IdRegAsientoDiario": "1467",
+    "NºAsiento": "1467",
+    "FechaAsientoDiario": "10/13/10 18:32:50",
+    "Concepto": "Fra. 20101005010398297 Iberdrola",
+    "DocsRef": "1467"
+  },
+  {
+    "IdRegAsientoDiario": "1478",
+    "NºAsiento": "1478",
+    "FechaAsientoDiario": "10/19/10 17:20:47",
+    "Concepto": "Fra. 201000000260360 Leasing Molinos",
+    "DocsRef": "1478"
+  },
+  {
+    "IdRegAsientoDiario": "1479",
+    "NºAsiento": "1479",
+    "FechaAsientoDiario": "10/19/10 17:22:40",
+    "Concepto": "Fra. 201000000295631 Leasing Molinos",
+    "DocsRef": "1479"
+  },
+  {
+    "IdRegAsientoDiario": "837",
+    "NºAsiento": "830",
+    "FechaAsientoDiario": "01/27/10 13:23:53",
+    "Concepto": "Axa Seguros Generales",
+    "DocsRef": "837"
+  },
+  {
+    "IdRegAsientoDiario": "1456",
+    "NºAsiento": "1456",
+    "FechaAsientoDiario": "10/13/10 10:39:44",
+    "Concepto": "Fra. 16_10 emitida Certificacion Final  DCEE",
+    "DocsRef": "1456"
+  },
+  {
+    "IdRegAsientoDiario": "1457",
+    "NºAsiento": "1457",
+    "FechaAsientoDiario": "10/13/10 10:45:11",
+    "Concepto": "Fra. Fro20104748891 Correos",
+    "DocsRef": "1457"
+  },
+  {
+    "IdRegAsientoDiario": "1458",
+    "NºAsiento": "1458",
+    "FechaAsientoDiario": "10/13/10 10:46:54",
+    "Concepto": "Fra. Fro20104724754 Correos",
+    "DocsRef": "1458"
+  },
+  {
+    "IdRegAsientoDiario": "1460",
+    "NºAsiento": "1460",
+    "FechaAsientoDiario": "10/13/10 13:56:30",
+    "Concepto": "Fra. 182 Excav. Monsalud",
+    "DocsRef": "1460"
+  },
+  {
+    "IdRegAsientoDiario": "1485",
+    "NºAsiento": "1485",
+    "FechaAsientoDiario": "10/20/10 18:21:51",
+    "Concepto": "Fra. 20101005010004524 Iberdrola",
+    "DocsRef": "1485"
+  },
+  {
+    "IdRegAsientoDiario": "1497",
+    "NºAsiento": "1497",
+    "FechaAsientoDiario": "11/03/10 12:18:15",
+    "Concepto": "Fra. 32268810P0022200 Aqualia",
+    "DocsRef": "1497"
+  },
+  {
+    "IdRegAsientoDiario": "1459",
+    "NºAsiento": "1459",
+    "FechaAsientoDiario": "10/13/10 10:57:06",
+    "Concepto": "Padron basura Burguillos 1er Semestre",
+    "DocsRef": "1459"
+  },
+  {
+    "IdRegAsientoDiario": "1453",
+    "NºAsiento": "1453",
+    "FechaAsientoDiario": "10/07/10 13:19:49",
+    "Concepto": "Pago Tasa Certificacion 12 Almendral",
+    "DocsRef": "1453"
+  },
+  {
+    "IdRegAsientoDiario": "1454",
+    "NºAsiento": "1454",
+    "FechaAsientoDiario": "10/07/10 13:21:08",
+    "Concepto": "Pago Tasa Certificacion 13 Almendral",
+    "DocsRef": "1454"
+  },
+  {
+    "IdRegAsientoDiario": "1521",
+    "NºAsiento": "1521",
+    "FechaAsientoDiario": "11/30/10 10:15:07",
+    "Concepto": "Pago SS Comp IT accidentes",
+    "DocsRef": "1521"
+  },
+  {
+    "IdRegAsientoDiario": "1522",
+    "NºAsiento": "1522",
+    "FechaAsientoDiario": "11/30/10 10:18:15",
+    "Concepto": "Fra. Fro20105620959 Correos",
+    "DocsRef": "1522"
+  },
+  {
+    "IdRegAsientoDiario": "1470",
+    "NºAsiento": "1470",
+    "FechaAsientoDiario": "10/15/10 16:15:27",
+    "Concepto": "Fra. Fro20104821846 Correos",
+    "DocsRef": "1470"
+  },
+  {
+    "IdRegAsientoDiario": "1471",
+    "NºAsiento": "1471",
+    "FechaAsientoDiario": "10/15/10 16:16:36",
+    "Concepto": "Pastor Vida de Seguros",
+    "DocsRef": "1471"
+  },
+  {
+    "IdRegAsientoDiario": "1499",
+    "NºAsiento": "1499",
+    "FechaAsientoDiario": "11/04/10 12:12:35",
+    "Concepto": "Regularizacion",
+    "DocsRef": "1499"
+  },
+  {
+    "IdRegAsientoDiario": "1473",
+    "NºAsiento": "1473",
+    "FechaAsientoDiario": "10/19/10 11:58:22",
+    "Concepto": "Liquidacion IVA 3T 2010",
+    "DocsRef": "1473"
+  },
+  {
+    "IdRegAsientoDiario": "1474",
+    "NºAsiento": "1474",
+    "FechaAsientoDiario": "10/19/10 12:01:47",
+    "Concepto": "Transferencia de Cima para pago IRPF",
+    "DocsRef": "1474"
+  },
+  {
+    "IdRegAsientoDiario": "1475",
+    "NºAsiento": "1475",
+    "FechaAsientoDiario": "10/19/10 12:03:05",
+    "Concepto": "Liquidacion IRPF 3T 2010",
+    "DocsRef": "1475"
+  },
+  {
+    "IdRegAsientoDiario": "1502",
+    "NºAsiento": "1502",
+    "FechaAsientoDiario": "11/08/10 10:44:53",
+    "Concepto": "Fra. 0001205 Jose-Ignacio Gomez",
+    "DocsRef": "1502"
+  },
+  {
+    "IdRegAsientoDiario": "1504",
+    "NºAsiento": "1504",
+    "FechaAsientoDiario": "11/09/10 12:13:56",
+    "Concepto": "Fra. A001802 AS201",
+    "DocsRef": "1504"
+  },
+  {
+    "IdRegAsientoDiario": "1505",
+    "NºAsiento": "1505",
+    "FechaAsientoDiario": "11/09/10 12:15:27",
+    "Concepto": "Fra. H001404 AS201",
+    "DocsRef": "1505"
+  },
+  {
+    "IdRegAsientoDiario": "1493",
+    "NºAsiento": "1493",
+    "FechaAsientoDiario": "11/02/10 12:17:30",
+    "Concepto": "Liquidacion cuenta",
+    "DocsRef": "1493"
+  },
+  {
+    "IdRegAsientoDiario": "1488",
+    "NºAsiento": "1488",
+    "FechaAsientoDiario": "11/02/10 11:46:44",
+    "Concepto": "Fra. TA3N40251299 Telefonica",
+    "DocsRef": "1488"
+  },
+  {
+    "IdRegAsientoDiario": "1487",
+    "NºAsiento": "1487",
+    "FechaAsientoDiario": "10/28/10 10:13:03",
+    "Concepto": "Fra. A001803 AS201",
+    "DocsRef": "1487"
+  },
+  {
+    "IdRegAsientoDiario": "1465",
+    "NºAsiento": "1465",
+    "FechaAsientoDiario": "10/13/10 17:14:58",
+    "Concepto": "Comisiones servicio CM",
+    "DocsRef": "1465"
+  },
+  {
+    "IdRegAsientoDiario": "1466",
+    "NºAsiento": "1466",
+    "FechaAsientoDiario": "10/13/10 17:34:57",
+    "Concepto": "Pago intereses aplazamiento Grupisa",
+    "DocsRef": "1466"
+  },
+  {
+    "IdRegAsientoDiario": "1461",
+    "NºAsiento": "1461",
+    "FechaAsientoDiario": "10/13/10 16:50:25",
+    "Concepto": "Fra. Fro20104794836 Correos",
+    "DocsRef": "1461"
+  },
+  {
+    "IdRegAsientoDiario": "1464",
+    "NºAsiento": "1464",
+    "FechaAsientoDiario": "10/13/10 17:12:04",
+    "Concepto": "Fra. Comision OIE CajaMadrid",
+    "DocsRef": "1464"
+  },
+  {
+    "IdRegAsientoDiario": "1490",
+    "NºAsiento": "1490",
+    "FechaAsientoDiario": "11/02/10 11:51:37",
+    "Concepto": "Fra. 28-K084-416739 Movistar",
+    "DocsRef": "1490"
+  },
+  {
+    "IdRegAsientoDiario": "1491",
+    "NºAsiento": "1491",
+    "FechaAsientoDiario": "11/02/10 11:53:04",
+    "Concepto": "Fra. 28-K084-416738 Movistar",
+    "DocsRef": "1491"
+  },
+  {
+    "IdRegAsientoDiario": "1476",
+    "NºAsiento": "1476",
+    "FechaAsientoDiario": "10/19/10 16:04:01",
+    "Concepto": "Pago aval CLH",
+    "DocsRef": "1476"
+  },
+  {
+    "IdRegAsientoDiario": "1477",
+    "NºAsiento": "1477",
+    "FechaAsientoDiario": "10/19/10 17:18:32",
+    "Concepto": "Fra. 201000000229749 Leasing Molinos",
+    "DocsRef": "1477"
+  },
+  {
+    "IdRegAsientoDiario": "1472",
+    "NºAsiento": "1472",
+    "FechaAsientoDiario": "10/15/10 16:17:04",
+    "Concepto": "Axa Seguros Generales",
+    "DocsRef": "1472"
+  },
+  {
+    "IdRegAsientoDiario": "1492",
+    "NºAsiento": "1492",
+    "FechaAsientoDiario": "11/02/10 11:58:09",
+    "Concepto": "Fra. 107056022 CY II",
+    "DocsRef": "1492"
+  },
+  {
+    "IdRegAsientoDiario": "1480",
+    "NºAsiento": "1480",
+    "FechaAsientoDiario": "10/19/10 17:41:33",
+    "Concepto": "Recibo 15 Prestamo CajaMadrid",
+    "DocsRef": "1480"
+  },
+  {
+    "IdRegAsientoDiario": "1481",
+    "NºAsiento": "1481",
+    "FechaAsientoDiario": "10/19/10 17:42:18",
+    "Concepto": "Recibo 16 Prestamo CajaMadrid",
+    "DocsRef": "1481"
+  },
+  {
+    "IdRegAsientoDiario": "1482",
+    "NºAsiento": "1482",
+    "FechaAsientoDiario": "10/19/10 17:42:49",
+    "Concepto": "Recibo 17 Prestamo 11522192/92 (ICO)",
+    "DocsRef": "1482"
+  },
+  {
+    "IdRegAsientoDiario": "1489",
+    "NºAsiento": "1489",
+    "FechaAsientoDiario": "11/02/10 11:48:22",
+    "Concepto": "Fra. TA3N40251300 Telefonica",
+    "DocsRef": "1489"
+  },
+  {
+    "IdRegAsientoDiario": "1468",
+    "NºAsiento": "1468",
+    "FechaAsientoDiario": "10/13/10 18:54:23",
+    "Concepto": "Seguro 6180DNW MutuaMadrileña",
+    "DocsRef": "1468"
+  },
+  {
+    "IdRegAsientoDiario": "1483",
+    "NºAsiento": "1483",
+    "FechaAsientoDiario": "10/19/10 17:43:22",
+    "Concepto": "Recibo 18 Prestamo 11522192/92 (ICO)",
+    "DocsRef": "1483"
+  },
+  {
+    "IdRegAsientoDiario": "839",
+    "NºAsiento": "832",
+    "FechaAsientoDiario": "01/27/10 13:27:29",
+    "Concepto": "Renovacion poliza credito",
+    "DocsRef": "839"
+  },
+  {
+    "IdRegAsientoDiario": "1506",
+    "NºAsiento": "1506",
+    "FechaAsientoDiario": "11/09/10 12:21:08",
+    "Concepto": "Fra. Fro20105149881 Correos",
+    "DocsRef": "1506"
+  },
+  {
+    "IdRegAsientoDiario": "1507",
+    "NºAsiento": "1507",
+    "FechaAsientoDiario": "11/09/10 12:22:12",
+    "Concepto": "Fra. Fro20105180978 Correos",
+    "DocsRef": "1507"
+  },
+  {
+    "IdRegAsientoDiario": "1484",
+    "NºAsiento": "1484",
+    "FechaAsientoDiario": "10/20/10 18:18:06",
+    "Concepto": "Fra. Fro20104891192 Correos",
+    "DocsRef": "1484"
+  },
+  {
+    "IdRegAsientoDiario": "1486",
+    "NºAsiento": "1486",
+    "FechaAsientoDiario": "10/28/10 10:10:33",
+    "Concepto": "Fra. Fro20105029076 Correos",
+    "DocsRef": "1486"
+  },
+  {
+    "IdRegAsientoDiario": "1544",
+    "NºAsiento": "1544",
+    "FechaAsientoDiario": "12/28/10 12:50:58",
+    "Concepto": "Fra. 5/10 Antonio Mateo",
+    "DocsRef": "1544"
+  },
+  {
+    "IdRegAsientoDiario": "1558",
+    "NºAsiento": "1558",
+    "FechaAsientoDiario": "01/17/11 11:19:31",
+    "Concepto": "Fra. A002301 AS201",
+    "DocsRef": "1558"
+  },
+  {
+    "IdRegAsientoDiario": "1570",
+    "NºAsiento": "1570",
+    "FechaAsientoDiario": "01/20/11 10:08:20",
+    "Concepto": "Fra. FRO20110177844 Correos",
+    "DocsRef": "1570"
+  },
+  {
+    "IdRegAsientoDiario": "1545",
+    "NºAsiento": "1545",
+    "FechaAsientoDiario": "12/28/10 12:53:46",
+    "Concepto": "Fra. Pedro Bañeres",
+    "DocsRef": "1545"
+  },
+  {
+    "IdRegAsientoDiario": "1496",
+    "NºAsiento": "1496",
+    "FechaAsientoDiario": "11/02/10 12:44:57",
+    "Concepto": "Pago cuotas SS Septiembre",
+    "DocsRef": "1496"
+  },
+  {
+    "IdRegAsientoDiario": "1556",
+    "NºAsiento": "1556",
+    "FechaAsientoDiario": "01/17/11 11:15:33",
+    "Concepto": "Fra. 30 Solorio",
+    "DocsRef": "1556"
+  },
+  {
+    "IdRegAsientoDiario": "1557",
+    "NºAsiento": "1557",
+    "FechaAsientoDiario": "01/17/11 11:17:24",
+    "Concepto": "Fra. A00033659 MRW",
+    "DocsRef": "1557"
+  },
+  {
+    "IdRegAsientoDiario": "1494",
+    "NºAsiento": "1494",
+    "FechaAsientoDiario": "11/02/10 12:22:38",
+    "Concepto": "Transferencia de Cima para pago efectos",
+    "DocsRef": "1494"
+  },
+  {
+    "IdRegAsientoDiario": "1495",
+    "NºAsiento": "1495",
+    "FechaAsientoDiario": "11/02/10 12:27:26",
+    "Concepto": "Transferencia de Cima para saldo Bpastor",
+    "DocsRef": "1495"
+  },
+  {
+    "IdRegAsientoDiario": "838",
+    "NºAsiento": "831",
+    "FechaAsientoDiario": "01/27/10 13:26:18",
+    "Concepto": "Liquidacion cuenta credito",
+    "DocsRef": "838"
+  },
+  {
+    "IdRegAsientoDiario": "1571",
+    "NºAsiento": "1571",
+    "FechaAsientoDiario": "01/20/11 10:10:22",
+    "Concepto": "Fra. FRO20110151459 Correos",
+    "DocsRef": "1571"
+  },
+  {
+    "IdRegAsientoDiario": "1572",
+    "NºAsiento": "1572",
+    "FechaAsientoDiario": "01/20/11 10:12:50",
+    "Concepto": "Pago Tasa Certificacion 14 Almendral",
+    "DocsRef": "1572"
+  },
+  {
+    "IdRegAsientoDiario": "1534",
+    "NºAsiento": "1534",
+    "FechaAsientoDiario": "12/16/10 13:51:26",
+    "Concepto": "Recibo 19 Prestamo 11522192/92 (ICO)",
+    "DocsRef": "1534"
+  },
+  {
+    "IdRegAsientoDiario": "1530",
+    "NºAsiento": "1530",
+    "FechaAsientoDiario": "12/15/10 11:56:03",
+    "Concepto": "Fra. Fro20105867865 Correos",
+    "DocsRef": "1530"
+  },
+  {
+    "IdRegAsientoDiario": "1531",
+    "NºAsiento": "1531",
+    "FechaAsientoDiario": "12/15/10 11:57:46",
+    "Concepto": "Fra. Fro20105876437 Correos",
+    "DocsRef": "1531"
+  },
+  {
+    "IdRegAsientoDiario": "1573",
+    "NºAsiento": "1573",
+    "FechaAsientoDiario": "01/20/11 10:14:48",
+    "Concepto": "Pago Retraso Tasa Certif 12 Almendral",
+    "DocsRef": "1573"
+  },
+  {
+    "IdRegAsientoDiario": "1575",
+    "NºAsiento": "1575",
+    "FechaAsientoDiario": "01/20/11 10:18:16",
+    "Concepto": "Pago IAE 2010 Colmenar Viejo",
+    "DocsRef": "1575"
+  },
+  {
+    "IdRegAsientoDiario": "1579",
+    "NºAsiento": "1578",
+    "FechaAsientoDiario": "01/20/11 11:03:38",
+    "Concepto": "Pago provision perito judicial Aura",
+    "DocsRef": "1579"
+  },
+  {
+    "IdRegAsientoDiario": "1500",
+    "NºAsiento": "1500",
+    "FechaAsientoDiario": "11/04/10 13:06:22",
+    "Concepto": "Regularizacion Explamal",
+    "DocsRef": "1500"
+  },
+  {
+    "IdRegAsientoDiario": "1574",
+    "NºAsiento": "1574",
+    "FechaAsientoDiario": "01/20/11 10:16:51",
+    "Concepto": "Pago Tasa Laboratorios Almendral",
+    "DocsRef": "1574"
+  },
+  {
+    "IdRegAsientoDiario": "1501",
+    "NºAsiento": "1501",
+    "FechaAsientoDiario": "11/08/10 09:24:40",
+    "Concepto": "Proc. 1449/2007 Euroasfalt",
+    "DocsRef": "1501"
+  },
+  {
+    "IdRegAsientoDiario": "1512",
+    "NºAsiento": "1512",
+    "FechaAsientoDiario": "11/22/10 12:46:32",
+    "Concepto": "Fra. Comision OIE CajaMadrid",
+    "DocsRef": "1512"
+  },
+  {
+    "IdRegAsientoDiario": "1576",
+    "NºAsiento": "1576",
+    "FechaAsientoDiario": "01/20/11 10:23:19",
+    "Concepto": "Provision RMM registro reeleccion cargos",
+    "DocsRef": "1576"
+  },
+  {
+    "IdRegAsientoDiario": "1510",
+    "NºAsiento": "1510",
+    "FechaAsientoDiario": "11/12/10 10:27:21",
+    "Concepto": "Fra. 10/B0155/V Valle (Almendral)",
+    "DocsRef": "1510"
+  },
+  {
+    "IdRegAsientoDiario": "1508",
+    "NºAsiento": "1508",
+    "FechaAsientoDiario": "11/10/10 13:02:01",
+    "Concepto": "Fra. 20101028010473370 Iberdrola",
+    "DocsRef": "1508"
+  },
+  {
+    "IdRegAsientoDiario": "1513",
+    "NºAsiento": "1513",
+    "FechaAsientoDiario": "11/22/10 12:49:47",
+    "Concepto": "Fra. 5613201068000585 Trabit",
+    "DocsRef": "1513"
+  },
+  {
+    "IdRegAsientoDiario": "1514",
+    "NºAsiento": "1514",
+    "FechaAsientoDiario": "11/22/10 12:53:26",
+    "Concepto": "Fra. 5613201068000588 Trabit",
+    "DocsRef": "1514"
+  },
+  {
+    "IdRegAsientoDiario": "1515",
+    "NºAsiento": "1515",
+    "FechaAsientoDiario": "11/22/10 13:38:34",
+    "Concepto": "Fra. 17_10 emitida Liquidacion A2 DCEZ",
+    "DocsRef": "1515"
+  },
+  {
+    "IdRegAsientoDiario": "1516",
+    "NºAsiento": "1516",
+    "FechaAsientoDiario": "11/22/10 13:41:02",
+    "Concepto": "Fra. A00033235 MRW",
+    "DocsRef": "1516"
+  },
+  {
+    "IdRegAsientoDiario": "1517",
+    "NºAsiento": "1517",
+    "FechaAsientoDiario": "11/22/10 13:43:32",
+    "Concepto": "Fra. Fro20105367551 Correos",
+    "DocsRef": "1517"
+  },
+  {
+    "IdRegAsientoDiario": "1518",
+    "NºAsiento": "1518",
+    "FechaAsientoDiario": "11/22/10 13:45:58",
+    "Concepto": "Aval 4574 BancoGalicia",
+    "DocsRef": "1518"
+  },
+  {
+    "IdRegAsientoDiario": "1503",
+    "NºAsiento": "1503",
+    "FechaAsientoDiario": "11/09/10 11:12:30",
+    "Concepto": "Fra. 03101010199279 UnionFenosa",
+    "DocsRef": "1503"
+  },
+  {
+    "IdRegAsientoDiario": "1559",
+    "NºAsiento": "1559",
+    "FechaAsientoDiario": "01/17/11 11:43:43",
+    "Concepto": "Pago indemnizacion despido Luis",
+    "DocsRef": "1559"
+  },
+  {
+    "IdRegAsientoDiario": "1523",
+    "NºAsiento": "1523",
+    "FechaAsientoDiario": "12/07/10 12:34:52",
+    "Concepto": "Fra. Noviembre10 Credito Y Caucion",
+    "DocsRef": "1523"
+  },
+  {
+    "IdRegAsientoDiario": "1524",
+    "NºAsiento": "1524",
+    "FechaAsientoDiario": "12/13/10 09:23:28",
+    "Concepto": "Fra. A00033448 MRW",
+    "DocsRef": "1524"
+  },
+  {
+    "IdRegAsientoDiario": "1526",
+    "NºAsiento": "1526",
+    "FechaAsientoDiario": "12/13/10 12:48:44",
+    "Concepto": "Fra. 24 Solorio",
+    "DocsRef": "1526"
+  },
+  {
+    "IdRegAsientoDiario": "1525",
+    "NºAsiento": "1525",
+    "FechaAsientoDiario": "12/13/10 12:47:00",
+    "Concepto": "Fra. 20 Solorio",
+    "DocsRef": "1525"
+  },
+  {
+    "IdRegAsientoDiario": "1527",
+    "NºAsiento": "1527",
+    "FechaAsientoDiario": "12/13/10 12:50:06",
+    "Concepto": "Fra. 28 Solorio",
+    "DocsRef": "1527"
+  },
+  {
+    "IdRegAsientoDiario": "1511",
+    "NºAsiento": "1511",
+    "FechaAsientoDiario": "11/22/10 11:55:39",
+    "Concepto": "Traspaso derechos credito",
+    "DocsRef": "1511"
+  },
+  {
+    "IdRegAsientoDiario": "1528",
+    "NºAsiento": "1528",
+    "FechaAsientoDiario": "12/13/10 13:05:08",
+    "Concepto": "Fra. Comision OIE CajaMadrid",
+    "DocsRef": "1528"
+  },
+  {
+    "IdRegAsientoDiario": "1536",
+    "NºAsiento": "1536",
+    "FechaAsientoDiario": "12/16/10 13:56:42",
+    "Concepto": "Recibo 17 Prestamo CajaMadrid",
+    "DocsRef": "1536"
+  },
+  {
+    "IdRegAsientoDiario": "1537",
+    "NºAsiento": "1537",
+    "FechaAsientoDiario": "12/16/10 13:57:54",
+    "Concepto": "Recibo 18 Prestamo CajaMadrid",
+    "DocsRef": "1537"
+  },
+  {
+    "IdRegAsientoDiario": "1535",
+    "NºAsiento": "1535",
+    "FechaAsientoDiario": "12/16/10 13:54:19",
+    "Concepto": "Recibo 20 Prestamo 11522192/92 (ICO)",
+    "DocsRef": "1535"
+  },
+  {
+    "IdRegAsientoDiario": "1519",
+    "NºAsiento": "1519",
+    "FechaAsientoDiario": "11/22/10 18:13:29",
+    "Concepto": "Derivados CM",
+    "DocsRef": "1519"
+  },
+  {
+    "IdRegAsientoDiario": "1541",
+    "NºAsiento": "1541",
+    "FechaAsientoDiario": "12/27/10 10:12:19",
+    "Concepto": "Fra. 32268810P0026919 Aqualia",
+    "DocsRef": "1541"
+  },
+  {
+    "IdRegAsientoDiario": "1547",
+    "NºAsiento": "1547",
+    "FechaAsientoDiario": "12/28/10 16:21:14",
+    "Concepto": "Fra. 201000000385722 Leasing Molinos",
+    "DocsRef": "1547"
+  },
+  {
+    "IdRegAsientoDiario": "1532",
+    "NºAsiento": "1532",
+    "FechaAsientoDiario": "12/16/10 13:43:43",
+    "Concepto": "Fra. 201000000325883 Leasing Molinos",
+    "DocsRef": "1532"
+  },
+  {
+    "IdRegAsientoDiario": "1533",
+    "NºAsiento": "1533",
+    "FechaAsientoDiario": "12/16/10 13:45:14",
+    "Concepto": "Fra. 201000000358154 Leasing Molinos",
+    "DocsRef": "1533"
+  },
+  {
+    "IdRegAsientoDiario": "1529",
+    "NºAsiento": "1529",
+    "FechaAsientoDiario": "12/13/10 16:50:37",
+    "Concepto": "Fra. Fro20105843306 Correos",
+    "DocsRef": "1529"
+  },
+  {
+    "IdRegAsientoDiario": "1567",
+    "NºAsiento": "1566",
+    "FechaAsientoDiario": "01/17/11 18:17:58",
+    "Concepto": "Regularizacion obra ejecutada pendiente certificar",
+    "DocsRef": "1567"
+  },
+  {
+    "IdRegAsientoDiario": "1549",
+    "NºAsiento": "1549",
+    "FechaAsientoDiario": "12/30/10 11:04:53",
+    "Concepto": "Pago Provision fondos Mª Jose Romero",
+    "DocsRef": "1549"
+  },
+  {
+    "IdRegAsientoDiario": "1552",
+    "NºAsiento": "1552",
+    "FechaAsientoDiario": "01/16/11 17:08:13",
+    "Concepto": "Deuda leasing de LP a CP",
+    "DocsRef": "1552"
+  },
+  {
+    "IdRegAsientoDiario": "1555",
+    "NºAsiento": "1555",
+    "FechaAsientoDiario": "01/17/11 10:37:05",
+    "Concepto": "Facturas de abono pendientes de recibir Almendral",
+    "DocsRef": "1555"
+  },
+  {
+    "IdRegAsientoDiario": "1560",
+    "NºAsiento": "1560",
+    "FechaAsientoDiario": "01/17/11 11:52:05",
+    "Concepto": "Pago amortizacion parcial LC",
+    "DocsRef": "1560"
+  },
+  {
+    "IdRegAsientoDiario": "1561",
+    "NºAsiento": "1561",
+    "FechaAsientoDiario": "01/17/11 12:19:43",
+    "Concepto": "Dotacion anticipos proveedores",
+    "DocsRef": "1561"
+  },
+  {
+    "IdRegAsientoDiario": "1562",
+    "NºAsiento": "1562",
+    "FechaAsientoDiario": "01/17/11 12:40:27",
+    "Concepto": "Contingencia litigio Proas",
+    "DocsRef": "1562"
+  },
+  {
+    "IdRegAsientoDiario": "1538",
+    "NºAsiento": "1538",
+    "FechaAsientoDiario": "12/16/10 16:18:31",
+    "Concepto": "Fra. Fro20105928547 Correos",
+    "DocsRef": "1538"
+  },
+  {
+    "IdRegAsientoDiario": "1564",
+    "NºAsiento": "1564",
+    "FechaAsientoDiario": "01/17/11 17:22:57",
+    "Concepto": "",
+    "DocsRef": "1564"
+  },
+  {
+    "IdRegAsientoDiario": "1553",
+    "NºAsiento": "1553",
+    "FechaAsientoDiario": "01/16/11 18:27:50",
+    "Concepto": "Fra. 108412926 CY II",
+    "DocsRef": "1553"
+  },
+  {
+    "IdRegAsientoDiario": "1566",
+    "NºAsiento": "1565",
+    "FechaAsientoDiario": "01/17/11 17:59:03",
+    "Concepto": "Endoso derechos",
+    "DocsRef": "1566"
+  },
+  {
+    "IdRegAsientoDiario": "1542",
+    "NºAsiento": "1542",
+    "FechaAsientoDiario": "12/28/10 12:39:55",
+    "Concepto": "Fra. Fro20106100390 Correos",
+    "DocsRef": "1542"
+  },
+  {
+    "IdRegAsientoDiario": "1543",
+    "NºAsiento": "1543",
+    "FechaAsientoDiario": "12/28/10 12:47:05",
+    "Concepto": "Fra.77/2010 Nadia Quteishat",
+    "DocsRef": "1543"
+  },
+  {
+    "IdRegAsientoDiario": "1550",
+    "NºAsiento": "1550",
+    "FechaAsientoDiario": "01/16/11 15:45:16",
+    "Concepto": "Recibo 19 Prestamo CajaMadrid",
+    "DocsRef": "1550"
+  },
+  {
+    "IdRegAsientoDiario": "1551",
+    "NºAsiento": "1551",
+    "FechaAsientoDiario": "01/16/11 15:46:53",
+    "Concepto": "Recibo 21 Prestamo 11522192/92 (ICO)",
+    "DocsRef": "1551"
+  },
+  {
+    "IdRegAsientoDiario": "1582",
+    "NºAsiento": "1582",
+    "FechaAsientoDiario": "01/20/11 17:18:11",
+    "Concepto": "Fra. FRO20110344616 Correos",
+    "DocsRef": "1582"
+  },
+  {
+    "IdRegAsientoDiario": "1546",
+    "NºAsiento": "1546",
+    "FechaAsientoDiario": "12/28/10 13:00:53",
+    "Concepto": "Transferencia de Cima para pago minutas",
+    "DocsRef": "1546"
+  },
+  {
+    "IdRegAsientoDiario": "1577",
+    "NºAsiento": "1577",
+    "FechaAsientoDiario": "01/20/11 10:53:35",
+    "Concepto": "Liquidacion IRPF 4T 2010",
+    "DocsRef": "1577"
+  },
+  {
+    "IdRegAsientoDiario": "1569",
+    "NºAsiento": "1569",
+    "FechaAsientoDiario": "01/20/11 10:04:43",
+    "Concepto": "Fra. H000053 AS201",
+    "DocsRef": "1569"
+  },
+  {
+    "IdRegAsientoDiario": "1554",
+    "NºAsiento": "1554",
+    "FechaAsientoDiario": "01/17/11 09:39:00",
+    "Concepto": "Regularizacion anticipos",
+    "DocsRef": "1554"
+  },
+  {
+    "IdRegAsientoDiario": "1563",
+    "NºAsiento": "1563",
+    "FechaAsientoDiario": "01/17/11 16:08:58",
+    "Concepto": "Contingencia litigio Aura",
+    "DocsRef": "1563"
+  },
+  {
+    "IdRegAsientoDiario": "1588",
+    "NºAsiento": "1588",
+    "FechaAsientoDiario": "01/28/11 12:13:28",
+    "Concepto": "Liquidacion cuenta BP",
+    "DocsRef": "1588"
+  },
+  {
+    "IdRegAsientoDiario": "1589",
+    "NºAsiento": "1589",
+    "FechaAsientoDiario": "01/28/11 12:14:24",
+    "Concepto": "Traspaso cuentas",
+    "DocsRef": "1589"
+  },
+  {
+    "IdRegAsientoDiario": "1585",
+    "NºAsiento": "1585",
+    "FechaAsientoDiario": "01/27/11 18:19:41",
+    "Concepto": "Fra. FRO20110443617 Correos",
+    "DocsRef": "1585"
+  },
+  {
+    "IdRegAsientoDiario": "1580",
+    "NºAsiento": "1579",
+    "FechaAsientoDiario": "01/20/11 12:09:21",
+    "Concepto": "Liquidacion cuenta",
+    "DocsRef": "1580"
+  },
+  {
+    "IdRegAsientoDiario": "1581",
+    "NºAsiento": "1580",
+    "FechaAsientoDiario": "01/20/11 12:10:35",
+    "Concepto": "Fra. Comision OIE CajaMadrid",
+    "DocsRef": "1581"
+  },
+  {
+    "IdRegAsientoDiario": "1586",
+    "NºAsiento": "1586",
+    "FechaAsientoDiario": "01/27/11 18:21:26",
+    "Concepto": "Fra. FRO20110473013 Correos",
+    "DocsRef": "1586"
+  },
+  {
+    "IdRegAsientoDiario": "1587",
+    "NºAsiento": "1587",
+    "FechaAsientoDiario": "01/27/11 18:24:30",
+    "Concepto": "Fra. 7489 RMM",
+    "DocsRef": "1587"
+  },
+  {
+    "IdRegAsientoDiario": "1596",
+    "NºAsiento": "1596",
+    "FechaAsientoDiario": "02/07/11 17:55:06",
+    "Concepto": "Fra. FRO20110671824 Correos",
+    "DocsRef": "1596"
+  },
+  {
+    "IdRegAsientoDiario": "1597",
+    "NºAsiento": "1597",
+    "FechaAsientoDiario": "02/07/11 17:57:15",
+    "Concepto": "Fra. 005761/D/11/001831 Repsol",
+    "DocsRef": "1597"
+  },
+  {
+    "IdRegAsientoDiario": "1583",
+    "NºAsiento": "1583",
+    "FechaAsientoDiario": "01/24/11 17:03:52",
+    "Concepto": "Liquidacion IVA 4T 2010",
+    "DocsRef": "1583"
+  },
+  {
+    "IdRegAsientoDiario": "1584",
+    "NºAsiento": "1584",
+    "FechaAsientoDiario": "01/26/11 09:52:00",
+    "Concepto": "Fra. 201100000015054 Leasing Molinos",
+    "DocsRef": "1584"
+  },
+  {
+    "IdRegAsientoDiario": "1590",
+    "NºAsiento": "1590",
+    "FechaAsientoDiario": "01/31/11 17:04:55",
+    "Concepto": "Fra. 017/10NA (abono 211/2010) Track (M-607)",
+    "DocsRef": "1590"
+  },
+  {
+    "IdRegAsientoDiario": "1591",
+    "NºAsiento": "1591",
+    "FechaAsientoDiario": "01/31/11 17:07:13",
+    "Concepto": "Fra. 001/10NA (abono 210/2010) Track (M-607)",
+    "DocsRef": "1591"
+  },
+  {
+    "IdRegAsientoDiario": "1592",
+    "NºAsiento": "1592",
+    "FechaAsientoDiario": "01/31/11 17:10:48",
+    "Concepto": "Fra. 030/2011 Track (M-607)",
+    "DocsRef": "1592"
+  },
+  {
+    "IdRegAsientoDiario": "1593",
+    "NºAsiento": "1593",
+    "FechaAsientoDiario": "01/31/11 17:13:24",
+    "Concepto": "Fra. 031/2011 Track (M-607)",
+    "DocsRef": "1593"
+  },
+  {
+    "IdRegAsientoDiario": "1594",
+    "NºAsiento": "1594",
+    "FechaAsientoDiario": "02/04/11 10:47:40",
+    "Concepto": "Ingreso Ima para pago efectos",
+    "DocsRef": "1594"
+  },
+  {
+    "IdRegAsientoDiario": "1595",
+    "NºAsiento": "1595",
+    "FechaAsientoDiario": "02/04/11 11:10:40",
+    "Concepto": "Aval 4574 BancoGalicia",
+    "DocsRef": "1595"
+  },
+  {
+    "IdRegAsientoDiario": "339",
+    "NºAsiento": "337",
+    "FechaAsientoDiario": "06/08/09 09:43:20",
+    "Concepto": "Nómina Natalia Mayo 09 GIC#InCiv",
+    "DocsRef": "339"
+  },
+  {
+    "IdRegAsientoDiario": "341",
+    "NºAsiento": "339",
+    "FechaAsientoDiario": "06/08/09 09:54:32",
+    "Concepto": "Nómina Moises Mayo 09 GIC#InCiv",
+    "DocsRef": "341"
+  },
+  {
+    "IdRegAsientoDiario": "350",
+    "NºAsiento": "348",
+    "FechaAsientoDiario": "06/08/09 11:13:33",
+    "Concepto": "Provision fondos MariaCruz",
+    "DocsRef": "350"
+  },
+  {
+    "IdRegAsientoDiario": "345",
+    "NºAsiento": "343",
+    "FechaAsientoDiario": "06/08/09 10:30:42",
+    "Concepto": "Pago Repsol",
+    "DocsRef": "345"
+  },
+  {
+    "IdRegAsientoDiario": "467",
+    "NºAsiento": "460",
+    "FechaAsientoDiario": "08/04/09 18:35:00",
+    "Concepto": "Fra. 20090727010516631 Iberdrola",
+    "DocsRef": "467"
+  },
+  {
+    "IdRegAsientoDiario": "1267",
+    "NºAsiento": "1267",
+    "FechaAsientoDiario": "07/12/10 15:57:10",
+    "Concepto": "Fra. 224 Fragama",
+    "DocsRef": "1267"
+  },
+  {
+    "IdRegAsientoDiario": "1271",
+    "NºAsiento": "1271",
+    "FechaAsientoDiario": "07/13/10 09:45:54",
+    "Concepto": "Fra. 51100137 Precon",
+    "DocsRef": "1271"
+  },
+  {
+    "IdRegAsientoDiario": "1280",
+    "NºAsiento": "1280",
+    "FechaAsientoDiario": "07/13/10 11:30:36",
+    "Concepto": "Cancelacion cuenta Caja Segovia",
+    "DocsRef": "1280"
+  },
+  {
+    "IdRegAsientoDiario": "1281",
+    "NºAsiento": "1281",
+    "FechaAsientoDiario": "07/13/10 11:33:34",
+    "Concepto": "Recibo liquidacion Aval 267906 000 01",
+    "DocsRef": "1281"
+  },
+  {
+    "IdRegAsientoDiario": "1301",
+    "NºAsiento": "1301",
+    "FechaAsientoDiario": "07/26/10 13:02:02",
+    "Concepto": "Fra. 4469 Criado",
+    "DocsRef": "1301"
+  },
+  {
+    "IdRegAsientoDiario": "1302",
+    "NºAsiento": "1302",
+    "FechaAsientoDiario": "07/26/10 13:04:16",
+    "Concepto": "Fra. 91316 Criado",
+    "DocsRef": "1302"
+  },
+  {
+    "IdRegAsientoDiario": "1312",
+    "NºAsiento": "1312",
+    "FechaAsientoDiario": "07/30/10 10:44:27",
+    "Concepto": "Fra. TA3N10247915 Telefonica",
+    "DocsRef": "1312"
+  },
+  {
+    "IdRegAsientoDiario": "479",
+    "NºAsiento": "472",
+    "FechaAsientoDiario": "08/19/09 16:14:01",
+    "Concepto": "Fra. 20/2009/850267 SO FM-2 SAU",
+    "DocsRef": "479"
+  },
+  {
+    "IdRegAsientoDiario": "492",
+    "NºAsiento": "485",
+    "FechaAsientoDiario": "08/19/09 18:35:19",
+    "Concepto": "Traspaso cuentas",
+    "DocsRef": "492"
+  },
+  {
+    "IdRegAsientoDiario": "762",
+    "NºAsiento": "755",
+    "FechaAsientoDiario": "12/29/09 17:22:53",
+    "Concepto": "Fra. 164 Puntomira",
+    "DocsRef": "762"
+  },
+  {
+    "IdRegAsientoDiario": "842",
+    "NºAsiento": "835",
+    "FechaAsientoDiario": "01/28/10 10:55:57",
+    "Concepto": "Fra.2/2010 Nadia Quteishat",
+    "DocsRef": "842"
+  },
+  {
+    "IdRegAsientoDiario": "631",
+    "NºAsiento": "624",
+    "FechaAsientoDiario": "11/03/09 16:30:00",
+    "Concepto": "Fra. 09/0287/V Valle (Almendral)",
+    "DocsRef": "631"
+  },
+  {
+    "IdRegAsientoDiario": "1319",
+    "NºAsiento": "1319",
+    "FechaAsientoDiario": "07/30/10 12:01:04",
+    "Concepto": "Fra. 4462 Criado",
+    "DocsRef": "1319"
+  },
+  {
+    "IdRegAsientoDiario": "1321",
+    "NºAsiento": "1321",
+    "FechaAsientoDiario": "07/30/10 12:05:45",
+    "Concepto": "Fra. 301714 Serv y Lavados SS",
+    "DocsRef": "1321"
+  },
+  {
+    "IdRegAsientoDiario": "1330",
+    "NºAsiento": "1330",
+    "FechaAsientoDiario": "08/04/10 09:42:14",
+    "Concepto": "Fra. A00032675 MRW",
+    "DocsRef": "1330"
+  },
+  {
+    "IdRegAsientoDiario": "572",
+    "NºAsiento": "565",
+    "FechaAsientoDiario": "10/07/09 10:30:58",
+    "Concepto": "Fra. 6316 KartonIberica",
+    "DocsRef": "572"
+  },
+  {
+    "IdRegAsientoDiario": "1333",
+    "NºAsiento": "1333",
+    "FechaAsientoDiario": "08/09/10 12:57:55",
+    "Concepto": "Fra. 034617/D/10/003306-003408 Repsol",
+    "DocsRef": "1333"
+  },
+  {
+    "IdRegAsientoDiario": "575",
+    "NºAsiento": "568",
+    "FechaAsientoDiario": "10/07/09 10:41:07",
+    "Concepto": "Fra. 11 Solorio",
+    "DocsRef": "575"
+  },
+  {
+    "IdRegAsientoDiario": "1334",
+    "NºAsiento": "1334",
+    "FechaAsientoDiario": "08/10/10 12:16:51",
+    "Concepto": "Fra. 2134-2145-1996-1989-1913-1846 Repsol",
+    "DocsRef": "1334"
+  },
+  {
+    "IdRegAsientoDiario": "1335",
+    "NºAsiento": "1335",
+    "FechaAsientoDiario": "08/10/10 12:25:54",
+    "Concepto": "Fra. F. Almendral",
+    "DocsRef": "1335"
+  },
+  {
+    "IdRegAsientoDiario": "609",
+    "NºAsiento": "602",
+    "FechaAsientoDiario": "10/26/09 11:34:53",
+    "Concepto": "Fra. 118/09 Lasemer",
+    "DocsRef": "609"
+  },
+  {
+    "IdRegAsientoDiario": "581",
+    "NºAsiento": "574",
+    "FechaAsientoDiario": "10/07/09 10:57:53",
+    "Concepto": "Deuda bancaria de LP a CP",
+    "DocsRef": "581"
+  },
+  {
+    "IdRegAsientoDiario": "1237",
+    "NºAsiento": "482",
+    "FechaAsientoDiario": "06/30/10 19:08:47",
+    "Concepto": "Apertura 2010",
+    "DocsRef": "1237"
+  },
+  {
+    "IdRegAsientoDiario": "1336",
+    "NºAsiento": "1336",
+    "FechaAsientoDiario": "08/10/10 12:28:21",
+    "Concepto": "Fra. 224/10 Las Mayas",
+    "DocsRef": "1336"
+  },
+  {
+    "IdRegAsientoDiario": "799",
+    "NºAsiento": "792",
+    "FechaAsientoDiario": "01/12/10 16:30:07",
+    "Concepto": "Fra. 298 Aridos y Excavaciones 2008 (Almendral)",
+    "DocsRef": "799"
+  },
+  {
+    "IdRegAsientoDiario": "1348",
+    "NºAsiento": "1348",
+    "FechaAsientoDiario": "08/10/10 13:09:13",
+    "Concepto": "Nómina Philips Julio2010 GIC#InCiv",
+    "DocsRef": "1348"
+  },
+  {
+    "IdRegAsientoDiario": "1349",
+    "NºAsiento": "1349",
+    "FechaAsientoDiario": "08/10/10 13:12:55",
+    "Concepto": "Nómina Ruben. Julio10 GIC#InCiv",
+    "DocsRef": "1349"
+  },
+  {
+    "IdRegAsientoDiario": "1358",
+    "NºAsiento": "1358",
+    "FechaAsientoDiario": "08/25/10 18:44:29",
+    "Concepto": "Fra. 01/1020602 Poly-Klyn",
+    "DocsRef": "1358"
+  },
+  {
+    "IdRegAsientoDiario": "1363",
+    "NºAsiento": "1363",
+    "FechaAsientoDiario": "08/25/10 19:05:55",
+    "Concepto": "Fra. A-733 Gruas Guerrero",
+    "DocsRef": "1363"
+  },
+  {
+    "IdRegAsientoDiario": "1369",
+    "NºAsiento": "1369",
+    "FechaAsientoDiario": "08/30/10 12:28:46",
+    "Concepto": "Nómina Rafael Agosto2010 GIC#InCiv",
+    "DocsRef": "1369"
+  },
+  {
+    "IdRegAsientoDiario": "658",
+    "NºAsiento": "651",
+    "FechaAsientoDiario": "11/10/09 11:20:04",
+    "Concepto": "Fra. 13 Solorio",
+    "DocsRef": "658"
+  },
+  {
+    "IdRegAsientoDiario": "661",
+    "NºAsiento": "654",
+    "FechaAsientoDiario": "11/10/09 11:30:00",
+    "Concepto": "Fra. 911868 S. Santo Domingo (Almendral)",
+    "DocsRef": "661"
+  },
+  {
+    "IdRegAsientoDiario": "1370",
+    "NºAsiento": "1370",
+    "FechaAsientoDiario": "08/30/10 12:30:28",
+    "Concepto": "Nómina Finiquito Jose Manuel 2010 GIC#InCiv",
+    "DocsRef": "1370"
+  },
+  {
+    "IdRegAsientoDiario": "660",
+    "NºAsiento": "653",
+    "FechaAsientoDiario": "11/10/09 11:26:59",
+    "Concepto": "Fra. 911723 S. Santo Domingo (Almendral)",
+    "DocsRef": "660"
+  },
+  {
+    "IdRegAsientoDiario": "664",
+    "NºAsiento": "657",
+    "FechaAsientoDiario": "11/10/09 13:15:05",
+    "Concepto": "Fra. 262 Aridos y Excavaciones 2008 (Almendral)",
+    "DocsRef": "664"
+  },
+  {
+    "IdRegAsientoDiario": "665",
+    "NºAsiento": "658",
+    "FechaAsientoDiario": "11/10/09 13:17:09",
+    "Concepto": "Fra. 263 Aridos y Excavaciones 2008 (Almendral)",
+    "DocsRef": "665"
+  },
+  {
+    "IdRegAsientoDiario": "1368",
+    "NºAsiento": "1368",
+    "FechaAsientoDiario": "08/30/10 12:26:09",
+    "Concepto": "Nómina Finiquito Philips Agosto2010 GIC#InCiv",
+    "DocsRef": "1368"
+  },
+  {
+    "IdRegAsientoDiario": "1391",
+    "NºAsiento": "1391",
+    "FechaAsientoDiario": "09/08/10 17:06:54",
+    "Concepto": "Fra. 281/10 STK (M-607)",
+    "DocsRef": "1391"
+  },
+  {
+    "IdRegAsientoDiario": "1410",
+    "NºAsiento": "1410",
+    "FechaAsientoDiario": "09/16/10 12:48:35",
+    "Concepto": "Prestamo CM pago cuotas",
+    "DocsRef": "1410"
+  },
+  {
+    "IdRegAsientoDiario": "1412",
+    "NºAsiento": "1412",
+    "FechaAsientoDiario": "09/16/10 16:04:08",
+    "Concepto": "Recibo 14 Prestamo 11522192/92 (ICO)",
+    "DocsRef": "1412"
+  },
+  {
+    "IdRegAsientoDiario": "680",
+    "NºAsiento": "673",
+    "FechaAsientoDiario": "11/26/09 16:24:11",
+    "Concepto": "Fra. 20/2009/832146 Serv. Mant. Area-1",
+    "DocsRef": "680"
+  },
+  {
+    "IdRegAsientoDiario": "690",
+    "NºAsiento": "683",
+    "FechaAsientoDiario": "11/30/09 12:38:20",
+    "Concepto": "Fra. 09/0323/V Valle (Almendral)",
+    "DocsRef": "690"
+  },
+  {
+    "IdRegAsientoDiario": "728",
+    "NºAsiento": "721",
+    "FechaAsientoDiario": "12/17/09 13:00:26",
+    "Concepto": "Fra. 292 Aridos y Excavaciones 2008 (Almendral)",
+    "DocsRef": "728"
+  },
+  {
+    "IdRegAsientoDiario": "729",
+    "NºAsiento": "722",
+    "FechaAsientoDiario": "12/17/09 15:59:05",
+    "Concepto": "Fra. 329 Fragama",
+    "DocsRef": "729"
+  },
+  {
+    "IdRegAsientoDiario": "732",
+    "NºAsiento": "725",
+    "FechaAsientoDiario": "12/17/09 16:52:17",
+    "Concepto": "Fra. 157 Puntomira",
+    "DocsRef": "732"
+  },
+  {
+    "IdRegAsientoDiario": "731",
+    "NºAsiento": "724",
+    "FechaAsientoDiario": "12/17/09 16:12:12",
+    "Concepto": "Fra. 161 Puntomira",
+    "DocsRef": "731"
+  },
+  {
+    "IdRegAsientoDiario": "750",
+    "NºAsiento": "743",
+    "FechaAsientoDiario": "12/23/09 10:34:43",
+    "Concepto": "Fra. 913279 S. Santo Domingo (Almendral)",
+    "DocsRef": "750"
+  },
+  {
+    "IdRegAsientoDiario": "718",
+    "NºAsiento": "711",
+    "FechaAsientoDiario": "12/16/09 18:23:29",
+    "Concepto": "Fra. 912518 S. Santo Domingo (Almendral)",
+    "DocsRef": "718"
+  },
+  {
+    "IdRegAsientoDiario": "1413",
+    "NºAsiento": "1413",
+    "FechaAsientoDiario": "09/16/10 16:07:04",
+    "Concepto": "Recibo 15 Prestamo 11522192/92 (ICO)",
+    "DocsRef": "1413"
+  },
+  {
+    "IdRegAsientoDiario": "1414",
+    "NºAsiento": "1414",
+    "FechaAsientoDiario": "09/16/10 16:09:52",
+    "Concepto": "Recibo 12 Prestamo CajaMadrid",
+    "DocsRef": "1414"
+  },
+  {
+    "IdRegAsientoDiario": "1415",
+    "NºAsiento": "1415",
+    "FechaAsientoDiario": "09/16/10 16:11:12",
+    "Concepto": "Recibo 13 Prestamo CajaMadrid",
+    "DocsRef": "1415"
+  },
+  {
+    "IdRegAsientoDiario": "724",
+    "NºAsiento": "717",
+    "FechaAsientoDiario": "12/16/09 18:51:14",
+    "Concepto": "Fra. A00030915 MRW",
+    "DocsRef": "724"
+  },
+  {
+    "IdRegAsientoDiario": "1418",
+    "NºAsiento": "1418",
+    "FechaAsientoDiario": "09/21/10 08:47:09",
+    "Concepto": "Fra. 034617/D/10/004065 Repsol",
+    "DocsRef": "1418"
+  },
+  {
+    "IdRegAsientoDiario": "730",
+    "NºAsiento": "723",
+    "FechaAsientoDiario": "12/17/09 16:06:14",
+    "Concepto": "Fra. 363 Fragama",
+    "DocsRef": "730"
+  },
+  {
+    "IdRegAsientoDiario": "1419",
+    "NºAsiento": "1419",
+    "FechaAsientoDiario": "09/21/10 08:49:48",
+    "Concepto": "Fra. Fro20104402954 Correos",
+    "DocsRef": "1419"
+  },
+  {
+    "IdRegAsientoDiario": "721",
+    "NºAsiento": "714",
+    "FechaAsientoDiario": "12/16/09 18:39:09",
+    "Concepto": "Fra. 0295215452 SGS",
+    "DocsRef": "721"
+  },
+  {
+    "IdRegAsientoDiario": "722",
+    "NºAsiento": "715",
+    "FechaAsientoDiario": "12/16/09 18:42:20",
+    "Concepto": "Fra. 0295215453 SGS",
+    "DocsRef": "722"
+  },
+  {
+    "IdRegAsientoDiario": "742",
+    "NºAsiento": "735",
+    "FechaAsientoDiario": "12/21/09 18:48:52",
+    "Concepto": "Fra. 386 Fragama",
+    "DocsRef": "742"
+  },
+  {
+    "IdRegAsientoDiario": "743",
+    "NºAsiento": "736",
+    "FechaAsientoDiario": "12/21/09 18:49:36",
+    "Concepto": "Fra. 387 Fragama",
+    "DocsRef": "743"
+  },
+  {
+    "IdRegAsientoDiario": "1427",
+    "NºAsiento": "1427",
+    "FechaAsientoDiario": "09/23/10 16:52:31",
+    "Concepto": "Procedimiento UTE Accesos Madrid III",
+    "DocsRef": "1427"
+  },
+  {
+    "IdRegAsientoDiario": "1428",
+    "NºAsiento": "1428",
+    "FechaAsientoDiario": "09/23/10 17:00:38",
+    "Concepto": "Pago Ima",
+    "DocsRef": "1428"
+  },
+  {
+    "IdRegAsientoDiario": "1440",
+    "NºAsiento": "1440",
+    "FechaAsientoDiario": "09/30/10 11:24:15",
+    "Concepto": "Nómina Ruben. Septiembre10 GIC#InCiv",
+    "DocsRef": "1440"
+  },
+  {
+    "IdRegAsientoDiario": "1441",
+    "NºAsiento": "1441",
+    "FechaAsientoDiario": "09/30/10 11:25:21",
+    "Concepto": "Nómina Septiembre y Finiquito Rafael GIC#InCiv",
+    "DocsRef": "1441"
+  },
+  {
+    "IdRegAsientoDiario": "1442",
+    "NºAsiento": "1442",
+    "FechaAsientoDiario": "10/01/10 11:13:51",
+    "Concepto": "Fra. 13_10 emitida Certificacion 3  DGC_CM",
+    "DocsRef": "1442"
+  },
+  {
+    "IdRegAsientoDiario": "1444",
+    "NºAsiento": "1444",
+    "FechaAsientoDiario": "10/01/10 17:43:49",
+    "Concepto": "Fra. 28-J084-399452 Movistar",
+    "DocsRef": "1444"
+  },
+  {
+    "IdRegAsientoDiario": "733",
+    "NºAsiento": "726",
+    "FechaAsientoDiario": "12/17/09 16:54:53",
+    "Concepto": "Fra. 28 Fco Delgado",
+    "DocsRef": "733"
+  },
+  {
+    "IdRegAsientoDiario": "1469",
+    "NºAsiento": "1469",
+    "FechaAsientoDiario": "10/15/10 16:14:47",
+    "Concepto": "Aval 4574 BancoGalicia",
+    "DocsRef": "1469"
+  },
+  {
+    "IdRegAsientoDiario": "1437",
+    "NºAsiento": "1437",
+    "FechaAsientoDiario": "09/29/10 16:12:39",
+    "Concepto": "Fra. 10 2006 Blobasa",
+    "DocsRef": "1437"
+  },
+  {
+    "IdRegAsientoDiario": "1540",
+    "NºAsiento": "1540",
+    "FechaAsientoDiario": "12/22/10 17:57:24",
+    "Concepto": "Fra. Fro20106032667 Correos",
+    "DocsRef": "1540"
+  },
+  {
+    "IdRegAsientoDiario": "741",
+    "NºAsiento": "734",
+    "FechaAsientoDiario": "12/21/09 18:47:17",
+    "Concepto": "Fra. 385 Fragama",
+    "DocsRef": "741"
+  },
+  {
+    "IdRegAsientoDiario": "1548",
+    "NºAsiento": "1548",
+    "FechaAsientoDiario": "12/29/10 19:35:05",
+    "Concepto": "Amortizaciones 2010",
+    "DocsRef": "1548"
+  },
+  {
+    "IdRegAsientoDiario": "737",
+    "NºAsiento": "730",
+    "FechaAsientoDiario": "12/17/09 17:15:26",
+    "Concepto": "Fra. 1176/09 Serinco",
+    "DocsRef": "737"
+  },
+  {
+    "IdRegAsientoDiario": "662",
+    "NºAsiento": "655",
+    "FechaAsientoDiario": "11/10/09 11:33:11",
+    "Concepto": "Fra. 904 Pasarela Medios (Almendral)",
+    "DocsRef": "662"
+  },
+  {
+    "IdRegAsientoDiario": "758",
+    "NºAsiento": "751",
+    "FechaAsientoDiario": "12/26/09 12:02:28",
+    "Concepto": "Fra. 905 Puente Medios (Almendral)",
+    "DocsRef": "758"
+  },
+  {
+    "IdRegAsientoDiario": "739",
+    "NºAsiento": "732",
+    "FechaAsientoDiario": "12/21/09 17:48:33",
+    "Concepto": "Fra. 20090637 Juan Antonio Mesa",
+    "DocsRef": "739"
+  },
+  {
+    "IdRegAsientoDiario": "751",
+    "NºAsiento": "744",
+    "FechaAsientoDiario": "12/23/09 10:38:16",
+    "Concepto": "Fra. 20/2009/189239 Serv. Mant. Area-1",
+    "DocsRef": "751"
+  },
+  {
+    "IdRegAsientoDiario": "752",
+    "NºAsiento": "745",
+    "FechaAsientoDiario": "12/23/09 11:01:27",
+    "Concepto": "Proyecto Restauracion Natural Resources Research and Development, S.L.U",
+    "DocsRef": "752"
+  },
+  {
+    "IdRegAsientoDiario": "761",
+    "NºAsiento": "754",
+    "FechaAsientoDiario": "12/29/09 17:19:48",
+    "Concepto": "Fra. 163 Puntomira",
+    "DocsRef": "761"
+  },
+  {
+    "IdRegAsientoDiario": "801",
+    "NºAsiento": "794",
+    "FechaAsientoDiario": "01/12/10 16:39:40",
+    "Concepto": "Avales Caja Madrid",
+    "DocsRef": "801"
+  },
+  {
+    "IdRegAsientoDiario": "802",
+    "NºAsiento": "795",
+    "FechaAsientoDiario": "01/12/10 16:42:25",
+    "Concepto": "Fra. Comision OIE CajaMadrid",
+    "DocsRef": "802"
+  },
+  {
+    "IdRegAsientoDiario": "803",
+    "NºAsiento": "796",
+    "FechaAsientoDiario": "01/12/10 16:46:04",
+    "Concepto": "Liquidacion cuenta CM",
+    "DocsRef": "803"
+  },
+  {
+    "IdRegAsientoDiario": "800",
+    "NºAsiento": "793",
+    "FechaAsientoDiario": "01/12/10 16:37:18",
+    "Concepto": "Pago tarjeta CM",
+    "DocsRef": "800"
+  },
+  {
+    "IdRegAsientoDiario": "783",
+    "NºAsiento": "776",
+    "FechaAsientoDiario": "01/11/10 18:16:23",
+    "Concepto": "Fra. 02/10 Cima",
+    "DocsRef": "783"
+  },
+  {
+    "IdRegAsientoDiario": "788",
+    "NºAsiento": "781",
+    "FechaAsientoDiario": "01/12/10 11:26:54",
+    "Concepto": "Fra. 004162/D/10/000005 Repsol",
+    "DocsRef": "788"
+  },
+  {
+    "IdRegAsientoDiario": "784",
+    "NºAsiento": "777",
+    "FechaAsientoDiario": "01/11/10 18:19:34",
+    "Concepto": "Fra. 01/10 Cima",
+    "DocsRef": "784"
+  },
+  {
+    "IdRegAsientoDiario": "914",
+    "NºAsiento": "906",
+    "FechaAsientoDiario": "02/25/10 12:57:36",
+    "Concepto": "Fra. Cl0397184007 Vodafone",
+    "DocsRef": "914"
+  },
+  {
+    "IdRegAsientoDiario": "789",
+    "NºAsiento": "782",
+    "FechaAsientoDiario": "01/12/10 11:29:31",
+    "Concepto": "Fra. 2010000000001768 Madrid Leasing. Terracan",
+    "DocsRef": "789"
+  },
+  {
+    "IdRegAsientoDiario": "791",
+    "NºAsiento": "784",
+    "FechaAsientoDiario": "01/12/10 11:36:29",
+    "Concepto": "Fra. 1314/09 Serinco",
+    "DocsRef": "791"
+  },
+  {
+    "IdRegAsientoDiario": "918",
+    "NºAsiento": "910",
+    "FechaAsientoDiario": "02/25/10 17:48:58",
+    "Concepto": "Nómina  Miguel Navarro Febrero 2010 GIC#InCiv",
+    "DocsRef": "918"
+  },
+  {
+    "IdRegAsientoDiario": "792",
+    "NºAsiento": "785",
+    "FechaAsientoDiario": "01/12/10 11:43:46",
+    "Concepto": "Fra. 15 Solorio",
+    "DocsRef": "792"
+  },
+  {
+    "IdRegAsientoDiario": "845",
+    "NºAsiento": "838",
+    "FechaAsientoDiario": "01/29/10 09:58:36",
+    "Concepto": "Fra. 01_10 emitida Certificacion 7  DCEE",
+    "DocsRef": "845"
+  },
+  {
+    "IdRegAsientoDiario": "809",
+    "NºAsiento": "802",
+    "FechaAsientoDiario": "01/19/10 15:53:31",
+    "Concepto": "Fra. 03100110031193 UnionFenosa",
+    "DocsRef": "809"
+  },
+  {
+    "IdRegAsientoDiario": "944",
+    "NºAsiento": "936",
+    "FechaAsientoDiario": "03/15/10 15:45:11",
+    "Concepto": "Informe auditoria BBVA",
+    "DocsRef": "944"
+  },
+  {
+    "IdRegAsientoDiario": "917",
+    "NºAsiento": "909",
+    "FechaAsientoDiario": "02/25/10 17:45:53",
+    "Concepto": "Nómina  Juan Jose Febrero 2010 GIC#InCiv",
+    "DocsRef": "917"
+  },
+  {
+    "IdRegAsientoDiario": "941",
+    "NºAsiento": "933",
+    "FechaAsientoDiario": "03/15/10 12:32:24",
+    "Concepto": "Verificacion registral BBVA",
+    "DocsRef": "941"
+  },
+  {
+    "IdRegAsientoDiario": "942",
+    "NºAsiento": "934",
+    "FechaAsientoDiario": "03/15/10 12:34:07",
+    "Concepto": "Intereses Barloworld Mera",
+    "DocsRef": "942"
+  },
+  {
+    "IdRegAsientoDiario": "797",
+    "NºAsiento": "790",
+    "FechaAsientoDiario": "01/12/10 11:58:36",
+    "Concepto": "Pago Tasa Certificacion 5 Almendral",
+    "DocsRef": "797"
+  },
+  {
+    "IdRegAsientoDiario": "790",
+    "NºAsiento": "783",
+    "FechaAsientoDiario": "01/12/10 11:31:40",
+    "Concepto": "Fra. 0295215493 SGS",
+    "DocsRef": "790"
+  },
+  {
+    "IdRegAsientoDiario": "793",
+    "NºAsiento": "786",
+    "FechaAsientoDiario": "01/12/10 11:46:16",
+    "Concepto": "Fra. 16 Solorio",
+    "DocsRef": "793"
+  },
+  {
+    "IdRegAsientoDiario": "794",
+    "NºAsiento": "787",
+    "FechaAsientoDiario": "01/12/10 11:48:05",
+    "Concepto": "Fra. Diciembre Credito Y Caucion",
+    "DocsRef": "794"
+  },
+  {
+    "IdRegAsientoDiario": "795",
+    "NºAsiento": "788",
+    "FechaAsientoDiario": "01/12/10 11:50:22",
+    "Concepto": "Cobro Accidente Groupama",
+    "DocsRef": "795"
+  },
+  {
+    "IdRegAsientoDiario": "796",
+    "NºAsiento": "789",
+    "FechaAsientoDiario": "01/12/10 11:54:35",
+    "Concepto": "Sancion 190450353495 DGTrafico",
+    "DocsRef": "796"
+  },
+  {
+    "IdRegAsientoDiario": "798",
+    "NºAsiento": "791",
+    "FechaAsientoDiario": "01/12/10 12:11:31",
+    "Concepto": "Fra. A01/2010 Emilio Verdasco",
+    "DocsRef": "798"
+  },
+  {
+    "IdRegAsientoDiario": "950",
+    "NºAsiento": "942",
+    "FechaAsientoDiario": "03/16/10 12:08:53",
+    "Concepto": "Fra. 394-360-301-242-374-478 ES. Repsol",
+    "DocsRef": "950"
+  },
+  {
+    "IdRegAsientoDiario": "823",
+    "NºAsiento": "816",
+    "FechaAsientoDiario": "01/26/10 18:36:25",
+    "Concepto": "Fra. Cl0390880650 Vodafone",
+    "DocsRef": "823"
+  },
+  {
+    "IdRegAsientoDiario": "824",
+    "NºAsiento": "817",
+    "FechaAsientoDiario": "01/26/10 18:43:36",
+    "Concepto": "Fra. 201000119010429564 Iberdrola",
+    "DocsRef": "824"
+  },
+  {
+    "IdRegAsientoDiario": "825",
+    "NºAsiento": "818",
+    "FechaAsientoDiario": "01/26/10 18:46:40",
+    "Concepto": "Fra. 100374617 CY II",
+    "DocsRef": "825"
+  },
+  {
+    "IdRegAsientoDiario": "826",
+    "NºAsiento": "819",
+    "FechaAsientoDiario": "01/26/10 18:50:54",
+    "Concepto": "Fra. TA3FB0237294 Telefonica",
+    "DocsRef": "826"
+  },
+  {
+    "IdRegAsientoDiario": "827",
+    "NºAsiento": "820",
+    "FechaAsientoDiario": "01/26/10 18:54:14",
+    "Concepto": "Fra. TA3FB0237295 Telefonica",
+    "DocsRef": "827"
+  },
+  {
+    "IdRegAsientoDiario": "828",
+    "NºAsiento": "821",
+    "FechaAsientoDiario": "01/26/10 18:58:39",
+    "Concepto": "Fra. A02/2010 Emilio Verdasco",
+    "DocsRef": "828"
+  },
+  {
+    "IdRegAsientoDiario": "829",
+    "NºAsiento": "822",
+    "FechaAsientoDiario": "01/26/10 19:00:19",
+    "Concepto": "Fra. A03/2010 Emilio Verdasco",
+    "DocsRef": "829"
+  },
+  {
+    "IdRegAsientoDiario": "806",
+    "NºAsiento": "799",
+    "FechaAsientoDiario": "01/14/10 15:59:29",
+    "Concepto": "Fra. 2009/2268 COPY 5",
+    "DocsRef": "806"
+  },
+  {
+    "IdRegAsientoDiario": "807",
+    "NºAsiento": "800",
+    "FechaAsientoDiario": "01/19/10 12:40:45",
+    "Concepto": "Fra. 20/2009/833685 Serv. Mant. Area-1",
+    "DocsRef": "807"
+  },
+  {
+    "IdRegAsientoDiario": "808",
+    "NºAsiento": "801",
+    "FechaAsientoDiario": "01/19/10 13:00:41",
+    "Concepto": "Fra. FRO20104105856 Correos",
+    "DocsRef": "808"
+  },
+  {
+    "IdRegAsientoDiario": "830",
+    "NºAsiento": "823",
+    "FechaAsientoDiario": "01/26/10 19:02:09",
+    "Concepto": "Fra. 100246 S. Santo Domingo (Almendral)",
+    "DocsRef": "830"
+  },
+  {
+    "IdRegAsientoDiario": "831",
+    "NºAsiento": "824",
+    "FechaAsientoDiario": "01/26/10 19:05:16",
+    "Concepto": "Fra. 201000000016820 Leasing Molinos",
+    "DocsRef": "831"
+  },
+  {
+    "IdRegAsientoDiario": "832",
+    "NºAsiento": "825",
+    "FechaAsientoDiario": "01/26/10 19:11:14",
+    "Concepto": "Liquidacion IRPF 4T",
+    "DocsRef": "832"
+  },
+  {
+    "IdRegAsientoDiario": "833",
+    "NºAsiento": "826",
+    "FechaAsientoDiario": "01/26/10 19:16:27",
+    "Concepto": "Aval 4574 BancoGalicia",
+    "DocsRef": "833"
+  },
+  {
+    "IdRegAsientoDiario": "810",
+    "NºAsiento": "803",
+    "FechaAsientoDiario": "01/19/10 15:58:39",
+    "Concepto": "Fra. 20100113010498621 Iberdrola",
+    "DocsRef": "810"
+  },
+  {
+    "IdRegAsientoDiario": "811",
+    "NºAsiento": "804",
+    "FechaAsientoDiario": "01/19/10 16:06:44",
+    "Concepto": "Fra. 4  Cerraex (Almendral)",
+    "DocsRef": "811"
+  },
+  {
+    "IdRegAsientoDiario": "813",
+    "NºAsiento": "806",
+    "FechaAsientoDiario": "01/19/10 17:10:27",
+    "Concepto": "Fra.1/2010 Nadia Quteishat",
+    "DocsRef": "813"
+  },
+  {
+    "IdRegAsientoDiario": "869",
+    "NºAsiento": "861",
+    "FechaAsientoDiario": "02/08/10 11:12:47",
+    "Concepto": "Recibo 8 Prestamo CajaMadrid",
+    "DocsRef": "869"
+  },
+  {
+    "IdRegAsientoDiario": "933",
+    "NºAsiento": "925",
+    "FechaAsientoDiario": "03/09/10 18:42:19",
+    "Concepto": "Fra. 31 Aridos y Excavaciones 2008 (Almendral)",
+    "DocsRef": "933"
+  },
+  {
+    "IdRegAsientoDiario": "919",
+    "NºAsiento": "911",
+    "FechaAsientoDiario": "03/01/10 16:17:46",
+    "Concepto": "Fra. 1701914467 Hilti",
+    "DocsRef": "919"
+  },
+  {
+    "IdRegAsientoDiario": "814",
+    "NºAsiento": "807",
+    "FechaAsientoDiario": "01/19/10 17:14:05",
+    "Concepto": "Fra. 1/10 Antonio Mateo",
+    "DocsRef": "814"
+  },
+  {
+    "IdRegAsientoDiario": "847",
+    "NºAsiento": "840",
+    "FechaAsientoDiario": "02/01/10 17:57:51",
+    "Concepto": "Fra. 004162/D/10/000150 Repsol",
+    "DocsRef": "847"
+  },
+  {
+    "IdRegAsientoDiario": "934",
+    "NºAsiento": "926",
+    "FechaAsientoDiario": "03/09/10 18:47:48",
+    "Concepto": "Fra. Comision OIE CajaMadrid",
+    "DocsRef": "934"
+  },
+  {
+    "IdRegAsientoDiario": "1008",
+    "NºAsiento": "999",
+    "FechaAsientoDiario": "04/07/10 10:33:14",
+    "Concepto": "Embargo Ejc Titulos Judiciales 197/2010",
+    "DocsRef": "1008"
+  },
+  {
+    "IdRegAsientoDiario": "1001",
+    "NºAsiento": "992",
+    "FechaAsientoDiario": "04/06/10 17:41:00",
+    "Concepto": "Fra. 28-D084-171698 Movistar",
+    "DocsRef": "1001"
+  },
+  {
+    "IdRegAsientoDiario": "841",
+    "NºAsiento": "834",
+    "FechaAsientoDiario": "01/28/10 10:52:32",
+    "Concepto": "Fra. 2/10 Antonio Mateo",
+    "DocsRef": "841"
+  },
+  {
+    "IdRegAsientoDiario": "843",
+    "NºAsiento": "836",
+    "FechaAsientoDiario": "01/28/10 10:57:57",
+    "Concepto": "Fra.05.10 Ignacio Rios",
+    "DocsRef": "843"
+  },
+  {
+    "IdRegAsientoDiario": "844",
+    "NºAsiento": "837",
+    "FechaAsientoDiario": "01/28/10 11:00:50",
+    "Concepto": "Fra.01.10 Fernando Tomas",
+    "DocsRef": "844"
+  },
+  {
+    "IdRegAsientoDiario": "846",
+    "NºAsiento": "839",
+    "FechaAsientoDiario": "02/01/10 17:55:28",
+    "Concepto": "Fra. 004162/D/10/000094 Repsol",
+    "DocsRef": "846"
+  },
+  {
+    "IdRegAsientoDiario": "834",
+    "NºAsiento": "827",
+    "FechaAsientoDiario": "01/26/10 19:21:10",
+    "Concepto": "Fra. 55554330 ES. Cepsa",
+    "DocsRef": "834"
+  },
+  {
+    "IdRegAsientoDiario": "935",
+    "NºAsiento": "927",
+    "FechaAsientoDiario": "03/09/10 18:49:46",
+    "Concepto": "Aval 027958 BancoPopular",
+    "DocsRef": "935"
+  },
+  {
+    "IdRegAsientoDiario": "938",
+    "NºAsiento": "930",
+    "FechaAsientoDiario": "03/09/10 00:00:00",
+    "Concepto": "Fra. Fro20101231059 Correos",
+    "DocsRef": "938"
+  },
+  {
+    "IdRegAsientoDiario": "913",
+    "NºAsiento": "905",
+    "FechaAsientoDiario": "02/22/10 16:28:02",
+    "Concepto": "Fra. 0295215530 SGS",
+    "DocsRef": "913"
+  },
+  {
+    "IdRegAsientoDiario": "865",
+    "NºAsiento": "857",
+    "FechaAsientoDiario": "02/08/10 09:47:40",
+    "Concepto": "Fra. Movistar Almendral",
+    "DocsRef": "865"
+  },
+  {
+    "IdRegAsientoDiario": "936",
+    "NºAsiento": "928",
+    "FechaAsientoDiario": "03/09/10 18:56:41",
+    "Concepto": "Pago cuotas SS Enero",
+    "DocsRef": "936"
+  },
+  {
+    "IdRegAsientoDiario": "937",
+    "NºAsiento": "929",
+    "FechaAsientoDiario": "03/09/10 18:58:16",
+    "Concepto": "Servicios telematicos BBVA",
+    "DocsRef": "937"
+  },
+  {
+    "IdRegAsientoDiario": "955",
+    "NºAsiento": "947",
+    "FechaAsientoDiario": "03/16/10 12:54:09",
+    "Concepto": "Fra. F. Cristo",
+    "DocsRef": "955"
+  },
+  {
+    "IdRegAsientoDiario": "915",
+    "NºAsiento": "907",
+    "FechaAsientoDiario": "02/25/10 17:34:56",
+    "Concepto": "Nómina Ruben. Febrero 10 GIC#InCiv",
+    "DocsRef": "915"
+  },
+  {
+    "IdRegAsientoDiario": "916",
+    "NºAsiento": "908",
+    "FechaAsientoDiario": "02/25/10 17:36:47",
+    "Concepto": "Nómina Jose Manuel Febrero 2010 GIC#InCiv",
+    "DocsRef": "916"
+  },
+  {
+    "IdRegAsientoDiario": "939",
+    "NºAsiento": "931",
+    "FechaAsientoDiario": "03/09/10 19:14:26",
+    "Concepto": "Fra. 033042/D/10/004020 Repsol",
+    "DocsRef": "939"
+  },
+  {
+    "IdRegAsientoDiario": "940",
+    "NºAsiento": "932",
+    "FechaAsientoDiario": "03/09/10 19:17:11",
+    "Concepto": "Fra. 69904 Beef Place",
+    "DocsRef": "940"
+  },
+  {
+    "IdRegAsientoDiario": "920",
+    "NºAsiento": "912",
+    "FechaAsientoDiario": "03/03/10 10:26:36",
+    "Concepto": "Fra. GC-163312010 Eurowebs",
+    "DocsRef": "920"
+  },
+  {
+    "IdRegAsientoDiario": "922",
+    "NºAsiento": "914",
+    "FechaAsientoDiario": "03/03/10 10:39:18",
+    "Concepto": "Poliza 0730986027695",
+    "DocsRef": "922"
+  },
+  {
+    "IdRegAsientoDiario": "951",
+    "NºAsiento": "943",
+    "FechaAsientoDiario": "03/16/10 12:14:01",
+    "Concepto": "Fra. 417-328-380 Carburantes Higuera",
+    "DocsRef": "951"
+  },
+  {
+    "IdRegAsientoDiario": "952",
+    "NºAsiento": "944",
+    "FechaAsientoDiario": "03/16/10 12:20:33",
+    "Concepto": "Pago Tasa 50 ITV",
+    "DocsRef": "952"
+  },
+  {
+    "IdRegAsientoDiario": "956",
+    "NºAsiento": "948",
+    "FechaAsientoDiario": "03/16/10 12:57:01",
+    "Concepto": "Fra. Muñoz y Martin",
+    "DocsRef": "956"
+  },
+  {
+    "IdRegAsientoDiario": "812",
+    "NºAsiento": "805",
+    "FechaAsientoDiario": "01/19/10 17:03:42",
+    "Concepto": "Fra. TA3FC0240037 Telefonica",
+    "DocsRef": "812"
+  },
+  {
+    "IdRegAsientoDiario": "855",
+    "NºAsiento": "848",
+    "FechaAsientoDiario": "02/05/10 11:11:22",
+    "Concepto": "Traspaso cuentas",
+    "DocsRef": "855"
+  },
+  {
+    "IdRegAsientoDiario": "856",
+    "NºAsiento": "849",
+    "FechaAsientoDiario": "02/05/10 11:14:47",
+    "Concepto": "Liquidacion cuenta BP",
+    "DocsRef": "856"
+  },
+  {
+    "IdRegAsientoDiario": "857",
+    "NºAsiento": "850",
+    "FechaAsientoDiario": "02/05/10 11:23:36",
+    "Concepto": "Pastor Plan Mixto",
+    "DocsRef": "857"
+  },
+  {
+    "IdRegAsientoDiario": "858",
+    "NºAsiento": "851",
+    "FechaAsientoDiario": "02/05/10 11:45:36",
+    "Concepto": "Pago cuotas SS Febrero",
+    "DocsRef": "858"
+  },
+  {
+    "IdRegAsientoDiario": "859",
+    "NºAsiento": "852",
+    "FechaAsientoDiario": "02/05/10 11:47:30",
+    "Concepto": "Pago cuotas SS Diciembre",
+    "DocsRef": "859"
+  },
+  {
+    "IdRegAsientoDiario": "861",
+    "NºAsiento": "853",
+    "FechaAsientoDiario": "02/05/10 11:53:53",
+    "Concepto": "Transferencia de Cima",
+    "DocsRef": "861"
+  },
+  {
+    "IdRegAsientoDiario": "862",
+    "NºAsiento": "854",
+    "FechaAsientoDiario": "02/08/10 09:33:35",
+    "Concepto": "Fra. 169-171-194-222 ES. Repsol",
+    "DocsRef": "862"
+  },
+  {
+    "IdRegAsientoDiario": "848",
+    "NºAsiento": "841",
+    "FechaAsientoDiario": "02/02/10 15:24:48",
+    "Concepto": "Fra. TA3FC0240038 Telefonica",
+    "DocsRef": "848"
+  },
+  {
+    "IdRegAsientoDiario": "850",
+    "NºAsiento": "843",
+    "FechaAsientoDiario": "02/02/10 16:07:54",
+    "Concepto": "Nómina  Juan Jose Enero 2010 GIC#InCiv",
+    "DocsRef": "850"
+  },
+  {
+    "IdRegAsientoDiario": "957",
+    "NºAsiento": "949",
+    "FechaAsientoDiario": "03/16/10 12:59:53",
+    "Concepto": "Fra. R. Stigi",
+    "DocsRef": "957"
+  },
+  {
+    "IdRegAsientoDiario": "947",
+    "NºAsiento": "939",
+    "FechaAsientoDiario": "03/16/10 10:56:51",
+    "Concepto": "Fra. 20100308010578831 Iberdrola",
+    "DocsRef": "947"
+  },
+  {
+    "IdRegAsientoDiario": "904",
+    "NºAsiento": "896",
+    "FechaAsientoDiario": "02/18/10 17:19:56",
+    "Concepto": "Avales 026230 al 026235 BancoPopular",
+    "DocsRef": "904"
+  },
+  {
+    "IdRegAsientoDiario": "863",
+    "NºAsiento": "855",
+    "FechaAsientoDiario": "02/08/10 09:39:14",
+    "Concepto": "Fra. T. Almendral",
+    "DocsRef": "863"
+  },
+  {
+    "IdRegAsientoDiario": "912",
+    "NºAsiento": "904",
+    "FechaAsientoDiario": "02/22/10 16:26:37",
+    "Concepto": "Fra. 0295215531 SGS",
+    "DocsRef": "912"
+  },
+  {
+    "IdRegAsientoDiario": "866",
+    "NºAsiento": "858",
+    "FechaAsientoDiario": "02/08/10 09:50:38",
+    "Concepto": "Pago gastos Almendral",
+    "DocsRef": "866"
+  },
+  {
+    "IdRegAsientoDiario": "879",
+    "NºAsiento": "871",
+    "FechaAsientoDiario": "02/08/10 18:00:57",
+    "Concepto": "Servicios telematicos BBVA",
+    "DocsRef": "879"
+  },
+  {
+    "IdRegAsientoDiario": "864",
+    "NºAsiento": "856",
+    "FechaAsientoDiario": "02/08/10 09:44:26",
+    "Concepto": "Fra. B-015 O.Publicas",
+    "DocsRef": "864"
+  },
+  {
+    "IdRegAsientoDiario": "880",
+    "NºAsiento": "872",
+    "FechaAsientoDiario": "02/08/10 18:02:28",
+    "Concepto": "Fra. Enero10 Credito Y Caucion",
+    "DocsRef": "880"
+  },
+  {
+    "IdRegAsientoDiario": "881",
+    "NºAsiento": "873",
+    "FechaAsientoDiario": "02/08/10 18:34:36",
+    "Concepto": "Fra. A00031345 MRW",
+    "DocsRef": "881"
+  },
+  {
+    "IdRegAsientoDiario": "884",
+    "NºAsiento": "876",
+    "FechaAsientoDiario": "02/08/10 18:49:40",
+    "Concepto": "Fra. 11 Puntomira",
+    "DocsRef": "884"
+  },
+  {
+    "IdRegAsientoDiario": "995",
+    "NºAsiento": "987",
+    "FechaAsientoDiario": "04/05/10 16:51:34",
+    "Concepto": "Pago Tasa Certificacion 7 Almendral",
+    "DocsRef": "995"
+  },
+  {
+    "IdRegAsientoDiario": "921",
+    "NºAsiento": "913",
+    "FechaAsientoDiario": "03/03/10 10:36:08",
+    "Concepto": "Limpieza oficina Almendral",
+    "DocsRef": "921"
+  },
+  {
+    "IdRegAsientoDiario": "836",
+    "NºAsiento": "829",
+    "FechaAsientoDiario": "01/26/10 19:32:30",
+    "Concepto": "Fra. FRO2010417167 Correos",
+    "DocsRef": "836"
+  },
+  {
+    "IdRegAsientoDiario": "849",
+    "NºAsiento": "842",
+    "FechaAsientoDiario": "02/02/10 16:00:25",
+    "Concepto": "Nómina Jose Manuel Enero 2010 GIC#InCiv",
+    "DocsRef": "849"
+  },
+  {
+    "IdRegAsientoDiario": "851",
+    "NºAsiento": "844",
+    "FechaAsientoDiario": "02/02/10 16:11:37",
+    "Concepto": "Nómina  Miguel Navarro Enero 2010 GIC#InCiv",
+    "DocsRef": "851"
+  },
+  {
+    "IdRegAsientoDiario": "852",
+    "NºAsiento": "845",
+    "FechaAsientoDiario": "02/02/10 16:15:28",
+    "Concepto": "Nómina  Luis Gonzalez Enero 2010 GIC#InCiv",
+    "DocsRef": "852"
+  },
+  {
+    "IdRegAsientoDiario": "899",
+    "NºAsiento": "891",
+    "FechaAsientoDiario": "02/17/10 11:30:50",
+    "Concepto": "Fra. 02/10 Santiago Bujan",
+    "DocsRef": "899"
+  },
+  {
+    "IdRegAsientoDiario": "900",
+    "NºAsiento": "892",
+    "FechaAsientoDiario": "02/17/10 11:35:39",
+    "Concepto": "Fra. Fro20100811392 Correos",
+    "DocsRef": "900"
+  },
+  {
+    "IdRegAsientoDiario": "888",
+    "NºAsiento": "880",
+    "FechaAsientoDiario": "02/10/10 18:35:22",
+    "Concepto": "Fra. 2010000000038805 Madrid Leasing. Terracan",
+    "DocsRef": "888"
+  },
+  {
+    "IdRegAsientoDiario": "907",
+    "NºAsiento": "899",
+    "FechaAsientoDiario": "02/22/10 10:06:43",
+    "Concepto": "Fra. 101146 S. Santo Domingo (Almendral)",
+    "DocsRef": "907"
+  },
+  {
+    "IdRegAsientoDiario": "908",
+    "NºAsiento": "900",
+    "FechaAsientoDiario": "02/22/10 10:09:54",
+    "Concepto": "Fra. 20100216010419842 Iberdrola",
+    "DocsRef": "908"
+  },
+  {
+    "IdRegAsientoDiario": "867",
+    "NºAsiento": "859",
+    "FechaAsientoDiario": "02/08/10 10:09:36",
+    "Concepto": "Fra.10020-10021 DENSL",
+    "DocsRef": "867"
+  },
+  {
+    "IdRegAsientoDiario": "868",
+    "NºAsiento": "860",
+    "FechaAsientoDiario": "02/08/10 11:09:52",
+    "Concepto": "Recibo 10 Prestamo 11522192/92 (ICO)",
+    "DocsRef": "868"
+  },
+  {
+    "IdRegAsientoDiario": "870",
+    "NºAsiento": "862",
+    "FechaAsientoDiario": "02/08/10 11:21:49",
+    "Concepto": "Pago tarjeta CM",
+    "DocsRef": "870"
+  },
+  {
+    "IdRegAsientoDiario": "871",
+    "NºAsiento": "863",
+    "FechaAsientoDiario": "02/08/10 11:28:44",
+    "Concepto": "Liquidacion cuenta CM",
+    "DocsRef": "871"
+  },
+  {
+    "IdRegAsientoDiario": "872",
+    "NºAsiento": "864",
+    "FechaAsientoDiario": "02/08/10 11:37:57",
+    "Concepto": "Fra. TA3FB0250761 Telefonica (Almendral)",
+    "DocsRef": "872"
+  },
+  {
+    "IdRegAsientoDiario": "873",
+    "NºAsiento": "865",
+    "FechaAsientoDiario": "02/08/10 11:42:59",
+    "Concepto": "Fra. Comision OIE CajaMadrid",
+    "DocsRef": "873"
+  },
+  {
+    "IdRegAsientoDiario": "874",
+    "NºAsiento": "866",
+    "FechaAsientoDiario": "02/08/10 12:20:56",
+    "Concepto": "Transferencia de Cima",
+    "DocsRef": "874"
+  },
+  {
+    "IdRegAsientoDiario": "901",
+    "NºAsiento": "893",
+    "FechaAsientoDiario": "02/17/10 18:16:34",
+    "Concepto": "Nómina Ruben. Enero 10 GIC#InCiv",
+    "DocsRef": "901"
+  },
+  {
+    "IdRegAsientoDiario": "909",
+    "NºAsiento": "901",
+    "FechaAsientoDiario": "02/22/10 10:13:48",
+    "Concepto": "Fra. Fro20100906587 Correos",
+    "DocsRef": "909"
+  },
+  {
+    "IdRegAsientoDiario": "910",
+    "NºAsiento": "902",
+    "FechaAsientoDiario": "02/22/10 10:15:28",
+    "Concepto": "Fra. FRO20100879828 Correos",
+    "DocsRef": "910"
+  },
+  {
+    "IdRegAsientoDiario": "932",
+    "NºAsiento": "924",
+    "FechaAsientoDiario": "03/09/10 18:39:35",
+    "Concepto": "Fra. 32 Aridos y Excavaciones 2008 (Almendral)",
+    "DocsRef": "932"
+  },
+  {
+    "IdRegAsientoDiario": "898",
+    "NºAsiento": "890",
+    "FechaAsientoDiario": "02/17/10 11:25:11",
+    "Concepto": "Fra. 29 Fragama",
+    "DocsRef": "898"
+  },
+  {
+    "IdRegAsientoDiario": "1059",
+    "NºAsiento": "1050",
+    "FechaAsientoDiario": "05/04/10 16:51:29",
+    "Concepto": "Fra. Comision OIE CajaMadrid",
+    "DocsRef": "1059"
+  },
+  {
+    "IdRegAsientoDiario": "1060",
+    "NºAsiento": "1051",
+    "FechaAsientoDiario": "05/04/10 16:54:48",
+    "Concepto": "Provision fondos Apertura Prestamo Hipotecario 11504308/03",
+    "DocsRef": "1060"
+  },
+  {
+    "IdRegAsientoDiario": "1090",
+    "NºAsiento": "1081",
+    "FechaAsientoDiario": "05/19/10 12:27:47",
+    "Concepto": "Fra. Fro20102419271 Correos",
+    "DocsRef": "1090"
+  },
+  {
+    "IdRegAsientoDiario": "1002",
+    "NºAsiento": "993",
+    "FechaAsientoDiario": "04/06/10 17:43:13",
+    "Concepto": "Fra. TA3FD0255723 Telefonica",
+    "DocsRef": "1002"
+  },
+  {
+    "IdRegAsientoDiario": "1031",
+    "NºAsiento": "1022",
+    "FechaAsientoDiario": "04/14/10 18:08:56",
+    "Concepto": "Fra. GC-163342010 Eurowebs",
+    "DocsRef": "1031"
+  },
+  {
+    "IdRegAsientoDiario": "1032",
+    "NºAsiento": "1023",
+    "FechaAsientoDiario": "04/20/10 16:51:23",
+    "Concepto": "Fra. Fro20101938761 Correos",
+    "DocsRef": "1032"
+  },
+  {
+    "IdRegAsientoDiario": "1033",
+    "NºAsiento": "1024",
+    "FechaAsientoDiario": "04/20/10 16:53:25",
+    "Concepto": "Fra. Fro20101938760 Correos",
+    "DocsRef": "1033"
+  },
+  {
+    "IdRegAsientoDiario": "1034",
+    "NºAsiento": "1025",
+    "FechaAsientoDiario": "04/20/10 16:56:12",
+    "Concepto": "Fra. 034460/D/10/001051 Repsol",
+    "DocsRef": "1034"
+  },
+  {
+    "IdRegAsientoDiario": "1035",
+    "NºAsiento": "1026",
+    "FechaAsientoDiario": "04/20/10 17:00:16",
+    "Concepto": "Pago Tasa 030 Comunidad De Madird",
+    "DocsRef": "1035"
+  },
+  {
+    "IdRegAsientoDiario": "1098",
+    "NºAsiento": "1089",
+    "FechaAsientoDiario": "05/20/10 12:25:30",
+    "Concepto": "Fra. 10/148-159-134 Casa Marcial",
+    "DocsRef": "1098"
+  },
+  {
+    "IdRegAsientoDiario": "911",
+    "NºAsiento": "903",
+    "FechaAsientoDiario": "02/22/10 16:23:21",
+    "Concepto": "Fra. 0295215532 SGS",
+    "DocsRef": "911"
+  },
+  {
+    "IdRegAsientoDiario": "1126",
+    "NºAsiento": "1117",
+    "FechaAsientoDiario": "05/26/10 15:56:06",
+    "Concepto": "Nómina Ruben. Mayo 10 GIC#InCiv",
+    "DocsRef": "1126"
+  },
+  {
+    "IdRegAsientoDiario": "1127",
+    "NºAsiento": "1118",
+    "FechaAsientoDiario": "05/26/10 15:57:25",
+    "Concepto": "Nómina  Juan Jose Mayo 2010 GIC#InCiv",
+    "DocsRef": "1127"
+  },
+  {
+    "IdRegAsientoDiario": "1110",
+    "NºAsiento": "1101",
+    "FechaAsientoDiario": "05/21/10 10:57:23",
+    "Concepto": "Fra. 20100514010456517 Iberdrola",
+    "DocsRef": "1110"
+  },
+  {
+    "IdRegAsientoDiario": "1111",
+    "NºAsiento": "1102",
+    "FechaAsientoDiario": "05/21/10 10:59:38",
+    "Concepto": "Fra. 103077005 CY II",
+    "DocsRef": "1111"
+  },
+  {
+    "IdRegAsientoDiario": "1112",
+    "NºAsiento": "1103",
+    "FechaAsientoDiario": "05/21/10 11:02:11",
+    "Concepto": "Fra. 03100510031705 UnionFenosa",
+    "DocsRef": "1112"
+  },
+  {
+    "IdRegAsientoDiario": "1130",
+    "NºAsiento": "1121",
+    "FechaAsientoDiario": "05/27/10 11:03:58",
+    "Concepto": "Paso de vehiculos",
+    "DocsRef": "1130"
+  },
+  {
+    "IdRegAsientoDiario": "1131",
+    "NºAsiento": "1122",
+    "FechaAsientoDiario": "05/27/10 11:08:11",
+    "Concepto": "Fra. Fro20102629328 Correos",
+    "DocsRef": "1131"
+  },
+  {
+    "IdRegAsientoDiario": "945",
+    "NºAsiento": "937",
+    "FechaAsientoDiario": "03/15/10 15:48:54",
+    "Concepto": "Ingreso en caja",
+    "DocsRef": "945"
+  },
+  {
+    "IdRegAsientoDiario": "986",
+    "NºAsiento": "978",
+    "FechaAsientoDiario": "04/05/10 16:03:26",
+    "Concepto": "Fra. Fro20101500547 Correos",
+    "DocsRef": "986"
+  },
+  {
+    "IdRegAsientoDiario": "980",
+    "NºAsiento": "972",
+    "FechaAsientoDiario": "03/30/10 18:18:48",
+    "Concepto": "Ingreso Cima",
+    "DocsRef": "980"
+  },
+  {
+    "IdRegAsientoDiario": "887",
+    "NºAsiento": "879",
+    "FechaAsientoDiario": "02/09/10 15:46:17",
+    "Concepto": "Fra. 1 Solorio",
+    "DocsRef": "887"
+  },
+  {
+    "IdRegAsientoDiario": "924",
+    "NºAsiento": "916",
+    "FechaAsientoDiario": "03/04/10 17:00:55",
+    "Concepto": "Fra. A00031556 MRW",
+    "DocsRef": "924"
+  },
+  {
+    "IdRegAsientoDiario": "925",
+    "NºAsiento": "917",
+    "FechaAsientoDiario": "03/04/10 17:03:55",
+    "Concepto": "Fra. Fro20101125235 Correos",
+    "DocsRef": "925"
+  },
+  {
+    "IdRegAsientoDiario": "876",
+    "NºAsiento": "868",
+    "FechaAsientoDiario": "02/08/10 15:36:55",
+    "Concepto": "Fra. Fro20100528647 Correos",
+    "DocsRef": "876"
+  },
+  {
+    "IdRegAsientoDiario": "926",
+    "NºAsiento": "918",
+    "FechaAsientoDiario": "03/04/10 17:05:56",
+    "Concepto": "Fra. FD083805 Mobile Phone",
+    "DocsRef": "926"
+  },
+  {
+    "IdRegAsientoDiario": "878",
+    "NºAsiento": "870",
+    "FechaAsientoDiario": "02/08/10 15:48:05",
+    "Concepto": "Fra. 001/01/10 EGZ",
+    "DocsRef": "878"
+  },
+  {
+    "IdRegAsientoDiario": "928",
+    "NºAsiento": "920",
+    "FechaAsientoDiario": "03/04/10 17:12:48",
+    "Concepto": "Fra. 101487 S. Santo Domingo (Almendral)",
+    "DocsRef": "928"
+  },
+  {
+    "IdRegAsientoDiario": "875",
+    "NºAsiento": "867",
+    "FechaAsientoDiario": "02/08/10 15:33:06",
+    "Concepto": "Fra. 004162/D/10/000281 Repsol",
+    "DocsRef": "875"
+  },
+  {
+    "IdRegAsientoDiario": "877",
+    "NºAsiento": "869",
+    "FechaAsientoDiario": "02/08/10 15:42:17",
+    "Concepto": "Fra. 52600003 Elecnor",
+    "DocsRef": "877"
+  },
+  {
+    "IdRegAsientoDiario": "923",
+    "NºAsiento": "915",
+    "FechaAsientoDiario": "03/04/10 16:54:36",
+    "Concepto": "Fra. Febrero10 Credito Y Caucion",
+    "DocsRef": "923"
+  },
+  {
+    "IdRegAsientoDiario": "927",
+    "NºAsiento": "919",
+    "FechaAsientoDiario": "03/04/10 17:09:20",
+    "Concepto": "Fra. 20100012488 RBMM",
+    "DocsRef": "927"
+  },
+  {
+    "IdRegAsientoDiario": "1069",
+    "NºAsiento": "1060",
+    "FechaAsientoDiario": "05/10/10 09:52:54",
+    "Concepto": "Fra. 122 Fragama",
+    "DocsRef": "1069"
+  },
+  {
+    "IdRegAsientoDiario": "929",
+    "NºAsiento": "921",
+    "FechaAsientoDiario": "03/04/10 17:15:20",
+    "Concepto": "Fra. 0151/10 Serinco",
+    "DocsRef": "929"
+  },
+  {
+    "IdRegAsientoDiario": "930",
+    "NºAsiento": "922",
+    "FechaAsientoDiario": "03/04/10 17:17:45",
+    "Concepto": "Fra. 0133/10 Serinco",
+    "DocsRef": "930"
+  },
+  {
+    "IdRegAsientoDiario": "902",
+    "NºAsiento": "894",
+    "FechaAsientoDiario": "02/17/10 18:19:31",
+    "Concepto": "Pago Tasa 28 Modelo 280 Inaga",
+    "DocsRef": "902"
+  },
+  {
+    "IdRegAsientoDiario": "889",
+    "NºAsiento": "881",
+    "FechaAsientoDiario": "02/10/10 18:42:44",
+    "Concepto": "Fra. Fro20100720175 Correos",
+    "DocsRef": "889"
+  },
+  {
+    "IdRegAsientoDiario": "903",
+    "NºAsiento": "895",
+    "FechaAsientoDiario": "02/17/10 18:30:08",
+    "Concepto": "Cancelacion Leasing 10453284 Terracan",
+    "DocsRef": "903"
+  },
+  {
+    "IdRegAsientoDiario": "890",
+    "NºAsiento": "882",
+    "FechaAsientoDiario": "02/10/10 18:44:42",
+    "Concepto": "Fra. Fro20100720174 Correos",
+    "DocsRef": "890"
+  },
+  {
+    "IdRegAsientoDiario": "905",
+    "NºAsiento": "897",
+    "FechaAsientoDiario": "02/18/10 17:22:02",
+    "Concepto": "Fra. 20100075 Bommesa",
+    "DocsRef": "905"
+  },
+  {
+    "IdRegAsientoDiario": "906",
+    "NºAsiento": "898",
+    "FechaAsientoDiario": "02/18/10 18:34:47",
+    "Concepto": "Intereses leasing corto-largo",
+    "DocsRef": "906"
+  },
+  {
+    "IdRegAsientoDiario": "891",
+    "NºAsiento": "883",
+    "FechaAsientoDiario": "02/11/10 12:07:56",
+    "Concepto": "Fra. 033042/D/10/000026 Repsol",
+    "DocsRef": "891"
+  },
+  {
+    "IdRegAsientoDiario": "931",
+    "NºAsiento": "923",
+    "FechaAsientoDiario": "03/04/10 17:19:49",
+    "Concepto": "Fra. 3 Solorio",
+    "DocsRef": "931"
+  },
+  {
+    "IdRegAsientoDiario": "895",
+    "NºAsiento": "887",
+    "FechaAsientoDiario": "02/11/10 15:38:12",
+    "Concepto": "Fra. 55552750 ES. Cepsa",
+    "DocsRef": "895"
+  },
+  {
+    "IdRegAsientoDiario": "892",
+    "NºAsiento": "884",
+    "FechaAsientoDiario": "02/11/10 12:10:41",
+    "Concepto": "Fra. 034460/D/10/000345 Repsol",
+    "DocsRef": "892"
+  },
+  {
+    "IdRegAsientoDiario": "893",
+    "NºAsiento": "885",
+    "FechaAsientoDiario": "02/11/10 12:13:28",
+    "Concepto": "Fra. 02819480 ES. Cepsa",
+    "DocsRef": "893"
+  },
+  {
+    "IdRegAsientoDiario": "894",
+    "NºAsiento": "886",
+    "FechaAsientoDiario": "02/11/10 15:34:40",
+    "Concepto": "Fra. 60168F1000000293 BP Oil",
+    "DocsRef": "894"
+  },
+  {
+    "IdRegAsientoDiario": "882",
+    "NºAsiento": "874",
+    "FechaAsientoDiario": "02/08/10 18:38:08",
+    "Concepto": "Fra. 2010/106 COPY 5",
+    "DocsRef": "882"
+  },
+  {
+    "IdRegAsientoDiario": "896",
+    "NºAsiento": "888",
+    "FechaAsientoDiario": "02/11/10 15:45:05",
+    "Concepto": "Fra. 124287 ES. Repsol",
+    "DocsRef": "896"
+  },
+  {
+    "IdRegAsientoDiario": "897",
+    "NºAsiento": "889",
+    "FechaAsientoDiario": "02/11/10 16:12:22",
+    "Concepto": "Fra. 120700 Granizo",
+    "DocsRef": "897"
+  },
+  {
+    "IdRegAsientoDiario": "948",
+    "NºAsiento": "940",
+    "FechaAsientoDiario": "03/16/10 10:59:43",
+    "Concepto": "Fra. 03100310035176 UnionFenosa",
+    "DocsRef": "948"
+  },
+  {
+    "IdRegAsientoDiario": "946",
+    "NºAsiento": "938",
+    "FechaAsientoDiario": "03/15/10 16:10:58",
+    "Concepto": "Transferencia de Ima2000",
+    "DocsRef": "946"
+  },
+  {
+    "IdRegAsientoDiario": "949",
+    "NºAsiento": "941",
+    "FechaAsientoDiario": "03/16/10 11:08:42",
+    "Concepto": "Fra. Fro20101322129 Correos",
+    "DocsRef": "949"
+  },
+  {
+    "IdRegAsientoDiario": "883",
+    "NºAsiento": "875",
+    "FechaAsientoDiario": "02/08/10 18:42:43",
+    "Concepto": "Fra. 100713 S. Santo Domingo (Almendral)",
+    "DocsRef": "883"
+  },
+  {
+    "IdRegAsientoDiario": "953",
+    "NºAsiento": "945",
+    "FechaAsientoDiario": "03/16/10 12:24:38",
+    "Concepto": "Fra. 10/55 Casa Marcial",
+    "DocsRef": "953"
+  },
+  {
+    "IdRegAsientoDiario": "954",
+    "NºAsiento": "946",
+    "FechaAsientoDiario": "03/16/10 12:48:29",
+    "Concepto": "Fra. 0139 F. Almendral",
+    "DocsRef": "954"
+  },
+  {
+    "IdRegAsientoDiario": "885",
+    "NºAsiento": "877",
+    "FechaAsientoDiario": "02/08/10 18:52:13",
+    "Concepto": "Fra. 12 Puntomira",
+    "DocsRef": "885"
+  },
+  {
+    "IdRegAsientoDiario": "958",
+    "NºAsiento": "950",
+    "FechaAsientoDiario": "03/18/10 10:21:14",
+    "Concepto": "Fra. Fro20101399679 Correos",
+    "DocsRef": "958"
+  },
+  {
+    "IdRegAsientoDiario": "959",
+    "NºAsiento": "951",
+    "FechaAsientoDiario": "03/18/10 10:23:27",
+    "Concepto": "Fra. Fro20101399678 Correos",
+    "DocsRef": "959"
+  },
+  {
+    "IdRegAsientoDiario": "960",
+    "NºAsiento": "952",
+    "FechaAsientoDiario": "03/18/10 10:25:57",
+    "Concepto": "Seguro 1922FRK MutuaMadrileña",
+    "DocsRef": "960"
+  },
+  {
+    "IdRegAsientoDiario": "962",
+    "NºAsiento": "954",
+    "FechaAsientoDiario": "03/18/10 10:44:17",
+    "Concepto": "Fra. 20600865 Peri",
+    "DocsRef": "962"
+  },
+  {
+    "IdRegAsientoDiario": "966",
+    "NºAsiento": "958",
+    "FechaAsientoDiario": "03/23/10 10:41:11",
+    "Concepto": "Fra. 10 100206 Imtex",
+    "DocsRef": "966"
+  },
+  {
+    "IdRegAsientoDiario": "967",
+    "NºAsiento": "959",
+    "FechaAsientoDiario": "03/23/10 10:44:30",
+    "Concepto": "Fra. 21 Puntomira",
+    "DocsRef": "967"
+  },
+  {
+    "IdRegAsientoDiario": "886",
+    "NºAsiento": "878",
+    "FechaAsientoDiario": "02/08/10 18:55:17",
+    "Concepto": "Fra. 10 Puntomira",
+    "DocsRef": "886"
+  },
+  {
+    "IdRegAsientoDiario": "961",
+    "NºAsiento": "953",
+    "FechaAsientoDiario": "03/18/10 10:39:19",
+    "Concepto": "Fra. 101733252 CY II",
+    "DocsRef": "961"
+  },
+  {
+    "IdRegAsientoDiario": "963",
+    "NºAsiento": "955",
+    "FechaAsientoDiario": "03/18/10 10:48:45",
+    "Concepto": "Pago acometida obra Aqualia",
+    "DocsRef": "963"
+  },
+  {
+    "IdRegAsientoDiario": "943",
+    "NºAsiento": "935",
+    "FechaAsientoDiario": "03/15/10 12:58:03",
+    "Concepto": "Fra. 32268810P0003409 Aqualia",
+    "DocsRef": "943"
+  },
+  {
+    "IdRegAsientoDiario": "964",
+    "NºAsiento": "956",
+    "FechaAsientoDiario": "03/22/10 16:12:47",
+    "Concepto": "Fra. Fro20101424195 Correos",
+    "DocsRef": "964"
+  },
+  {
+    "IdRegAsientoDiario": "965",
+    "NºAsiento": "957",
+    "FechaAsientoDiario": "03/22/10 16:14:57",
+    "Concepto": "Fra. 20100315010432109 Iberdrola",
+    "DocsRef": "965"
+  },
+  {
+    "IdRegAsientoDiario": "968",
+    "NºAsiento": "960",
+    "FechaAsientoDiario": "03/23/10 10:47:27",
+    "Concepto": "Fra. 20 Puntomira",
+    "DocsRef": "968"
+  },
+  {
+    "IdRegAsientoDiario": "969",
+    "NºAsiento": "961",
+    "FechaAsientoDiario": "03/23/10 10:49:16",
+    "Concepto": "Fra. 57 Fragama",
+    "DocsRef": "969"
+  },
+  {
+    "IdRegAsientoDiario": "970",
+    "NºAsiento": "962",
+    "FechaAsientoDiario": "03/23/10 10:52:40",
+    "Concepto": "Fra. 54 Fragama",
+    "DocsRef": "970"
+  },
+  {
+    "IdRegAsientoDiario": "972",
+    "NºAsiento": "964",
+    "FechaAsientoDiario": "03/30/10 17:51:21",
+    "Concepto": "Fra. TA3FD0242675 Telefonica",
+    "DocsRef": "972"
+  },
+  {
+    "IdRegAsientoDiario": "981",
+    "NºAsiento": "973",
+    "FechaAsientoDiario": "03/30/10 18:22:52",
+    "Concepto": "Nómina Jose Manuel Marzo 2010 GIC#InCiv",
+    "DocsRef": "981"
+  },
+  {
+    "IdRegAsientoDiario": "973",
+    "NºAsiento": "965",
+    "FechaAsientoDiario": "03/30/10 17:54:16",
+    "Concepto": "Fra. TA3FD0242676 Telefonica",
+    "DocsRef": "973"
+  },
+  {
+    "IdRegAsientoDiario": "974",
+    "NºAsiento": "966",
+    "FechaAsientoDiario": "03/30/10 17:58:55",
+    "Concepto": "Fra. 22 Puntomira",
+    "DocsRef": "974"
+  },
+  {
+    "IdRegAsientoDiario": "975",
+    "NºAsiento": "967",
+    "FechaAsientoDiario": "03/30/10 18:00:58",
+    "Concepto": "Fra. 23 Puntomira",
+    "DocsRef": "975"
+  },
+  {
+    "IdRegAsientoDiario": "976",
+    "NºAsiento": "968",
+    "FechaAsientoDiario": "03/30/10 18:03:09",
+    "Concepto": "Fra. 20100139 Bommesa",
+    "DocsRef": "976"
+  },
+  {
+    "IdRegAsientoDiario": "1005",
+    "NºAsiento": "996",
+    "FechaAsientoDiario": "04/06/10 18:44:57",
+    "Concepto": "Liquidacion cuenta CS",
+    "DocsRef": "1005"
+  },
+  {
+    "IdRegAsientoDiario": "988",
+    "NºAsiento": "980",
+    "FechaAsientoDiario": "04/05/10 16:08:34",
+    "Concepto": "Fra. A04/2010 Emilio Verdasco",
+    "DocsRef": "988"
+  },
+  {
+    "IdRegAsientoDiario": "977",
+    "NºAsiento": "969",
+    "FechaAsientoDiario": "03/30/10 18:07:51",
+    "Concepto": "Fra. GC-163332010 Eurowebs",
+    "DocsRef": "977"
+  },
+  {
+    "IdRegAsientoDiario": "978",
+    "NºAsiento": "970",
+    "FechaAsientoDiario": "03/30/10 18:11:51",
+    "Concepto": "Aval 267906 000 01",
+    "DocsRef": "978"
+  },
+  {
+    "IdRegAsientoDiario": "979",
+    "NºAsiento": "971",
+    "FechaAsientoDiario": "03/30/10 18:16:35",
+    "Concepto": "Liquidacion cuenta BBVA",
+    "DocsRef": "979"
+  },
+  {
+    "IdRegAsientoDiario": "989",
+    "NºAsiento": "981",
+    "FechaAsientoDiario": "04/05/10 16:10:40",
+    "Concepto": "Fra. A05/2010 Emilio Verdasco",
+    "DocsRef": "989"
+  },
+  {
+    "IdRegAsientoDiario": "987",
+    "NºAsiento": "979",
+    "FechaAsientoDiario": "04/05/10 16:06:03",
+    "Concepto": "Fra. Fro20101608179 Correos",
+    "DocsRef": "987"
+  },
+  {
+    "IdRegAsientoDiario": "991",
+    "NºAsiento": "983",
+    "FechaAsientoDiario": "04/05/10 16:17:48",
+    "Concepto": "Devolucion Cobro Accidente Groupama",
+    "DocsRef": "991"
+  },
+  {
+    "IdRegAsientoDiario": "1037",
+    "NºAsiento": "1028",
+    "FechaAsientoDiario": "04/26/10 10:22:54",
+    "Concepto": "Fra. 03_10 emitida Certificacion 9  DCEE",
+    "DocsRef": "1037"
+  },
+  {
+    "IdRegAsientoDiario": "1038",
+    "NºAsiento": "1029",
+    "FechaAsientoDiario": "04/26/10 10:28:28",
+    "Concepto": "Fra. 07_10 emitida Certificacion 10  DCEE",
+    "DocsRef": "1038"
+  },
+  {
+    "IdRegAsientoDiario": "971",
+    "NºAsiento": "963",
+    "FechaAsientoDiario": "03/30/10 17:47:16",
+    "Concepto": "Fra. 0295215553 SGS",
+    "DocsRef": "971"
+  },
+  {
+    "IdRegAsientoDiario": "990",
+    "NºAsiento": "982",
+    "FechaAsientoDiario": "04/05/10 16:11:48",
+    "Concepto": "Fra. A06/2010 Emilio Verdasco",
+    "DocsRef": "990"
+  },
+  {
+    "IdRegAsientoDiario": "1009",
+    "NºAsiento": "1000",
+    "FechaAsientoDiario": "04/07/10 11:05:08",
+    "Concepto": "Comisiones mantenimiento BP",
+    "DocsRef": "1009"
+  },
+  {
+    "IdRegAsientoDiario": "982",
+    "NºAsiento": "974",
+    "FechaAsientoDiario": "03/30/10 18:26:36",
+    "Concepto": "Nómina  Juan Jose Marzo 2010 GIC#InCiv",
+    "DocsRef": "982"
+  },
+  {
+    "IdRegAsientoDiario": "1010",
+    "NºAsiento": "1001",
+    "FechaAsientoDiario": "04/07/10 11:08:15",
+    "Concepto": "Comision auditoria",
+    "DocsRef": "1010"
+  },
+  {
+    "IdRegAsientoDiario": "983",
+    "NºAsiento": "975",
+    "FechaAsientoDiario": "03/30/10 18:27:58",
+    "Concepto": "Nómina  Miguel Navarro Marzo 2010 GIC#InCiv",
+    "DocsRef": "983"
+  },
+  {
+    "IdRegAsientoDiario": "984",
+    "NºAsiento": "976",
+    "FechaAsientoDiario": "03/30/10 18:29:24",
+    "Concepto": "Nómina Ruben. Marzo 10 GIC#InCiv",
+    "DocsRef": "984"
+  },
+  {
+    "IdRegAsientoDiario": "993",
+    "NºAsiento": "985",
+    "FechaAsientoDiario": "04/05/10 16:36:46",
+    "Concepto": "Pago CYII Aranjuez",
+    "DocsRef": "993"
+  },
+  {
+    "IdRegAsientoDiario": "992",
+    "NºAsiento": "984",
+    "FechaAsientoDiario": "04/05/10 16:28:50",
+    "Concepto": "Pago intereses Comunidad de Madrid",
+    "DocsRef": "992"
+  },
+  {
+    "IdRegAsientoDiario": "985",
+    "NºAsiento": "977",
+    "FechaAsientoDiario": "04/05/10 14:43:02",
+    "Concepto": "Fra.1P/10000252 Castelo",
+    "DocsRef": "985"
+  },
+  {
+    "IdRegAsientoDiario": "997",
+    "NºAsiento": "989",
+    "FechaAsientoDiario": "04/06/10 15:41:08",
+    "Concepto": "Liquidacion cuenta BBVA",
+    "DocsRef": "997"
+  },
+  {
+    "IdRegAsientoDiario": "998",
+    "NºAsiento": "990",
+    "FechaAsientoDiario": "04/06/10 15:43:28",
+    "Concepto": "Servicios telematicos BBVA",
+    "DocsRef": "998"
+  },
+  {
+    "IdRegAsientoDiario": "1006",
+    "NºAsiento": "997",
+    "FechaAsientoDiario": "04/07/10 09:48:48",
+    "Concepto": "Pago gastos oficina Almendral Marzo",
+    "DocsRef": "1006"
+  },
+  {
+    "IdRegAsientoDiario": "1011",
+    "NºAsiento": "1002",
+    "FechaAsientoDiario": "04/07/10 11:11:30",
+    "Concepto": "Liquidacion cuenta BP",
+    "DocsRef": "1011"
+  },
+  {
+    "IdRegAsientoDiario": "1012",
+    "NºAsiento": "1003",
+    "FechaAsientoDiario": "04/07/10 11:13:18",
+    "Concepto": "Avales 027498-027499-027500-027056-027057 BancoPopular",
+    "DocsRef": "1012"
+  },
+  {
+    "IdRegAsientoDiario": "1013",
+    "NºAsiento": "1004",
+    "FechaAsientoDiario": "04/07/10 11:15:20",
+    "Concepto": "Aval 027546 BancoPopular",
+    "DocsRef": "1013"
+  },
+  {
+    "IdRegAsientoDiario": "1014",
+    "NºAsiento": "1005",
+    "FechaAsientoDiario": "04/12/10 10:48:43",
+    "Concepto": "Fra. 04/10 Ima2000",
+    "DocsRef": "1014"
+  },
+  {
+    "IdRegAsientoDiario": "1016",
+    "NºAsiento": "1007",
+    "FechaAsientoDiario": "04/13/10 09:29:33",
+    "Concepto": "Fra.16 Medios",
+    "DocsRef": "1016"
+  },
+  {
+    "IdRegAsientoDiario": "1015",
+    "NºAsiento": "1006",
+    "FechaAsientoDiario": "04/12/10 12:08:42",
+    "Concepto": "Liquidacion IVA 1T/2010",
+    "DocsRef": "1015"
+  },
+  {
+    "IdRegAsientoDiario": "1017",
+    "NºAsiento": "1008",
+    "FechaAsientoDiario": "04/13/10 09:32:41",
+    "Concepto": "Fra. 247 Medios",
+    "DocsRef": "1017"
+  },
+  {
+    "IdRegAsientoDiario": "1019",
+    "NºAsiento": "1010",
+    "FechaAsientoDiario": "04/13/10 09:38:13",
+    "Concepto": "Fra. 4 Solorio",
+    "DocsRef": "1019"
+  },
+  {
+    "IdRegAsientoDiario": "1028",
+    "NºAsiento": "1019",
+    "FechaAsientoDiario": "04/13/10 11:16:02",
+    "Concepto": "Liquidacion cuenta BBVA",
+    "DocsRef": "1028"
+  },
+  {
+    "IdRegAsientoDiario": "1000",
+    "NºAsiento": "991",
+    "FechaAsientoDiario": "04/06/10 17:37:56",
+    "Concepto": "Fra. 28-D084-171699 Movistar",
+    "DocsRef": "1000"
+  },
+  {
+    "IdRegAsientoDiario": "994",
+    "NºAsiento": "986",
+    "FechaAsientoDiario": "04/05/10 16:49:13",
+    "Concepto": "Fra. GC-163322010 Eurowebs",
+    "DocsRef": "994"
+  },
+  {
+    "IdRegAsientoDiario": "1039",
+    "NºAsiento": "1030",
+    "FechaAsientoDiario": "04/26/10 10:31:18",
+    "Concepto": "Fra. 102696 S. Santo Domingo (Almendral)",
+    "DocsRef": "1039"
+  },
+  {
+    "IdRegAsientoDiario": "1018",
+    "NºAsiento": "1009",
+    "FechaAsientoDiario": "04/13/10 09:35:29",
+    "Concepto": "Fra. 0248/10 Serinco",
+    "DocsRef": "1018"
+  },
+  {
+    "IdRegAsientoDiario": "1003",
+    "NºAsiento": "994",
+    "FechaAsientoDiario": "04/06/10 18:29:03",
+    "Concepto": "Fra. Comision OIE CajaMadrid",
+    "DocsRef": "1003"
+  },
+  {
+    "IdRegAsientoDiario": "1007",
+    "NºAsiento": "998",
+    "FechaAsientoDiario": "04/07/10 10:14:20",
+    "Concepto": "Comision auditoria",
+    "DocsRef": "1007"
+  },
+  {
+    "IdRegAsientoDiario": "1020",
+    "NºAsiento": "1011",
+    "FechaAsientoDiario": "04/13/10 09:40:21",
+    "Concepto": "Fra. 0295215564 SGS",
+    "DocsRef": "1020"
+  },
+  {
+    "IdRegAsientoDiario": "1021",
+    "NºAsiento": "1012",
+    "FechaAsientoDiario": "04/13/10 09:43:27",
+    "Concepto": "Fra. 30 Puntomira",
+    "DocsRef": "1021"
+  },
+  {
+    "IdRegAsientoDiario": "1022",
+    "NºAsiento": "1013",
+    "FechaAsientoDiario": "04/13/10 09:45:57",
+    "Concepto": "Fra. 31 Puntomira",
+    "DocsRef": "1022"
+  },
+  {
+    "IdRegAsientoDiario": "1023",
+    "NºAsiento": "1014",
+    "FechaAsientoDiario": "04/13/10 09:48:37",
+    "Concepto": "Fra. A00031784 MRW",
+    "DocsRef": "1023"
+  },
+  {
+    "IdRegAsientoDiario": "1024",
+    "NºAsiento": "1015",
+    "FechaAsientoDiario": "04/13/10 09:51:03",
+    "Concepto": "Fra. 01/1008343 Poly-Klyn",
+    "DocsRef": "1024"
+  },
+  {
+    "IdRegAsientoDiario": "1025",
+    "NºAsiento": "1016",
+    "FechaAsientoDiario": "04/13/10 09:55:33",
+    "Concepto": "Fra. 50 Aridos y Excavaciones 2008 (Almendral)",
+    "DocsRef": "1025"
+  },
+  {
+    "IdRegAsientoDiario": "1026",
+    "NºAsiento": "1017",
+    "FechaAsientoDiario": "04/13/10 09:58:05",
+    "Concepto": "Fra. 51 Aridos y Excavaciones 2008 (Almendral)",
+    "DocsRef": "1026"
+  },
+  {
+    "IdRegAsientoDiario": "1027",
+    "NºAsiento": "1018",
+    "FechaAsientoDiario": "04/13/10 10:00:00",
+    "Concepto": "Fra. 52 Aridos y Excavaciones 2008 (Almendral)",
+    "DocsRef": "1027"
+  },
+  {
+    "IdRegAsientoDiario": "1063",
+    "NºAsiento": "1054",
+    "FechaAsientoDiario": "05/04/10 19:02:21",
+    "Concepto": "Transferencia Cima",
+    "DocsRef": "1063"
+  },
+  {
+    "IdRegAsientoDiario": "1064",
+    "NºAsiento": "1055",
+    "FechaAsientoDiario": "05/04/10 19:06:04",
+    "Concepto": "Fra. Abril10 Credito Y Caucion",
+    "DocsRef": "1064"
+  },
+  {
+    "IdRegAsientoDiario": "1036",
+    "NºAsiento": "1027",
+    "FechaAsientoDiario": "04/21/10 17:40:56",
+    "Concepto": "Fra. Fro20101983422 Correos",
+    "DocsRef": "1036"
+  },
+  {
+    "IdRegAsientoDiario": "1029",
+    "NºAsiento": "1020",
+    "FechaAsientoDiario": "04/14/10 11:06:38",
+    "Concepto": "Fra. 05/10 Ima2000",
+    "DocsRef": "1029"
+  },
+  {
+    "IdRegAsientoDiario": "1030",
+    "NºAsiento": "1021",
+    "FechaAsientoDiario": "04/14/10 11:07:46",
+    "Concepto": "Fra. 06/10 Ima2000",
+    "DocsRef": "1030"
+  },
+  {
+    "IdRegAsientoDiario": "1055",
+    "NºAsiento": "1046",
+    "FechaAsientoDiario": "05/04/10 11:01:52",
+    "Concepto": "Aval 4574 BancoGalicia",
+    "DocsRef": "1055"
+  },
+  {
+    "IdRegAsientoDiario": "1058",
+    "NºAsiento": "1049",
+    "FechaAsientoDiario": "05/04/10 11:42:57",
+    "Concepto": "Nómina Ruben. Abril 10 GIC#InCiv",
+    "DocsRef": "1058"
+  },
+  {
+    "IdRegAsientoDiario": "1042",
+    "NºAsiento": "1033",
+    "FechaAsientoDiario": "04/29/10 18:56:49",
+    "Concepto": "Liquidacion IRPF 1T 2010",
+    "DocsRef": "1042"
+  },
+  {
+    "IdRegAsientoDiario": "1040",
+    "NºAsiento": "1031",
+    "FechaAsientoDiario": "04/27/10 10:14:53",
+    "Concepto": "Fra. Fro20102057961 Correos",
+    "DocsRef": "1040"
+  },
+  {
+    "IdRegAsientoDiario": "1004",
+    "NºAsiento": "995",
+    "FechaAsientoDiario": "04/06/10 18:34:52",
+    "Concepto": "Devolucion provision cancelacion prestamo",
+    "DocsRef": "1004"
+  },
+  {
+    "IdRegAsientoDiario": "1041",
+    "NºAsiento": "1032",
+    "FechaAsientoDiario": "04/27/10 10:23:43",
+    "Concepto": "Fra. 200006869 Peri",
+    "DocsRef": "1041"
+  },
+  {
+    "IdRegAsientoDiario": "1072",
+    "NºAsiento": "1063",
+    "FechaAsientoDiario": "05/12/10 16:15:25",
+    "Concepto": "Fra. 6 Solorio",
+    "DocsRef": "1072"
+  },
+  {
+    "IdRegAsientoDiario": "1073",
+    "NºAsiento": "1064",
+    "FechaAsientoDiario": "05/12/10 16:17:39",
+    "Concepto": "Fra. 0295215592 SGS",
+    "DocsRef": "1073"
+  },
+  {
+    "IdRegAsientoDiario": "1074",
+    "NºAsiento": "1065",
+    "FechaAsientoDiario": "05/12/10 16:20:02",
+    "Concepto": "Fra. A00032000 MRW",
+    "DocsRef": "1074"
+  },
+  {
+    "IdRegAsientoDiario": "1075",
+    "NºAsiento": "1066",
+    "FechaAsientoDiario": "05/12/10 16:23:06",
+    "Concepto": "Fra. 2010/735 COPY 5",
+    "DocsRef": "1075"
+  },
+  {
+    "IdRegAsientoDiario": "1076",
+    "NºAsiento": "1067",
+    "FechaAsientoDiario": "05/12/10 16:26:30",
+    "Concepto": "Fra. 0335/10 Serinco",
+    "DocsRef": "1076"
+  },
+  {
+    "IdRegAsientoDiario": "1077",
+    "NºAsiento": "1068",
+    "FechaAsientoDiario": "05/12/10 16:28:45",
+    "Concepto": "Fra. 01/1011141 Poly-Klyn",
+    "DocsRef": "1077"
+  },
+  {
+    "IdRegAsientoDiario": "1056",
+    "NºAsiento": "1047",
+    "FechaAsientoDiario": "05/04/10 11:13:26",
+    "Concepto": "Ingreso socios pago descubierto",
+    "DocsRef": "1056"
+  },
+  {
+    "IdRegAsientoDiario": "1045",
+    "NºAsiento": "1036",
+    "FechaAsientoDiario": "05/04/10 09:36:16",
+    "Concepto": "Fra. 28-E084-184372 Movistar",
+    "DocsRef": "1045"
+  },
+  {
+    "IdRegAsientoDiario": "1046",
+    "NºAsiento": "1037",
+    "FechaAsientoDiario": "05/04/10 09:38:07",
+    "Concepto": "Fra. 20100420010394595 Iberdrola",
+    "DocsRef": "1046"
+  },
+  {
+    "IdRegAsientoDiario": "1047",
+    "NºAsiento": "1038",
+    "FechaAsientoDiario": "05/04/10 09:43:29",
+    "Concepto": "Fra. TA3HO0243201 Telefonica",
+    "DocsRef": "1047"
+  },
+  {
+    "IdRegAsientoDiario": "1048",
+    "NºAsiento": "1039",
+    "FechaAsientoDiario": "05/04/10 09:45:16",
+    "Concepto": "Fra. TA3HO0243202 Telefonica",
+    "DocsRef": "1048"
+  },
+  {
+    "IdRegAsientoDiario": "1049",
+    "NºAsiento": "1040",
+    "FechaAsientoDiario": "05/04/10 09:56:30",
+    "Concepto": "Fra. TA3FHO0255925 Telefonica (Almendral)",
+    "DocsRef": "1049"
+  },
+  {
+    "IdRegAsientoDiario": "1050",
+    "NºAsiento": "1041",
+    "FechaAsientoDiario": "05/04/10 09:59:14",
+    "Concepto": "Fra. 32268810P0008083 Aqualia",
+    "DocsRef": "1050"
+  },
+  {
+    "IdRegAsientoDiario": "1070",
+    "NºAsiento": "1061",
+    "FechaAsientoDiario": "05/10/10 10:03:56",
+    "Concepto": "Fra. Fro20102240954 Correos",
+    "DocsRef": "1070"
+  },
+  {
+    "IdRegAsientoDiario": "1051",
+    "NºAsiento": "1042",
+    "FechaAsientoDiario": "05/04/10 10:03:23",
+    "Concepto": "Fra. 201000000051666 Leasing Molinos",
+    "DocsRef": "1051"
+  },
+  {
+    "IdRegAsientoDiario": "1052",
+    "NºAsiento": "1043",
+    "FechaAsientoDiario": "05/04/10 10:18:03",
+    "Concepto": "Nómina Jose Manuel Abril 2010 GIC#InCiv",
+    "DocsRef": "1052"
+  },
+  {
+    "IdRegAsientoDiario": "1053",
+    "NºAsiento": "1044",
+    "FechaAsientoDiario": "05/04/10 10:23:20",
+    "Concepto": "Nómina  Juan Jose Abril 2010 GIC#InCiv",
+    "DocsRef": "1053"
+  },
+  {
+    "IdRegAsientoDiario": "1071",
+    "NºAsiento": "1062",
+    "FechaAsientoDiario": "05/10/10 10:05:57",
+    "Concepto": "Fra. 103059 S. Santo Domingo (Almendral)",
+    "DocsRef": "1071"
+  },
+  {
+    "IdRegAsientoDiario": "1054",
+    "NºAsiento": "1045",
+    "FechaAsientoDiario": "05/04/10 10:25:27",
+    "Concepto": "Finiquito  Miguel Navarro Abril 2010 GIC#InCiv",
+    "DocsRef": "1054"
+  },
+  {
+    "IdRegAsientoDiario": "1062",
+    "NºAsiento": "1053",
+    "FechaAsientoDiario": "05/04/10 18:58:43",
+    "Concepto": "Pago cuotas SS Marzo",
+    "DocsRef": "1062"
+  },
+  {
+    "IdRegAsientoDiario": "1044",
+    "NºAsiento": "1035",
+    "FechaAsientoDiario": "05/04/10 09:27:04",
+    "Concepto": "Fra. 28-E084-184373 Movistar",
+    "DocsRef": "1044"
+  },
+  {
+    "IdRegAsientoDiario": "1186",
+    "NºAsiento": "1176",
+    "FechaAsientoDiario": "06/14/10 16:28:57",
+    "Concepto": "Tasa IAE2009 Camara Comercio Madrid",
+    "DocsRef": "1186"
+  },
+  {
+    "IdRegAsientoDiario": "1185",
+    "NºAsiento": "1175",
+    "FechaAsientoDiario": "06/14/10 16:26:17",
+    "Concepto": "Pago Tasa Certificacion 10 Almendral",
+    "DocsRef": "1185"
+  },
+  {
+    "IdRegAsientoDiario": "1187",
+    "NºAsiento": "1177",
+    "FechaAsientoDiario": "06/14/10 16:31:08",
+    "Concepto": "Sancion 289453094461 DGTrafico",
+    "DocsRef": "1187"
+  },
+  {
+    "IdRegAsientoDiario": "1190",
+    "NºAsiento": "1180",
+    "FechaAsientoDiario": "06/14/10 18:19:22",
+    "Concepto": "Fra. Fro20102938413 Correos",
+    "DocsRef": "1190"
+  },
+  {
+    "IdRegAsientoDiario": "1207",
+    "NºAsiento": "1197",
+    "FechaAsientoDiario": "06/29/10 16:02:34",
+    "Concepto": "Fra. R5 (103) Aridos y Excavaciones 2008 (Almendral)",
+    "DocsRef": "1207"
+  },
+  {
+    "IdRegAsientoDiario": "1212",
+    "NºAsiento": "1202",
+    "FechaAsientoDiario": "06/29/10 16:28:01",
+    "Concepto": "Fra. 174 Fragama",
+    "DocsRef": "1212"
+  },
+  {
+    "IdRegAsientoDiario": "1191",
+    "NºAsiento": "1181",
+    "FechaAsientoDiario": "06/14/10 18:23:05",
+    "Concepto": "Fra. 29 Fco Jesus Moreno",
+    "DocsRef": "1191"
+  },
+  {
+    "IdRegAsientoDiario": "1208",
+    "NºAsiento": "1198",
+    "FechaAsientoDiario": "06/29/10 16:08:05",
+    "Concepto": "Fra. 119 Aridos y Excavaciones 2008 (Almendral)",
+    "DocsRef": "1208"
+  },
+  {
+    "IdRegAsientoDiario": "1193",
+    "NºAsiento": "1183",
+    "FechaAsientoDiario": "06/14/10 18:35:28",
+    "Concepto": "Fra. 94 Fco Jesus Moreno",
+    "DocsRef": "1193"
+  },
+  {
+    "IdRegAsientoDiario": "1194",
+    "NºAsiento": "1184",
+    "FechaAsientoDiario": "06/14/10 18:38:25",
+    "Concepto": "Fra. 10/250 Casa Marcial",
+    "DocsRef": "1194"
+  },
+  {
+    "IdRegAsientoDiario": "1057",
+    "NºAsiento": "1048",
+    "FechaAsientoDiario": "05/04/10 11:18:41",
+    "Concepto": "Pago tarjeta CM",
+    "DocsRef": "1057"
+  },
+  {
+    "IdRegAsientoDiario": "1061",
+    "NºAsiento": "1052",
+    "FechaAsientoDiario": "05/04/10 17:08:47",
+    "Concepto": "Pago Ima2000 efectos vto abril",
+    "DocsRef": "1061"
+  },
+  {
+    "IdRegAsientoDiario": "1078",
+    "NºAsiento": "1069",
+    "FechaAsientoDiario": "05/12/10 16:31:54",
+    "Concepto": "Fra. 10 100577 Imtex",
+    "DocsRef": "1078"
+  },
+  {
+    "IdRegAsientoDiario": "1080",
+    "NºAsiento": "1071",
+    "FechaAsientoDiario": "05/12/10 18:37:27",
+    "Concepto": "Fra. A-409 Gruas Guerrero",
+    "DocsRef": "1080"
+  },
+  {
+    "IdRegAsientoDiario": "1065",
+    "NºAsiento": "1056",
+    "FechaAsientoDiario": "05/04/10 19:36:24",
+    "Concepto": "Fra. TA3FCO0253191 Telefonica (Almendral)",
+    "DocsRef": "1065"
+  },
+  {
+    "IdRegAsientoDiario": "1079",
+    "NºAsiento": "1070",
+    "FechaAsientoDiario": "05/12/10 17:30:12",
+    "Concepto": "Fra. 3249/2010 Andres Rodriguez",
+    "DocsRef": "1079"
+  },
+  {
+    "IdRegAsientoDiario": "1081",
+    "NºAsiento": "1072",
+    "FechaAsientoDiario": "05/13/10 16:46:12",
+    "Concepto": "Fra.25/2010 Nadia Quteishat",
+    "DocsRef": "1081"
+  },
+  {
+    "IdRegAsientoDiario": "1082",
+    "NºAsiento": "1073",
+    "FechaAsientoDiario": "05/13/10 16:50:55",
+    "Concepto": "Fra.32/2010 Nadia Quteishat",
+    "DocsRef": "1082"
+  },
+  {
+    "IdRegAsientoDiario": "1083",
+    "NºAsiento": "1074",
+    "FechaAsientoDiario": "05/13/10 16:53:56",
+    "Concepto": "Fra. 3/10 Antonio Mateo",
+    "DocsRef": "1083"
+  },
+  {
+    "IdRegAsientoDiario": "1084",
+    "NºAsiento": "1075",
+    "FechaAsientoDiario": "05/13/10 16:57:09",
+    "Concepto": "Fra. 4/10 Antonio Mateo",
+    "DocsRef": "1084"
+  },
+  {
+    "IdRegAsientoDiario": "1085",
+    "NºAsiento": "1076",
+    "FechaAsientoDiario": "05/13/10 17:02:27",
+    "Concepto": "Fra. Pedro Bañeres",
+    "DocsRef": "1085"
+  },
+  {
+    "IdRegAsientoDiario": "1086",
+    "NºAsiento": "1077",
+    "FechaAsientoDiario": "05/13/10 17:05:16",
+    "Concepto": "Fra. 2010/33 Jose Manuel Blasco",
+    "DocsRef": "1086"
+  },
+  {
+    "IdRegAsientoDiario": "1088",
+    "NºAsiento": "1079",
+    "FechaAsientoDiario": "05/13/10 17:11:58",
+    "Concepto": "Fra. 33 Nevers",
+    "DocsRef": "1088"
+  },
+  {
+    "IdRegAsientoDiario": "1087",
+    "NºAsiento": "1078",
+    "FechaAsientoDiario": "05/13/10 17:07:19",
+    "Concepto": "Fra. 2010/9 Jose Antonio Diez",
+    "DocsRef": "1087"
+  },
+  {
+    "IdRegAsientoDiario": "1089",
+    "NºAsiento": "1080",
+    "FechaAsientoDiario": "05/13/10 17:15:57",
+    "Concepto": "Fra. 34 Nevers",
+    "DocsRef": "1089"
+  },
+  {
+    "IdRegAsientoDiario": "1092",
+    "NºAsiento": "1083",
+    "FechaAsientoDiario": "05/20/10 10:31:37",
+    "Concepto": "Fra. 559-606-648-697-685-746-542-476-515-486 Carburantes Higuera",
+    "DocsRef": "1092"
+  },
+  {
+    "IdRegAsientoDiario": "1091",
+    "NºAsiento": "1082",
+    "FechaAsientoDiario": "05/20/10 10:26:34",
+    "Concepto": "Fra. 786-655-692-628-508-957-590-603 Repsol",
+    "DocsRef": "1091"
+  },
+  {
+    "IdRegAsientoDiario": "1107",
+    "NºAsiento": "1098",
+    "FechaAsientoDiario": "05/20/10 15:55:33",
+    "Concepto": "Pago Tasa Certificacion 9 Almendral",
+    "DocsRef": "1107"
+  },
+  {
+    "IdRegAsientoDiario": "1093",
+    "NºAsiento": "1084",
+    "FechaAsientoDiario": "05/20/10 10:35:21",
+    "Concepto": "Fra. 10/97-100-92-89-81-80-83 Casa Marcial",
+    "DocsRef": "1093"
+  },
+  {
+    "IdRegAsientoDiario": "1094",
+    "NºAsiento": "1085",
+    "FechaAsientoDiario": "05/20/10 10:40:11",
+    "Concepto": "Fra. 97 F. Enrique Triviño",
+    "DocsRef": "1094"
+  },
+  {
+    "IdRegAsientoDiario": "1095",
+    "NºAsiento": "1086",
+    "FechaAsientoDiario": "05/20/10 10:43:18",
+    "Concepto": "Fra. F. Cristo",
+    "DocsRef": "1095"
+  },
+  {
+    "IdRegAsientoDiario": "1096",
+    "NºAsiento": "1087",
+    "FechaAsientoDiario": "05/20/10 10:47:17",
+    "Concepto": "Fra. 9785 Suc. De Fabian Rodriguez",
+    "DocsRef": "1096"
+  },
+  {
+    "IdRegAsientoDiario": "1097",
+    "NºAsiento": "1088",
+    "FechaAsientoDiario": "05/20/10 10:49:44",
+    "Concepto": "Fra. 149 Electro. Trejo",
+    "DocsRef": "1097"
+  },
+  {
+    "IdRegAsientoDiario": "1099",
+    "NºAsiento": "1090",
+    "FechaAsientoDiario": "05/20/10 12:29:14",
+    "Concepto": "Fra. 957-811-838-850-784-967 Carburantes Higuera",
+    "DocsRef": "1099"
+  },
+  {
+    "IdRegAsientoDiario": "1100",
+    "NºAsiento": "1091",
+    "FechaAsientoDiario": "05/20/10 12:33:13",
+    "Concepto": "Fra. 907-967-874-1013-1104-766 Repsol",
+    "DocsRef": "1100"
+  },
+  {
+    "IdRegAsientoDiario": "1101",
+    "NºAsiento": "1092",
+    "FechaAsientoDiario": "05/20/10 12:45:45",
+    "Concepto": "Fra. Restaurante Venta Rosario",
+    "DocsRef": "1101"
+  },
+  {
+    "IdRegAsientoDiario": "1102",
+    "NºAsiento": "1093",
+    "FechaAsientoDiario": "05/20/10 12:48:12",
+    "Concepto": "Fra. 7380 Restaurante La Dehesa",
+    "DocsRef": "1102"
+  },
+  {
+    "IdRegAsientoDiario": "1103",
+    "NºAsiento": "1094",
+    "FechaAsientoDiario": "05/20/10 12:53:41",
+    "Concepto": "Fra. 890 Camoex",
+    "DocsRef": "1103"
+  },
+  {
+    "IdRegAsientoDiario": "1104",
+    "NºAsiento": "1095",
+    "FechaAsientoDiario": "05/20/10 12:58:21",
+    "Concepto": "Fra. Varias F. Almendral",
+    "DocsRef": "1104"
+  },
+  {
+    "IdRegAsientoDiario": "1105",
+    "NºAsiento": "1096",
+    "FechaAsientoDiario": "05/20/10 13:00:56",
+    "Concepto": "Fra. 109 Jose Luis Carmona",
+    "DocsRef": "1105"
+  },
+  {
+    "IdRegAsientoDiario": "1106",
+    "NºAsiento": "1097",
+    "FechaAsientoDiario": "05/20/10 13:03:19",
+    "Concepto": "Fra. 2 Jose M. Rivera",
+    "DocsRef": "1106"
+  },
+  {
+    "IdRegAsientoDiario": "1108",
+    "NºAsiento": "1099",
+    "FechaAsientoDiario": "05/20/10 16:36:07",
+    "Concepto": "Fra. 1191-1146-1255 Repsol",
+    "DocsRef": "1108"
+  },
+  {
+    "IdRegAsientoDiario": "1132",
+    "NºAsiento": "1123",
+    "FechaAsientoDiario": "06/04/10 15:47:57",
+    "Concepto": "Fra. 2200046710 einforma",
+    "DocsRef": "1132"
+  },
+  {
+    "IdRegAsientoDiario": "1124",
+    "NºAsiento": "1115",
+    "FechaAsientoDiario": "05/26/10 12:56:47",
+    "Concepto": "Fra. 08_10 emitida Certificacion 11  DCEE",
+    "DocsRef": "1124"
+  },
+  {
+    "IdRegAsientoDiario": "1133",
+    "NºAsiento": "1124",
+    "FechaAsientoDiario": "06/04/10 15:51:35",
+    "Concepto": "Fra. Fro20102751426 Correos",
+    "DocsRef": "1133"
+  },
+  {
+    "IdRegAsientoDiario": "1117",
+    "NºAsiento": "1108",
+    "FechaAsientoDiario": "05/25/10 10:08:20",
+    "Concepto": "Fra. 10 100406 Imtex",
+    "DocsRef": "1117"
+  },
+  {
+    "IdRegAsientoDiario": "1118",
+    "NºAsiento": "1109",
+    "FechaAsientoDiario": "05/25/10 11:43:28",
+    "Concepto": "Fra. 1P/10000502 P. Castelo",
+    "DocsRef": "1118"
+  },
+  {
+    "IdRegAsientoDiario": "1109",
+    "NºAsiento": "1100",
+    "FechaAsientoDiario": "05/21/10 10:54:54",
+    "Concepto": "Fra. 20100514010456512 Iberdrola",
+    "DocsRef": "1109"
+  },
+  {
+    "IdRegAsientoDiario": "1113",
+    "NºAsiento": "1104",
+    "FechaAsientoDiario": "05/21/10 11:07:32",
+    "Concepto": "Fra. 09-AF09-1032783 Orange",
+    "DocsRef": "1113"
+  },
+  {
+    "IdRegAsientoDiario": "1116",
+    "NºAsiento": "1107",
+    "FechaAsientoDiario": "05/25/10 10:04:07",
+    "Concepto": "Fra. 005761/D/10/007015 Repsol",
+    "DocsRef": "1116"
+  },
+  {
+    "IdRegAsientoDiario": "1119",
+    "NºAsiento": "1110",
+    "FechaAsientoDiario": "05/25/10 11:48:07",
+    "Concepto": "Fra. 50 Puntomira",
+    "DocsRef": "1119"
+  },
+  {
+    "IdRegAsientoDiario": "1125",
+    "NºAsiento": "1116",
+    "FechaAsientoDiario": "05/26/10 13:01:05",
+    "Concepto": "Fra. 201000000089502 Leasing Molinos",
+    "DocsRef": "1125"
+  },
+  {
+    "IdRegAsientoDiario": "1114",
+    "NºAsiento": "1105",
+    "FechaAsientoDiario": "05/21/10 11:34:22",
+    "Concepto": "Avales 026230 al 026235 BancoPopular",
+    "DocsRef": "1114"
+  },
+  {
+    "IdRegAsientoDiario": "1120",
+    "NºAsiento": "1111",
+    "FechaAsientoDiario": "05/25/10 11:51:14",
+    "Concepto": "Fra. 49 Puntomira",
+    "DocsRef": "1120"
+  },
+  {
+    "IdRegAsientoDiario": "1121",
+    "NºAsiento": "1112",
+    "FechaAsientoDiario": "05/25/10 11:54:29",
+    "Concepto": "Fra. 78 Aridos y Excavaciones 2008 (Almendral)",
+    "DocsRef": "1121"
+  },
+  {
+    "IdRegAsientoDiario": "1134",
+    "NºAsiento": "1125",
+    "FechaAsientoDiario": "06/04/10 15:53:26",
+    "Concepto": "Fra. Fro20102751427 Correos",
+    "DocsRef": "1134"
+  },
+  {
+    "IdRegAsientoDiario": "1154",
+    "NºAsiento": "1145",
+    "FechaAsientoDiario": "06/09/10 10:39:13",
+    "Concepto": "Fra. Cl0403524817 Vodafone",
+    "DocsRef": "1154"
+  },
+  {
+    "IdRegAsientoDiario": "1155",
+    "NºAsiento": "1146",
+    "FechaAsientoDiario": "06/09/10 11:03:42",
+    "Concepto": "Fra. TA3FHP0257602 Telefonica (Almendral)",
+    "DocsRef": "1155"
+  },
+  {
+    "IdRegAsientoDiario": "1135",
+    "NºAsiento": "1126",
+    "FechaAsientoDiario": "06/04/10 15:54:57",
+    "Concepto": "Fra. Fro20102793036 Correos",
+    "DocsRef": "1135"
+  },
+  {
+    "IdRegAsientoDiario": "1115",
+    "NºAsiento": "1106",
+    "FechaAsientoDiario": "05/25/10 10:00:08",
+    "Concepto": "Fra. Fro20102573592 Correos",
+    "DocsRef": "1115"
+  },
+  {
+    "IdRegAsientoDiario": "1122",
+    "NºAsiento": "1113",
+    "FechaAsientoDiario": "05/25/10 11:56:50",
+    "Concepto": "Fra. 77 Aridos y Excavaciones 2008 (Almendral)",
+    "DocsRef": "1122"
+  },
+  {
+    "IdRegAsientoDiario": "1136",
+    "NºAsiento": "1127",
+    "FechaAsientoDiario": "06/04/10 15:59:29",
+    "Concepto": "Fra. TA3HP0245197 Telefonica",
+    "DocsRef": "1136"
+  },
+  {
+    "IdRegAsientoDiario": "1123",
+    "NºAsiento": "1114",
+    "FechaAsientoDiario": "05/25/10 11:58:53",
+    "Concepto": "Fra. 76 Aridos y Excavaciones 2008 (Almendral)",
+    "DocsRef": "1123"
+  },
+  {
+    "IdRegAsientoDiario": "1170",
+    "NºAsiento": "1160",
+    "FechaAsientoDiario": "06/10/10 19:23:50",
+    "Concepto": "Fra. GC-163372010 Eurowebs",
+    "DocsRef": "1170"
+  },
+  {
+    "IdRegAsientoDiario": "1137",
+    "NºAsiento": "1128",
+    "FechaAsientoDiario": "06/04/10 16:01:13",
+    "Concepto": "Fra. TA3HP0245198 Telefonica",
+    "DocsRef": "1137"
+  },
+  {
+    "IdRegAsientoDiario": "1156",
+    "NºAsiento": "1147",
+    "FechaAsientoDiario": "06/09/10 11:08:42",
+    "Concepto": "Liquidacion cuenta",
+    "DocsRef": "1156"
+  },
+  {
+    "IdRegAsientoDiario": "1157",
+    "NºAsiento": "1148",
+    "FechaAsientoDiario": "06/09/10 11:15:37",
+    "Concepto": "Transferencia gastos oficina Almendral",
+    "DocsRef": "1157"
+  },
+  {
+    "IdRegAsientoDiario": "1158",
+    "NºAsiento": "1149",
+    "FechaAsientoDiario": "06/09/10 11:18:10",
+    "Concepto": "Fra. 254 Talleres Caldereto",
+    "DocsRef": "1158"
+  },
+  {
+    "IdRegAsientoDiario": "1160",
+    "NºAsiento": "1151",
+    "FechaAsientoDiario": "06/09/10 12:01:30",
+    "Concepto": "Traspaso cuentas",
+    "DocsRef": "1160"
+  },
+  {
+    "IdRegAsientoDiario": "1171",
+    "NºAsiento": "1161",
+    "FechaAsientoDiario": "06/10/10 19:26:48",
+    "Concepto": "Fra. Mayo10 Credito Y Caucion",
+    "DocsRef": "1171"
+  },
+  {
+    "IdRegAsientoDiario": "1128",
+    "NºAsiento": "1119",
+    "FechaAsientoDiario": "05/26/10 15:59:02",
+    "Concepto": "Nómina Jose Manuel Mayo 2010 GIC#InCiv",
+    "DocsRef": "1128"
+  },
+  {
+    "IdRegAsientoDiario": "1142",
+    "NºAsiento": "1133",
+    "FechaAsientoDiario": "06/07/10 12:37:34",
+    "Concepto": "Fra. 64 Puntomira",
+    "DocsRef": "1142"
+  },
+  {
+    "IdRegAsientoDiario": "1159",
+    "NºAsiento": "1150",
+    "FechaAsientoDiario": "06/09/10 11:53:24",
+    "Concepto": "Aval 267906 000 01",
+    "DocsRef": "1159"
+  },
+  {
+    "IdRegAsientoDiario": "1129",
+    "NºAsiento": "1120",
+    "FechaAsientoDiario": "05/27/10 10:48:31",
+    "Concepto": "Impuesto Vehiculos",
+    "DocsRef": "1129"
+  },
+  {
+    "IdRegAsientoDiario": "1143",
+    "NºAsiento": "1134",
+    "FechaAsientoDiario": "06/07/10 12:41:27",
+    "Concepto": "Fra. 65 Puntomira",
+    "DocsRef": "1143"
+  },
+  {
+    "IdRegAsientoDiario": "1172",
+    "NºAsiento": "1162",
+    "FechaAsientoDiario": "06/10/10 19:30:01",
+    "Concepto": "Fra. A00032210 MRW",
+    "DocsRef": "1172"
+  },
+  {
+    "IdRegAsientoDiario": "1148",
+    "NºAsiento": "1139",
+    "FechaAsientoDiario": "06/07/10 19:05:18",
+    "Concepto": "Fra. 100 Aridos y Excavaciones 2008 (Almendral)",
+    "DocsRef": "1148"
+  },
+  {
+    "IdRegAsientoDiario": "1150",
+    "NºAsiento": "1141",
+    "FechaAsientoDiario": "06/09/10 09:35:16",
+    "Concepto": "Fra. Comision OIE CajaMadrid",
+    "DocsRef": "1150"
+  },
+  {
+    "IdRegAsientoDiario": "1147",
+    "NºAsiento": "1138",
+    "FechaAsientoDiario": "06/07/10 19:04:09",
+    "Concepto": "Fra. 103 Aridos y Excavaciones 2008 (Almendral)",
+    "DocsRef": "1147"
+  },
+  {
+    "IdRegAsientoDiario": "1173",
+    "NºAsiento": "1163",
+    "FechaAsientoDiario": "06/10/10 19:32:34",
+    "Concepto": "Fra. 10 100511 Imtex",
+    "DocsRef": "1173"
+  },
+  {
+    "IdRegAsientoDiario": "1145",
+    "NºAsiento": "1136",
+    "FechaAsientoDiario": "06/07/10 18:56:36",
+    "Concepto": "Fra. 101 Aridos y Excavaciones 2008 (Almendral)",
+    "DocsRef": "1145"
+  },
+  {
+    "IdRegAsientoDiario": "1146",
+    "NºAsiento": "1137",
+    "FechaAsientoDiario": "06/07/10 19:01:46",
+    "Concepto": "Fra. 102 Aridos y Excavaciones 2008 (Almendral)",
+    "DocsRef": "1146"
+  },
+  {
+    "IdRegAsientoDiario": "1140",
+    "NºAsiento": "1131",
+    "FechaAsientoDiario": "06/07/10 12:31:43",
+    "Concepto": "Fra. 01/1014208 Poly-Klyn",
+    "DocsRef": "1140"
+  },
+  {
+    "IdRegAsientoDiario": "1141",
+    "NºAsiento": "1132",
+    "FechaAsientoDiario": "06/07/10 12:34:45",
+    "Concepto": "Fra. 0411/10 Serinco",
+    "DocsRef": "1141"
+  },
+  {
+    "IdRegAsientoDiario": "1138",
+    "NºAsiento": "1129",
+    "FechaAsientoDiario": "06/04/10 16:10:42",
+    "Concepto": "Fra. 28-F084-222575 Movistar",
+    "DocsRef": "1138"
+  },
+  {
+    "IdRegAsientoDiario": "1139",
+    "NºAsiento": "1130",
+    "FechaAsientoDiario": "06/04/10 16:12:59",
+    "Concepto": "Fra. 28-F084-222574 Movistar",
+    "DocsRef": "1139"
+  },
+  {
+    "IdRegAsientoDiario": "1149",
+    "NºAsiento": "1140",
+    "FechaAsientoDiario": "06/07/10 19:07:00",
+    "Concepto": "Fra. 99 Aridos y Excavaciones 2008 (Almendral)",
+    "DocsRef": "1149"
+  },
+  {
+    "IdRegAsientoDiario": "1174",
+    "NºAsiento": "1164",
+    "FechaAsientoDiario": "06/10/10 19:36:38",
+    "Concepto": "Fra. 1P/10000626 P. Castelo",
+    "DocsRef": "1174"
+  },
+  {
+    "IdRegAsientoDiario": "1178",
+    "NºAsiento": "1168",
+    "FechaAsientoDiario": "06/14/10 11:18:27",
+    "Concepto": "Fra. 11 Fco Delgado",
+    "DocsRef": "1178"
+  },
+  {
+    "IdRegAsientoDiario": "1211",
+    "NºAsiento": "1201",
+    "FechaAsientoDiario": "06/29/10 16:16:13",
+    "Concepto": "Fra. 117 Aridos y Excavaciones 2008 (Almendral)",
+    "DocsRef": "1211"
+  },
+  {
+    "IdRegAsientoDiario": "1209",
+    "NºAsiento": "1199",
+    "FechaAsientoDiario": "06/29/10 16:11:34",
+    "Concepto": "Fra. R6 (119) Aridos y Excavaciones 2008 (Almendral)",
+    "DocsRef": "1209"
+  },
+  {
+    "IdRegAsientoDiario": "1210",
+    "NºAsiento": "1200",
+    "FechaAsientoDiario": "06/29/10 16:13:26",
+    "Concepto": "Fra. 104 Aridos y Excavaciones 2008 (Almendral)",
+    "DocsRef": "1210"
+  },
+  {
+    "IdRegAsientoDiario": "1179",
+    "NºAsiento": "1169",
+    "FechaAsientoDiario": "06/14/10 11:23:51",
+    "Concepto": "Fra. 120 Camarfe",
+    "DocsRef": "1179"
+  },
+  {
+    "IdRegAsientoDiario": "1180",
+    "NºAsiento": "1170",
+    "FechaAsientoDiario": "06/14/10 11:26:36",
+    "Concepto": "Fra. 113 Camarfe",
+    "DocsRef": "1180"
+  },
+  {
+    "IdRegAsientoDiario": "1168",
+    "NºAsiento": "1159",
+    "FechaAsientoDiario": "06/10/10 16:29:45",
+    "Concepto": "Cancelacion cuenta credito BBVA",
+    "DocsRef": "1168"
+  },
+  {
+    "IdRegAsientoDiario": "1181",
+    "NºAsiento": "1171",
+    "FechaAsientoDiario": "06/14/10 11:28:02",
+    "Concepto": "Fra. 91 Camarfe",
+    "DocsRef": "1181"
+  },
+  {
+    "IdRegAsientoDiario": "1144",
+    "NºAsiento": "1135",
+    "FechaAsientoDiario": "06/07/10 13:12:17",
+    "Concepto": "Recibo Poliza 0660770032643 Mapfre",
+    "DocsRef": "1144"
+  },
+  {
+    "IdRegAsientoDiario": "1182",
+    "NºAsiento": "1172",
+    "FechaAsientoDiario": "06/14/10 11:29:56",
+    "Concepto": "Fra. 124 Camarfe",
+    "DocsRef": "1182"
+  },
+  {
+    "IdRegAsientoDiario": "1183",
+    "NºAsiento": "1173",
+    "FechaAsientoDiario": "06/14/10 11:32:15",
+    "Concepto": "Fra. 265 Medios",
+    "DocsRef": "1183"
+  },
+  {
+    "IdRegAsientoDiario": "1164",
+    "NºAsiento": "1155",
+    "FechaAsientoDiario": "06/09/10 13:06:57",
+    "Concepto": "Recibo Equifax Iberica",
+    "DocsRef": "1164"
+  },
+  {
+    "IdRegAsientoDiario": "1176",
+    "NºAsiento": "1166",
+    "FechaAsientoDiario": "06/14/10 11:05:14",
+    "Concepto": "Fra.42/2010 Nadia Quteishat",
+    "DocsRef": "1176"
+  },
+  {
+    "IdRegAsientoDiario": "1177",
+    "NºAsiento": "1167",
+    "FechaAsientoDiario": "06/14/10 11:14:22",
+    "Concepto": "Fra. 4/10 Antonio Mateo",
+    "DocsRef": "1177"
+  },
+  {
+    "IdRegAsientoDiario": "1184",
+    "NºAsiento": "1174",
+    "FechaAsientoDiario": "06/14/10 11:36:23",
+    "Concepto": "Fra. 10/234 Serñalizaciones Extremeñas",
+    "DocsRef": "1184"
+  },
+  {
+    "IdRegAsientoDiario": "1162",
+    "NºAsiento": "1153",
+    "FechaAsientoDiario": "06/09/10 12:27:06",
+    "Concepto": "Aval 027958 BancoPopular",
+    "DocsRef": "1162"
+  },
+  {
+    "IdRegAsientoDiario": "1151",
+    "NºAsiento": "1142",
+    "FechaAsientoDiario": "06/09/10 10:15:09",
+    "Concepto": "Fra. 2009EIF50034 einforma",
+    "DocsRef": "1151"
+  },
+  {
+    "IdRegAsientoDiario": "1152",
+    "NºAsiento": "1143",
+    "FechaAsientoDiario": "06/09/10 10:29:12",
+    "Concepto": "Pago cuotas SS Abril",
+    "DocsRef": "1152"
+  },
+  {
+    "IdRegAsientoDiario": "1153",
+    "NºAsiento": "1144",
+    "FechaAsientoDiario": "06/09/10 10:32:39",
+    "Concepto": "Seguro TRC M-607 Mapfre",
+    "DocsRef": "1153"
+  },
+  {
+    "IdRegAsientoDiario": "1195",
+    "NºAsiento": "1185",
+    "FechaAsientoDiario": "06/14/10 19:05:12",
+    "Concepto": "Fra. 1168-1268 Carburantes Higuera",
+    "DocsRef": "1195"
+  },
+  {
+    "IdRegAsientoDiario": "1192",
+    "NºAsiento": "1182",
+    "FechaAsientoDiario": "06/14/10 18:33:45",
+    "Concepto": "Fra. Varias  F. Cristo",
+    "DocsRef": "1192"
+  },
+  {
+    "IdRegAsientoDiario": "1188",
+    "NºAsiento": "1178",
+    "FechaAsientoDiario": "06/14/10 18:15:29",
+    "Concepto": "Fra. F. Cristo",
+    "DocsRef": "1188"
+  },
+  {
+    "IdRegAsientoDiario": "1189",
+    "NºAsiento": "1179",
+    "FechaAsientoDiario": "06/14/10 18:16:59",
+    "Concepto": "Fra. F. Almendral",
+    "DocsRef": "1189"
+  },
+  {
+    "IdRegAsientoDiario": "1196",
+    "NºAsiento": "1186",
+    "FechaAsientoDiario": "06/14/10 19:07:58",
+    "Concepto": "Fra. 1162-1339-1346 Repsol",
+    "DocsRef": "1196"
+  },
+  {
+    "IdRegAsientoDiario": "1197",
+    "NºAsiento": "1187",
+    "FechaAsientoDiario": "06/14/10 19:12:24",
+    "Concepto": "Fra. T20100039 Teresa Carrasco",
+    "DocsRef": "1197"
+  },
+  {
+    "IdRegAsientoDiario": "1200",
+    "NºAsiento": "1190",
+    "FechaAsientoDiario": "06/16/10 12:57:09",
+    "Concepto": "Fra. 2P/10000020 P. Castelo",
+    "DocsRef": "1200"
+  },
+  {
+    "IdRegAsientoDiario": "1198",
+    "NºAsiento": "1188",
+    "FechaAsientoDiario": "06/14/10 19:16:07",
+    "Concepto": "Fra. 7463 Restaurante La Dehesa",
+    "DocsRef": "1198"
+  },
+  {
+    "IdRegAsientoDiario": "1199",
+    "NºAsiento": "1189",
+    "FechaAsientoDiario": "06/14/10 19:18:08",
+    "Concepto": "Fra. Hotel Cristina",
+    "DocsRef": "1199"
+  },
+  {
+    "IdRegAsientoDiario": "1201",
+    "NºAsiento": "1191",
+    "FechaAsientoDiario": "06/16/10 13:00:28",
+    "Concepto": "Fra. 1P/10000655 P. Castelo",
+    "DocsRef": "1201"
+  },
+  {
+    "IdRegAsientoDiario": "1202",
+    "NºAsiento": "1192",
+    "FechaAsientoDiario": "06/16/10 13:03:22",
+    "Concepto": "Fra. 455 Medios",
+    "DocsRef": "1202"
+  },
+  {
+    "IdRegAsientoDiario": "1203",
+    "NºAsiento": "1193",
+    "FechaAsientoDiario": "06/16/10 13:05:24",
+    "Concepto": "Fra. 10 100564 Imtex",
+    "DocsRef": "1203"
+  },
+  {
+    "IdRegAsientoDiario": "1214",
+    "NºAsiento": "1204",
+    "FechaAsientoDiario": "06/29/10 16:41:18",
+    "Concepto": "Fra. 20100616010367625 Iberdrola",
+    "DocsRef": "1214"
+  },
+  {
+    "IdRegAsientoDiario": "1204",
+    "NºAsiento": "1194",
+    "FechaAsientoDiario": "06/29/10 12:05:46",
+    "Concepto": "Fra. TA3HO0246257 Telefonica",
+    "DocsRef": "1204"
+  },
+  {
+    "IdRegAsientoDiario": "1205",
+    "NºAsiento": "1195",
+    "FechaAsientoDiario": "06/29/10 12:13:37",
+    "Concepto": "Fra. TA3HO0246258 Telefonica",
+    "DocsRef": "1205"
+  },
+  {
+    "IdRegAsientoDiario": "1206",
+    "NºAsiento": "1196",
+    "FechaAsientoDiario": "06/29/10 12:48:37",
+    "Concepto": "Fra. A07/2010 Emilio Verdasco",
+    "DocsRef": "1206"
+  },
+  {
+    "IdRegAsientoDiario": "1215",
+    "NºAsiento": "1205",
+    "FechaAsientoDiario": "06/29/10 16:44:04",
+    "Concepto": "Fra. 09_10 emitida Certificacion 12  DCEE",
+    "DocsRef": "1215"
+  },
+  {
+    "IdRegAsientoDiario": "1217",
+    "NºAsiento": "1207",
+    "FechaAsientoDiario": "06/29/10 17:14:52",
+    "Concepto": "Fra. 175/M (Almendral)",
+    "DocsRef": "1217"
+  },
+  {
+    "IdRegAsientoDiario": "1216",
+    "NºAsiento": "1206",
+    "FechaAsientoDiario": "06/29/10 16:47:56",
+    "Concepto": "Fra. 90/10 Lasemer",
+    "DocsRef": "1216"
+  },
+  {
+    "IdRegAsientoDiario": "1226",
+    "NºAsiento": "1216",
+    "FechaAsientoDiario": "06/29/10 17:55:23",
+    "Concepto": "Fra. 10M04036 Api Movilidad",
+    "DocsRef": "1226"
+  },
+  {
+    "IdRegAsientoDiario": "1218",
+    "NºAsiento": "1208",
+    "FechaAsientoDiario": "06/29/10 17:18:56",
+    "Concepto": "Fra. 104419 S. Santo Domingo (Almendral)",
+    "DocsRef": "1218"
+  },
+  {
+    "IdRegAsientoDiario": "1219",
+    "NºAsiento": "1209",
+    "FechaAsientoDiario": "06/29/10 17:26:09",
+    "Concepto": "Fra. 504 Medios",
+    "DocsRef": "1219"
+  },
+  {
+    "IdRegAsientoDiario": "1220",
+    "NºAsiento": "1210",
+    "FechaAsientoDiario": "06/29/10 17:28:25",
+    "Concepto": "Fra. 18  Cerraex (Almendral)",
+    "DocsRef": "1220"
+  },
+  {
+    "IdRegAsientoDiario": "1221",
+    "NºAsiento": "1211",
+    "FechaAsientoDiario": "06/29/10 17:34:33",
+    "Concepto": "Fra. 10/0123/V Valle (Almendral)",
+    "DocsRef": "1221"
+  },
+  {
+    "IdRegAsientoDiario": "1223",
+    "NºAsiento": "1213",
+    "FechaAsientoDiario": "06/29/10 17:46:48",
+    "Concepto": "Fra. 167 Excav. Monsalud",
+    "DocsRef": "1223"
+  },
+  {
+    "IdRegAsientoDiario": "1222",
+    "NºAsiento": "1212",
+    "FechaAsientoDiario": "06/29/10 17:43:58",
+    "Concepto": "Fra. 173 Excav. Monsalud",
+    "DocsRef": "1222"
+  },
+  {
+    "IdRegAsientoDiario": "1224",
+    "NºAsiento": "1214",
+    "FechaAsientoDiario": "06/29/10 17:48:38",
+    "Concepto": "Fra. A-536 Gruas Guerrero",
+    "DocsRef": "1224"
+  },
+  {
+    "IdRegAsientoDiario": "1213",
+    "NºAsiento": "1203",
+    "FechaAsientoDiario": "06/29/10 16:37:44",
+    "Concepto": "Fra. 20100622010473351 Iberdrola",
+    "DocsRef": "1213"
+  },
+  {
+    "IdRegAsientoDiario": "1227",
+    "NºAsiento": "1217",
+    "FechaAsientoDiario": "06/30/10 09:53:17",
+    "Concepto": "Fra. 88/10 Banderas Molinero",
+    "DocsRef": "1227"
+  },
+  {
+    "IdRegAsientoDiario": "1233",
+    "NºAsiento": "1223",
+    "FechaAsientoDiario": "06/30/10 15:31:35",
+    "Concepto": "Nómina  Finiquito Juan Jose  2010 GIC#InCiv",
+    "DocsRef": "1233"
+  },
+  {
+    "IdRegAsientoDiario": "1234",
+    "NºAsiento": "1224",
+    "FechaAsientoDiario": "06/30/10 15:35:58",
+    "Concepto": "Nómina y Paga Jose Manuel 2010 GIC#InCiv",
+    "DocsRef": "1234"
+  },
+  {
+    "IdRegAsientoDiario": "1235",
+    "NºAsiento": "1225",
+    "FechaAsientoDiario": "06/30/10 15:43:59",
+    "Concepto": "Nómina y Paga Ruben. Junio10 GIC#InCiv",
+    "DocsRef": "1235"
+  },
+  {
+    "IdRegAsientoDiario": "1236",
+    "NºAsiento": "1226",
+    "FechaAsientoDiario": "06/30/10 15:45:58",
+    "Concepto": "Nómina y Paga Rafael Junio2010 GIC#InCiv",
+    "DocsRef": "1236"
+  },
+  {
+    "IdRegAsientoDiario": "1228",
+    "NºAsiento": "1218",
+    "FechaAsientoDiario": "06/30/10 10:06:14",
+    "Concepto": "Fra. 1717-3849-11140 Repsol",
+    "DocsRef": "1228"
+  },
+  {
+    "IdRegAsientoDiario": "1229",
+    "NºAsiento": "1219",
+    "FechaAsientoDiario": "06/30/10 10:27:02",
+    "Concepto": "Fra. 17467 La Estrella",
+    "DocsRef": "1229"
+  },
+  {
+    "IdRegAsientoDiario": "1230",
+    "NºAsiento": "1220",
+    "FechaAsientoDiario": "06/30/10 10:35:07",
+    "Concepto": "Fra. 420200007869 Shell",
+    "DocsRef": "1230"
+  },
+  {
+    "IdRegAsientoDiario": "1231",
+    "NºAsiento": "1221",
+    "FechaAsientoDiario": "06/30/10 10:42:57",
+    "Concepto": "Fra. 115 Restaurante La Toja",
+    "DocsRef": "1231"
+  },
+  {
+    "IdRegAsientoDiario": "1232",
+    "NºAsiento": "1222",
+    "FechaAsientoDiario": "06/30/10 10:56:46",
+    "Concepto": "Avales Caja Madrid",
+    "DocsRef": "1232"
+  }
+]

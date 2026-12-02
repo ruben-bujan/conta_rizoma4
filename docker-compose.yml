@@ -1,0 +1,103 @@
+services:
+  db:
+    image: postgres:18-alpine
+    container_name: conta_rizoma4_db
+    environment:
+      POSTGRES_DB: conta_rizoma4
+      POSTGRES_USER: conta_app
+      POSTGRES_PASSWORD: conta_app_dev
+    ports:
+      - "5434:5432"
+    volumes:
+      - conta_pgdata:/var/lib/postgresql
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U conta_app -d conta_rizoma4"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  migrate:
+    build:
+      context: .
+      dockerfile: Dockerfile
+      additional_contexts:
+        rizoma4: ../rizoma4
+    image: conta-rizoma4:local
+    environment:
+      CONTA_ENV: production
+      CONTA_PG_URL: postgresql://conta_app:conta_app_dev@db:5432/conta_rizoma4
+      CONTA_PG_HOST: db
+      CONTA_PG_PORT: 5432
+      CONTA_PG_DB: conta_rizoma4
+      CONTA_PG_USER: conta_app
+      CONTA_PG_PASSWORD: conta_app_dev
+      CONTA_JWT_SECRET: dev-secret-change-in-production-must-be-32-bytes-min
+      CONTA_EMPRESAS_YAML: /app/config/empresas.yaml
+      CONTA_API_CORS_ORIGINS: "*"
+    volumes:
+      - ./config/empresas.yaml:/app/config/empresas.yaml:ro
+    depends_on:
+      db:
+        condition: service_healthy
+    entrypoint: ["/bin/bash", "-lc", "scripts/aplicar_ddl_canonico.sh \"$$CONTA_PG_URL\""]
+    restart: "no"
+
+  api:
+    build:
+      context: .
+      dockerfile: Dockerfile
+      additional_contexts:
+        rizoma4: ../rizoma4
+    image: conta-rizoma4:local
+    environment:
+      CONTA_ENV: production
+      CONTA_PG_URL: postgresql://conta_app:conta_app_dev@db:5432/conta_rizoma4
+      CONTA_PG_HOST: db
+      CONTA_PG_PORT: 5432
+      CONTA_PG_DB: conta_rizoma4
+      CONTA_PG_USER: conta_app
+      CONTA_PG_PASSWORD: conta_app_dev
+      CONTA_JWT_SECRET: dev-secret-change-in-production-must-be-32-bytes-min
+      CONTA_EMPRESAS_YAML: /app/config/empresas.yaml
+      CONTA_API_CORS_ORIGINS: "*"
+    volumes:
+      - ./config/empresas.yaml:/app/config/empresas.yaml:ro
+    ports:
+      - "8002:8001"
+    depends_on:
+      db:
+        condition: service_healthy
+      migrate:
+        condition: service_completed_successfully
+
+  worker:
+    build:
+      context: .
+      dockerfile: Dockerfile
+      additional_contexts:
+        rizoma4: ../rizoma4
+    image: conta-rizoma4:local
+    environment:
+      CONTA_ENV: production
+      CONTA_PG_URL: postgresql://conta_app:conta_app_dev@db:5432/conta_rizoma4
+      CONTA_PG_HOST: db
+      CONTA_PG_PORT: 5432
+      CONTA_PG_DB: conta_rizoma4
+      CONTA_PG_USER: conta_app
+      CONTA_PG_PASSWORD: conta_app_dev
+      CONTA_JWT_SECRET: dev-secret-change-in-production-must-be-32-bytes-min
+      CONTA_EMPRESAS_YAML: /app/config/empresas.yaml
+      CONTA_API_CORS_ORIGINS: "*"
+    volumes:
+      - ./config/empresas.yaml:/app/config/empresas.yaml:ro
+    depends_on:
+      db:
+        condition: service_healthy
+      migrate:
+        condition: service_completed_successfully
+    healthcheck:
+      disable: true
+    command: ["python", "scripts/worker_leases.py", "--loop"]
+
+volumes:
+  conta_pgdata:

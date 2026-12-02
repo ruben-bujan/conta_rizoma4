@@ -1,0 +1,2 @@
+[console_scripts]
+conta = conta_rizoma4.cli:main

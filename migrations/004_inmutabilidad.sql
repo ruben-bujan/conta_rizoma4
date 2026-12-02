@@ -40,10 +40,22 @@ BEGIN
       RAISE EXCEPTION 'TRUNCATE prohibido sobre %: registro contable inmutable', TG_TABLE_NAME
         USING ERRCODE = '42501';
     END IF;
+    v_motivo := current_setting('conta.motivo_mantenimiento', true);
+    IF v_motivo IS NULL OR length(btrim(v_motivo)) < 10 THEN
+      RAISE EXCEPTION
+        'Mantenimiento requiere motivo: SET LOCAL conta.motivo_mantenimiento = ''...'' (>=10 caracteres)'
+        USING ERRCODE = '23514';
+    END IF;
+    INSERT INTO conta_log_mantenimiento
+      (rol_bd, rol_sesion, tabla, operacion, motivo)
+    VALUES
+      (current_user, session_user, TG_TABLE_NAME, TG_OP, v_motivo);
     RETURN NULL;
   END IF;
 
-  IF TG_TABLE_NAME = 'asiento_contable' THEN
+  IF TG_TABLE_NAME = 'dominio_evento' THEN
+    v_empresa := OLD.entidad_id; v_indice := OLD.indice; v_hash := OLD.hash;
+  ELSIF TG_TABLE_NAME = 'asiento_contable' THEN
     v_empresa := OLD.empresa_id; v_indice := OLD.indice; v_hash := OLD.hash;
   ELSE
     v_empresa := OLD.empresa_id; v_indice := OLD.asiento_indice; v_hash := NULL;
@@ -51,7 +63,9 @@ BEGIN
 
   -- UPDATE: sólo se bloquea si cambia alguna columna que entra en la huella.
   IF TG_OP = 'UPDATE' THEN
-    IF TG_TABLE_NAME = 'asiento_contable' THEN
+    IF TG_TABLE_NAME = 'dominio_evento' THEN
+      NULL;
+    ELSIF TG_TABLE_NAME = 'asiento_contable' THEN
       IF NEW.fecha          IS DISTINCT FROM OLD.fecha
       OR NEW.concepto       IS DISTINCT FROM OLD.concepto
       OR NEW.hash_previo    IS DISTINCT FROM OLD.hash_previo
@@ -85,7 +99,7 @@ BEGIN
   IF NOT pg_has_role(current_user, 'conta_mantenimiento', 'USAGE') THEN
     RAISE EXCEPTION
       '% sobre %.% (empresa=%, indice=%) prohibido: usa reversión append-only',
-      TG_OP, TG_TABLE_NAME, v_indice, v_empresa, v_indice
+      TG_OP, TG_TABLE_SCHEMA, TG_TABLE_NAME, v_empresa, v_indice
       USING ERRCODE = '42501';
   END IF;
 
@@ -129,6 +143,16 @@ CREATE TRIGGER trg_inmutabilidad_linea_trunc
   BEFORE TRUNCATE ON linea_asiento
   FOR EACH STATEMENT EXECUTE FUNCTION conta_guarda_inmutabilidad();
 
+DROP TRIGGER IF EXISTS trg_inmutabilidad_dominio_evento ON dominio_evento;
+CREATE TRIGGER trg_inmutabilidad_dominio_evento
+  BEFORE DELETE OR UPDATE ON dominio_evento
+  FOR EACH ROW EXECUTE FUNCTION conta_guarda_inmutabilidad();
+
+DROP TRIGGER IF EXISTS trg_inmutabilidad_dominio_evento_trunc ON dominio_evento;
+CREATE TRIGGER trg_inmutabilidad_dominio_evento_trunc
+  BEFORE TRUNCATE ON dominio_evento
+  FOR EACH STATEMENT EXECUTE FUNCTION conta_guarda_inmutabilidad();
+
 -- ── 5. El log de mantenimiento es inmutable para todos, sin excepción de rol.
 CREATE OR REPLACE FUNCTION conta_bloquea_log()
 RETURNS TRIGGER AS $$
@@ -145,3 +169,6 @@ CREATE TRIGGER trg_log_inmutable
 
 GRANT INSERT, SELECT ON conta_log_mantenimiento TO conta_mantenimiento;
 GRANT USAGE, SELECT ON SEQUENCE conta_log_mantenimiento_id_seq TO conta_mantenimiento;
+GRANT SELECT, UPDATE, DELETE, TRUNCATE ON asiento_contable, linea_asiento TO conta_mantenimiento;
+GRANT SELECT, UPDATE, DELETE ON numeracion_asiento TO conta_mantenimiento;
+GRANT SELECT, UPDATE, DELETE, TRUNCATE ON dominio_evento TO conta_mantenimiento;

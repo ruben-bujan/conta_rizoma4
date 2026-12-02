@@ -14,12 +14,10 @@ CREATE TABLE IF NOT EXISTS empresa_config (
 
 -- Migración segura de restricciones en entornos ya poblados
 DO $$ 
-BEGIN
-    -- 1. Eliminar restricción de clave primaria simple anterior si existiera
-DO $$
 DECLARE
   pk_cols text[];
 BEGIN
+    -- 1. Eliminar restricción de clave primaria simple anterior si existiera
   SELECT array_agg(a.attname::text ORDER BY k.ord)
     INTO pk_cols
   FROM pg_constraint c
@@ -31,22 +29,20 @@ BEGIN
 
   IF pk_cols = ARRAY['empresa_id','indice'] THEN
     RAISE NOTICE 'PK ya compuesta (empresa_id, indice): no se toca, FK intactas.';
-    RETURN;
+  ELSE
+    RAISE EXCEPTION
+      'PK de asiento_contable es % — migración desde PK simple requiere recrear las FK. '
+      'Aplica el bloque de recreación explícito.', pk_cols;
   END IF;
 
-  RAISE EXCEPTION
-    'PK de asiento_contable es % — migración desde PK simple requiere recrear las FK. '
-    'Aplica el bloque de recreación explícito.', pk_cols;
-END $$;
-
     -- 2. Aplicar clave primaria compuesta definitiva
-    IF NOT EXISTS (
-        SELECT 1 FROM information_schema.table_constraints 
-        WHERE constraint_name = 'asiento_contable_pkey' 
-        AND table_name = 'asiento_contable'
-    ) THEN
-        ALTER TABLE asiento_contable ADD CONSTRAINT asiento_contable_pkey PRIMARY KEY (empresa_id, indice);
-    END IF;
+  IF NOT EXISTS (
+      SELECT 1 FROM information_schema.table_constraints 
+      WHERE constraint_name = 'asiento_contable_pkey' 
+      AND table_name = 'asiento_contable'
+  ) THEN
+      ALTER TABLE asiento_contable ADD CONSTRAINT asiento_contable_pkey PRIMARY KEY (empresa_id, indice);
+  END IF;
 END $$;
 
 -- Índice optimizado para búsquedas rápidas por tenant y estado

@@ -1,0 +1,137 @@
+[
+  {
+    "IDTPtoTrab": "8",
+    "NºO": "1",
+    "TrabajoCentral": "Presidente"
+  },
+  {
+    "IDTPtoTrab": "11",
+    "NºO": "4",
+    "TrabajoCentral": "Administrador Único"
+  },
+  {
+    "IDTPtoTrab": "12",
+    "NºO": "5",
+    "TrabajoCentral": "Apoderado"
+  },
+  {
+    "IDTPtoTrab": "13",
+    "NºO": "6",
+    "TrabajoCentral": "DirectorGral"
+  },
+  {
+    "IDTPtoTrab": "14",
+    "NºO": "7",
+    "TrabajoCentral": "DirectorDptto"
+  },
+  {
+    "IDTPtoTrab": "15",
+    "NºO": "8",
+    "TrabajoCentral": "DirectorDivisión"
+  },
+  {
+    "IDTPtoTrab": "16",
+    "NºO": "9",
+    "TrabajoCentral": "DirectorArea"
+  },
+  {
+    "IDTPtoTrab": "19",
+    "NºO": "10",
+    "TrabajoCentral": "JefeDptto"
+  },
+  {
+    "IDTPtoTrab": "20",
+    "NºO": "11",
+    "TrabajoCentral": "JefeDivisión"
+  },
+  {
+    "IDTPtoTrab": "21",
+    "NºO": "12",
+    "TrabajoCentral": "JefeArea"
+  },
+  {
+    "IDTPtoTrab": "22",
+    "NºO": "13",
+    "TrabajoCentral": "TécnicoSuperior"
+  },
+  {
+    "IDTPtoTrab": "24",
+    "NºO": "14",
+    "TrabajoCentral": "TécnicoMedio"
+  },
+  {
+    "IDTPtoTrab": "25",
+    "NºO": "15",
+    "TrabajoCentral": "AuxiliarTécnico"
+  },
+  {
+    "IDTPtoTrab": "29",
+    "NºO": "16",
+    "TrabajoCentral": "Administrativo"
+  },
+  {
+    "IDTPtoTrab": "30",
+    "NºO": "17",
+    "TrabajoCentral": "AuxiliarAdministrativo"
+  },
+  {
+    "IDTPtoTrab": "31",
+    "NºO": "18",
+    "TrabajoCentral": "Delegado"
+  },
+  {
+    "IDTPtoTrab": "32",
+    "NºO": "19",
+    "TrabajoCentral": "JefeGrupoObras"
+  },
+  {
+    "IDTPtoTrab": "33",
+    "NºO": "20",
+    "TrabajoCentral": "JefeObra"
+  },
+  {
+    "IDTPtoTrab": "34",
+    "NºO": "21",
+    "TrabajoCentral": "JefeExplotación"
+  },
+  {
+    "IDTPtoTrab": "35",
+    "NºO": "22",
+    "TrabajoCentral": "Encargado"
+  },
+  {
+    "IDTPtoTrab": "36",
+    "NºO": "23",
+    "TrabajoCentral": "Capataz"
+  },
+  {
+    "IDTPtoTrab": "37",
+    "NºO": "24",
+    "TrabajoCentral": "Oficial1ª"
+  },
+  {
+    "IDTPtoTrab": "38",
+    "NºO": "25",
+    "TrabajoCentral": "Oficial2ª"
+  },
+  {
+    "IDTPtoTrab": "39",
+    "NºO": "26",
+    "TrabajoCentral": "Controlador"
+  },
+  {
+    "IDTPtoTrab": "40",
+    "NºO": "27",
+    "TrabajoCentral": "Vigilante"
+  },
+  {
+    "IDTPtoTrab": "41",
+    "NºO": "28",
+    "TrabajoCentral": "Laborante"
+  },
+  {
+    "IDTPtoTrab": "42",
+    "NºO": "29",
+    "TrabajoCentral": "Peón"
+  }
+]

@@ -1,0 +1,86 @@
+[
+  {
+    "IDRPA": "20",
+    "Activo?": "1",
+    "IDRCA": "11",
+    "Transac_Doc": "Recibir+VºVºFormal",
+    "Orden": "1"
+  },
+  {
+    "IDRPA": "22",
+    "Activo?": "1",
+    "IDRCA": "11",
+    "Transac_Doc": "VºBºContractual",
+    "Orden": "2"
+  },
+  {
+    "IDRPA": "24",
+    "Activo?": "1",
+    "IDRCA": "11",
+    "Transac_Doc": "VºBºCuantitativo",
+    "Orden": "3"
+  },
+  {
+    "IDRPA": "25",
+    "Activo?": "1",
+    "IDRCA": "11",
+    "Transac_Doc": "VºBºEstratégico",
+    "Orden": "4"
+  },
+  {
+    "IDRPA": "26",
+    "Activo?": "1",
+    "IDRCA": "11",
+    "Transac_Doc": "VºBªDefinitivo",
+    "Orden": "5"
+  },
+  {
+    "IDRPA": "28",
+    "Activo?": "1",
+    "IDRCA": "11",
+    "Transac_Doc": "RecibirConstataciónPago",
+    "Orden": "6"
+  },
+  {
+    "IDRPA": "30",
+    "Activo?": "1",
+    "IDRCA": "821",
+    "Transac_Doc": "Recibir+VºVºFormal",
+    "Orden": "1"
+  },
+  {
+    "IDRPA": "31",
+    "Activo?": "1",
+    "IDRCA": "821",
+    "Transac_Doc": "VºBºContractual",
+    "Orden": "2"
+  },
+  {
+    "IDRPA": "32",
+    "Activo?": "1",
+    "IDRCA": "821",
+    "Transac_Doc": "VºBºCuantitativo",
+    "Orden": "3"
+  },
+  {
+    "IDRPA": "33",
+    "Activo?": "1",
+    "IDRCA": "821",
+    "Transac_Doc": "VºBºEstratégico",
+    "Orden": "4"
+  },
+  {
+    "IDRPA": "34",
+    "Activo?": "1",
+    "IDRCA": "821",
+    "Transac_Doc": "VºBªDefinitivo",
+    "Orden": "5"
+  },
+  {
+    "IDRPA": "35",
+    "Activo?": "1",
+    "IDRCA": "821",
+    "Transac_Doc": "RecibirConstataciónPago",
+    "Orden": "6"
+  }
+]

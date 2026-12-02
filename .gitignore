@@ -1,60 +1,13 @@
-# Entornos virtuales
-.venv/
-venv/
-env/
-*.egg-info/
 __pycache__/
-*.py[cod]
-
-# Secretos
+*.pyc
+*.pyo
 .env
-*.env
-!*.env.example
-!*.env.template
-secrets.*
+.env.local
+*.log
+certs/
 *.pem
 *.key
-
-# Configuración local de empresas; sólo se versiona la plantilla .example
-config/empresas.yaml
-
-# Datos / backups
-*.bak
-*.bak_*
-*.bak.*
-backups/
-backup/
-*.sqlite
-*.sqlite3
-*.db
-*.mdb
-*.accdb
-*.dump
-
-# Artefactos de build / paquetes
-dist/
-build/
-*.whl
-*.egg
-*.tar.gz
-*.tar.xz
-*.tar.zst
-*.zst
-*.pkg.tar.*
-htmlcov/
-.coverage
-.mypy_cache/
-.pytest_cache/
-.ruff_cache/
-
-# Dependencias vendored
-mdbtools/
-mdb_extraido*/
-mdb_extraido_InCiv2010/
-
-# SO
+.venv/
+venv/
 .DS_Store
-Thumbs.db
-
-# Auditoría (no versionar salidas)
-extraccion_para_auditoria_*.md
+.agents/worktrees/

@@ -1,0 +1,35 @@
+[
+  {
+    "IDPueTra": "2",
+    "IdDomPerJur": "5",
+    "IdFilPerFis": "1",
+    "IdTProTrab": "",
+    "Cargo": "Administrador",
+    "TlfDirecto": "",
+    "FaxParticular": "",
+    "TlfMovivl": "",
+    "Activo/Inactivo": "1"
+  },
+  {
+    "IDPueTra": "7",
+    "IdDomPerJur": "5",
+    "IdFilPerFis": "2",
+    "IdTProTrab": "",
+    "Cargo": "Apoderada",
+    "TlfDirecto": "",
+    "FaxParticular": "",
+    "TlfMovivl": "",
+    "Activo/Inactivo": "1"
+  },
+  {
+    "IDPueTra": "8",
+    "IdDomPerJur": "5",
+    "IdFilPerFis": "3",
+    "IdTProTrab": "",
+    "Cargo": "Director técnico",
+    "TlfDirecto": "",
+    "FaxParticular": "",
+    "TlfMovivl": "",
+    "Activo/Inactivo": "1"
+  }
+]
