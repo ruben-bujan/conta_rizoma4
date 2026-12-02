@@ -1,8 +1,9 @@
 # Manual de usuario — conta-rizoma4
 
 ## Acceso
-- API: http://localhost:8001 (configurable CONTA_API_URL)
+- API: http://localhost:8004 (configurable CONTA_API_URL; puerto reasignado desde 8001 para evitar conflicto con rizoma4/JV-VECTOR)
 - CLI: `conta` (tras `pip install -e .`)
+- Autenticación: Bearer JWT con `CONTA_JWT_SECRET`; obtener token con `POST /auth/login` (email/password).
 
 ## Flujo de asiento (Fase 4)
 1. Admin reserva lease para operario → POST /leases

@@ -1,10 +1,12 @@
 # TRASPASO_MANANA — CONTA-RIZOMA4
 
-Fecha: 01/12/2026.
+Fecha: 02/12/2026.
 Proyecto: `/home/ruben/MyProyecto/conta-rizoma4`.
-Ámbito: contabilidad PGC (115 actos / 14 grupos), asientos con estados BORRADOR → VISADO → APROBADO → RIZOMIZADO / EN_CUARENTENA, integración con attestia como proveedor de objetos habilitados para rizoma4.
+Ámbito: contabilidad PGC (115 actos / 14 grupos), asientos con estados BORRADOR → VISADO → APROBADO → RIZOMIZADO / EN_CUARENTENA, integración con attestia como proveedor de firma, JWT, puerto 8004, tablas dominio_evento/empresa_casos_rizoma4/asiento_contable/linea_asiento.
 
-## Estado de la sesión actual
+---
+
+## Estado actual
 
 ### Qué se hizo hoy
 
@@ -28,24 +30,39 @@ Proyecto: `/home/ruben/MyProyecto/conta-rizoma4`.
 
    - `tests/testdata/pgc_sintetico.sql`: `generate_series(1, 906)` (906 cuentas totales) + cuenta id 906 con descripción `"9. HEADER SINTÉTICO"` (filtrable como header de sección), de modo que queden 905 cuentas válidas (coherente con `test_economico_contabilidad.py` y `test_seed_pgc.py`).
 
+5. **JWT y puertos**
+
+   - `conta_rizoma4/auth.py`: autenticación JWT con `CONTA_JWT_SECRET`; login con email/password devuelve `access_token`.
+   - Puerto: **8004** (reasignado desde 8001 para resolver conflicto con rizoma4 y JV-VECTOR).
+   - Tablas `dominio_evento`, `empresa_casos_rizoma4`, `asiento_contable`, `linea_asiento` creadas en PostgreSQL.
+
+6. **Filtro de parámetros de acto**
+
+   - `conta_rizoma4/api/routers/asientos.py`: al crear un asiento, los parámetros se filtran según la firma de cada acto (solo los que acepta), evitando errores 400/500 por parámetros inesperados.
+
 ### Estado de los tests
 
 ```
 conta-rizoma4:
   suite completa (unit)          -> 371 passed
   -m integration                   -> 185 passed
+  Total: 0 fallos.
 ```
 
 ## Archivos creados hoy (conta-rizoma4)
 
 - `migrations/007_firma_habilitacion_attestia.sql` — columna `firma_hex` en `asiento_contable`.
+- `scripts/ddl_dominio_evento.sql` — tabla `dominio_evento`.
+- `scripts/ddl_numeracion.sql` — tabla numeración asientos.
 
 ## Archivos modificados hoy (conta-rizoma4)
 
-- `conta_rizoma4/api/routers/asientos.py` — visado requiere attestia (HTTP 503 si no responde); guarda `firma_hex`.
+- `conta_rizoma4/api/routers/asientos.py` — visado requiere attestia (HTTP 503 si no responde); guarda `firma_hex`; filtro de parámetros de acto por firma.
 - `conta_rizoma4/api/schemas.py` — `AsientoOut` añade `firma_hex` y `operario_visador`.
 - `conta_rizoma4/partida_doble/repositorio.py` — `obtener()` selecciona `operario_visador` y `firma_hex`.
 - `tests/testdata/pgc_sintetico.sql` — 906 cuentas totales + 1 header de sección → 905 válidas.
+- `conta_rizoma4/auth.py` — JWT con `CONTA_JWT_SECRET`.
+- `Dockerfile` — imagen Docker para despliegue.
 
 ## Qué falta por hacer (siguientes pasos)
 
@@ -54,6 +71,7 @@ conta-rizoma4:
 3. **Probar flujo E2E real**: conta-rizoma4 visado con attestia → rizoma4 rizomiza → asiento pasa a `RIZOMIZADO` (no `EN_CUARENTENA`).
 4. **Cerrar brechas listadas en `PLAN_CIERRE_BRECHAS.md`** (fases 2, 3, 4, 5, 7 activas; fases 1 y 6 en `COLA_ESPERA_2.md`).
 5. **Consolidar normativa** (`COLA_ESPERA.md`: INCIVSA, PGC-PYMES, fiscalidad).
+6. **Desplegar con Docker Compose**: `docker compose up -d` (conta-rizoma4 en puerto 8004, detrás de nginx TLS en 443).
 
 ## Comandos para verificar el estado mañana
 
@@ -74,13 +92,18 @@ python -m pytest -m integration -q
 # Suite centrada en PGC / visado
 python -m pytest tests/test_seed_pgc.py tests/test_economico_contabilidad.py -q
 # esperado: passed
+
+# Verificar login JWT
+curl -X POST http://localhost:8004/auth/login \
+  -H "Content-Type: application/json" \
+  -d '{"email":"e2e@suite.test","password":"e2e1234"}'
 ```
 
 ## Notas
 
 - conta-rizoma4 depende de rizoma4 (PYTHONPATH debe incluir ambos).
 - PostgreSQL aislado para tests: datos en `/tmp/opencode/pgtest-conta/data`, socket en `/tmp/opencode/pgtest-conta/sock`, puerto 55432, rol `test`, DB `test`, auth=trust.
-- Conflicto de puerto 8001: rizoma4, JV-VECTOR y conta-rizoma4 lo asumen todos. Reasignar antes del despliegue productivo.
+- Puerto: **8004** (reasignado desde 8001 para evitar conflicto con rizoma4 8001, attestia 8002, JV-VECTOR 8003).
 - Los secretos nunca se escriben en código ni en registros de eventos.
 
 ## Siguiente paso concreto (mañana)

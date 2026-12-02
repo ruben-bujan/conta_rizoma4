@@ -12,6 +12,11 @@ Copia `config/conta_config.json.example` → `config/conta_config.json`.
 Bloques: `admin` (infra/credenciales/JWT/API/RIZOMA4) y `user` (runtime).
 Visado del superior controla cambios sensibles.
 
+### Autenticación JWT
+- `CONTA_JWT_SECRET`: secreto para firmar/verificar tokens JWT.
+- `POST /auth/login` con `email` y `password` devuelve `access_token` (Bearer).
+- Endpoints protegidos (`POST /asientos`, `POST /asientos/{id}/visar`, etc.) requieren `Authorization: Bearer <token>`.
+
 ## 4. Variables personalizables
 Ver listado en README/config. ADMIN: MARIADB_*, CONTA_PG_*, CONTA_JWT_SECRET, CONTA_API_*, RIZOMA4_*, CONTA_RIZOMA4_PATH, CONTA_BACKEND, CONTA_CACHE_DIR, CONTA_EMPRESAS_YAML, CONTA_ENV.
 USER: CONTA_API_URL, CONTA_HTTP_URL, CONTA_DEMO_OK, CONTA_SINTETICO_OK.
