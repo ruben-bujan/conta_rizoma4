@@ -37,3 +37,19 @@ Pendientes que requieren criterio contable, evidencia oficial o decisiones de fo
 
 Estado: **DECISIONES A–H CERRADAS, PENDIENTE DE EVIDENCIA Y FIRMA; MATRIZ DE AUTORIDAD ACEPTADA Y CIERRE DE SEGURIDAD OPERATIVA**.
 - **DOCUMENTADO:** la batería de activación 2027 P0-1…P2-3 quedó `DOCUMENTADO` y `CONFIRMADO` por el responsable el 2026-11-26 en `gobernanza/acta_activacion.md`, incluida la instalación limpia de P1-1. Las evidencias de P1 siguen sin ejecutar y P8 sigue sin firmar; no hay autorización de activación ni datos reales.
+
+## Estado actual 2026-12-06 (tras decisión del usuario de ejecutar A, B, C, D)
+
+- **1. INCIVSA — 108 grupos:** pendiente aplicar regla C3 y aportar evidencia documental antes de proponer líneas contables.
+- **2. INCIVSA — 1.204 asientos en borrador:** sin documentos fuente, interpretaciones, decisiones ni autorizaciones aportadas por el responsable contable. No aprobar ni contabilizar automáticamente.
+- **3. PGC-PYMES:** `apta_para_deposito=False`; reglas base sin `referencia_normativa`/`revisada_por`/`revisada_en`; falta cobertura íntegra, elegibilidad y memoria mínima.
+- **4. Fiscalidad:** sin catálogo aprobado; falta verificar fuentes/elegibilidad y completar regímenes, ajustes y formulario oficial AEAT.
+- **5. Seguridad operativa:** pendiente aislamiento por empresa del corpus, límites globales de petición, control de intentos de login, matriz completa de permisos por ruta, instalación limpia y despliegue probados.
+
+**Novedad 2026-12-06:** suite desplegada con `docker compose up -d` (attestia :8002, rizoma4 :8001, JV_VECTOR :8003, conta-rizoma4 :8004, portal :8005, nginx TLS :443, MariaDB + PostgreSQL). DDL `ddl_partida_doble.sql` actualizado con `firma_hex VARCHAR(512)`, `alerta VARCHAR(255)` y `aprobado_por VARCHAR(100)` para entornos limpios. Migración `007` ya aplicada a DB de prueba.
+
+## Estado actual 2026-12-12 (avance técnico en carencia D)
+
+- **Ítem 3 — PGC-PYMES:** `presentacion.py` ya incluye `fuente`, `vigencia_desde/hasta` y `revisada_por/en` en `ReglaPresentacion` (línea 15-45). `pymes.py` genera trazabilidad de reglas y pendientes (línea 29-120). 7 pruebas en `tests/test_presentacion_pymes.py`. **Pendiente:** reglas base siguen con `referencia_normativa=None`, `revisada_por=None`, `apta_para_deposito=False`. Requiere decisión contable competente y acta humana (no cerrar por inferencia).
+- **Ítem 4 — Fiscalidad:** `fiscal/versionado.py` implementa `ReglaFiscal` inmutable con vigencia por fecha de conocimiento y `RegistroFiscalMemoria` append-only. `fiscal/modelos.py` implementa Modelo200, Modelo303, `calcular_importe_con_regla()`, `calcular_modelo_200_versionado()`, `calcular_modelo_303_versionado()` con trazabilidad de regla aplicada. 10 pruebas en `tests/test_fiscal_dominio.py`. Nuevo `fiscal/catalogo.py` implementa `registrar_regla_fiscal()` (infraestructura para cargar reglas con fuente_referencia y vigencia), `listar_reglas_por_impuesto()`, y formato AEAT estructurado para modelos 303, 200, 111, 349, 190 (JSON convertible a XML oficial). **Pendiente:** verificar fuentes/elegibilidad individual y completar regímenes, ajustes y formulario oficial; no hay catálogo aprobado que permita declaraciones. Requiere acta humana.
+- **Ítem 5 — Seguridad operativa:** `main.py` ya tiene CORS con orígenes explícitos (sin comodín), secreto JWT sin valor por defecto. Nuevo `dominio/servicios/seguridad_operativa.py` implementa: rate limiting global por IP y endpoint (`MiddlewareRateLimit`), control de intentos de login fallidos con bloqueo temporal (umbral configurable, ventana de bloqueo), y registro inmutable de eventos de seguridad (`EventoSeguridad`, `registrar_evento()`). Endpoints `/seguridad/eventos` y `/seguridad/estado-login/{identificador}` expuestos en la API. **Pendiente:** aislamiento por empresa del corpus (parcial: consultas limitadas a empresa del usuario), instalación limpia y despliegue probados (hecho con docker compose).
