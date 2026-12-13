@@ -19,14 +19,16 @@ from __future__ import annotations
 
 from dataclasses import dataclass
 from datetime import date, datetime
-from decimal import Decimal
+from decimal import Decimal, ROUND_HALF_UP
 from typing import Optional
 
 from ..entidades.contables import (
     Actor,
+    Autorizacion,
     EstadoRepresentacion,
     Linea,
     RepresentacionContable,
+    Rol,
 )
 from ..entidades.construccion import (
     Obra,
@@ -431,6 +433,16 @@ def emitir_certificado_contabilizado(
 
     nucleo.registrar_hecho(hecho, actor_id)
 
+    # Autorización por defecto para la representación propuesta
+    autorizacion_id = f"AUT-CERT-{certificado.certificado_id}"
+    nucleo.autorizaciones[autorizacion_id] = Autorizacion(
+        autorizacion_id=autorizacion_id,
+        actor_id=actor_id,
+        competencia="CERTIFICACION_OBRA",
+        alcance="PROPUESTA",
+        otorgada_en=datetime.now(),
+    )
+
     # Crear la representación contable propuesta
     representacion_id = f"REP-CERT-{certificado.certificado_id}"
     representacion = RepresentacionContable(
@@ -442,7 +454,7 @@ def emitir_certificado_contabilizado(
         marco="PGC_ESPAÑOL",
         fecha_contable=datetime.combine(certificado.fecha_emision, datetime.min.time()),
         lineas=asiento.lineas,
-        autorizacion_id="",  # Se rellena tras verificación de competencia
+        autorizacion_id=autorizacion_id,
         estado=EstadoRepresentacion.PROPUESTA,
     )
 
@@ -450,4 +462,95 @@ def emitir_certificado_contabilizado(
         certificado=certificado,
         hecho_id=hecho.hecho_id,
         asiento_propuesto=asiento,
+    )
+
+
+# =============================================================================
+# Caso de uso: Certificar una medición (flujo partida → medición → certificado → asiento)
+# =============================================================================
+
+
+@dataclass(frozen=True)
+class ResultadoCertificarMedicion:
+    certificado: Certificado
+    hecho_id: str
+    asiento_propuesto: AsientoPropuesto
+
+
+def certificar_medicion(
+    nucleo: NucleoEpistemicoContable,
+    medicion: Medicion,
+    partida: PartidaPresupuesto,
+    actor_id: str,
+    numero_certificado: str,
+    fecha_emision: date,
+    tipo_iva: Decimal = Decimal("21"),
+    usa_cuenta_436: bool = False,
+) -> ResultadoCertificarMedicion:
+    """
+    Certifica una medición de avance de obra.
+
+    Flujo cerrado de construcción:
+      1. Calcula el importe base de la medición a partir de la cantidad medida
+         y el precio unitario de la partida de presupuesto.
+      2. Crea un Certificado de avance con ese importe.
+      3. Emite el certificado contabilizado aplicando el arquetipo
+         ARC-CON-CERTIFICACION (430 debe / 700 haber + 4721 haber), o
+         ARC-CON-OBRA-EJECUTADA-PENDIENTE si usa_cuenta_436 es True.
+
+    El importe base se redondea a céntimos EUR con ROUND_HALF_UP (regla C3).
+    """
+    if not nucleo:
+        raise ErrorConstruccion("Núcleo contable es obligatorio")
+
+    # 1. Importe base = cantidad medida (unidades) × precio unitario (EUR)
+    cantidad_unidades = Decimal(medicion.cantidad_medida_centimos) / Decimal(100)
+    precio_eur = Decimal(partida.precio_unitario_presupuesto_centimos) / Decimal(100)
+    importe_eur = cantidad_unidades * precio_eur
+    importe_base_centimos = int(
+        (importe_eur * Decimal(100)).quantize(Decimal("1"), rounding=ROUND_HALF_UP)
+    )
+
+    # 2. Construir el certificado (entidades del dominio: importe_base en EUR,
+    #    tipo_iva en porcentaje Decimal)
+    certificado = Certificado(
+        certificado_id=f"CERT-{medicion.medicion_id}",
+        obra_id=medicion.obra_id,
+        numero_certificado=numero_certificado,
+        fecha_emision=fecha_emision,
+        importe_base=Decimal(importe_base_centimos) / Decimal(100),
+        tipo_iva=tipo_iva,
+        usa_cuenta_436=usa_cuenta_436,
+        motivo_no_facturacion=(
+            "Obra ejecutada pendiente de facturar por hito contractual no alcanzado"
+            if usa_cuenta_436 else ""
+        ),
+    )
+
+    # Registrar el actor y la entidad de la obra en el núcleo (requisito previo a los hechos)
+    nucleo.registrar_actor(
+        Actor(actor_id=actor_id, nombre=actor_id, tipo="HUMANO", rol=Rol.OPERARIO),
+        ahora=datetime.now(),
+    )
+    nucleo.registrar_entidad(
+        EntidadContable(
+            entidad_id=medicion.obra_id,
+            nombre=f"Obra {medicion.obra_id}",
+            moneda="EUR",
+        ),
+        actor_id=actor_id,
+        ahora=datetime.now(),
+    )
+
+    # 3. Emitir y contabilizar el certificado
+    resultado = emitir_certificado_contabilizado(
+        nucleo=nucleo,
+        certificado=certificado,
+        actor_id=actor_id,
+    )
+
+    return ResultadoCertificarMedicion(
+        certificado=resultado.certificado,
+        hecho_id=resultado.hecho_id,
+        asiento_propuesto=resultado.asiento_propuesto,
     )

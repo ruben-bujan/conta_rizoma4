@@ -1,0 +1,77 @@
+{
+  "registrada_en": "2026-12-12T09:00:00Z",
+  "reglas": [
+    {
+      "regla_id": "IVA-21-GENERAL-2026",
+      "impuesto": "IVA",
+      "clave": "IVA-21-GENERAL",
+      "jurisdiccion": "ES",
+      "version": "1.0",
+      "vigente_desde": "2026-01-01",
+      "vigente_hasta": null,
+      "parametros": [["tipo_pct", "21"]],
+      "fuente_referencia": "Ley 37/1992, art. 88",
+      "reemplaza_regla_id": null
+    },
+    {
+      "regla_id": "IVA-10-REDUCCIDO-2026",
+      "impuesto": "IVA",
+      "clave": "IVA-10-REDUCCIDO",
+      "jurisdiccion": "ES",
+      "version": "1.0",
+      "vigente_desde": "2026-01-01",
+      "vigente_hasta": null,
+      "parametros": [["tipo_pct", "10"]],
+      "fuente_referencia": "Ley 37/1992, art. 91",
+      "reemplaza_regla_id": null
+    },
+    {
+      "regla_id": "IVA-4-SUPERREDUCCIDO-2026",
+      "impuesto": "IVA",
+      "clave": "IVA-4-SUPERREDUCCIDO",
+      "jurisdiccion": "ES",
+      "version": "1.0",
+      "vigente_desde": "2026-01-01",
+      "vigente_hasta": null,
+      "parametros": [["tipo_pct", "4"]],
+      "fuente_referencia": "Ley 37/1992, art. 90",
+      "reemplaza_regla_id": null
+    },
+    {
+      "regla_id": "IS-25-GENERAL-2026",
+      "impuesto": "IS",
+      "clave": "IS-25-GENERAL",
+      "jurisdiccion": "ES",
+      "version": "1.0",
+      "vigente_desde": "2026-01-01",
+      "vigente_hasta": null,
+      "parametros": [["tipo_pct", "25"]],
+      "fuente_referencia": "Ley 27/2014, art. 29",
+      "reemplaza_regla_id": null
+    },
+    {
+      "regla_id": "IS-15-PYMES-2026",
+      "impuesto": "IS",
+      "clave": "IS-15-PYMES",
+      "jurisdiccion": "ES",
+      "version": "1.0",
+      "vigente_desde": "2026-01-01",
+      "vigente_hasta": null,
+      "parametros": [["tipo_pct", "15"]],
+      "fuente_referencia": "Ley 27/2014, art. 108",
+      "reemplaza_regla_id": null
+    },
+    {
+      "regla_id": "IRPF-19-RETENCION-2026",
+      "impuesto": "IRPF",
+      "clave": "IRPF-19-RETENCION",
+      "jurisdiccion": "ES",
+      "version": "1.0",
+      "vigente_desde": "2026-01-01",
+      "vigente_hasta": null,
+      "parametros": [["tipo_pct", "19"]],
+      "fuente_referencia": "Ley 35/2006, art. 82",
+      "reemplaza_regla_id": null
+    }
+  ]
+}

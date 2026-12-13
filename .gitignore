@@ -11,3 +11,8 @@ certs/
 venv/
 .DS_Store
 .agents/worktrees/
+build/
+dist/
+*.egg-info/
+mdb_extraido_InCiv2010/
+*.egg

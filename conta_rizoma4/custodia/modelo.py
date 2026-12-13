@@ -60,3 +60,186 @@ class Documento:
     nombre: Optional[str]
     tamano_bytes: Optional[int]
     subido_por: Optional[str]
+
+
+# ─── Construcción (INCIVSA, IAE División 5) ──────────────────────────────
+
+
+@dataclass(frozen=True)
+class PartidaPresupuesto:
+    partida_id: str
+    obra_id: str
+    codigo_capitulo: str
+    descripcion: str
+    unidad_medida: str
+    cantidad_presupuestada_centimos: int = 0
+    precio_unitario_presupuesto_centimos: int = 0
+    cantidad_ejecutada_centimos: int = 0
+    estado: str = "PRESUPUESTADO"
+
+
+@dataclass(frozen=True)
+class Medicion:
+    medicion_id: str
+    obra_id: str
+    partida_id: str
+    cantidad_medida_centimos: int
+    fecha_medicion: date
+    estado: str = "BORRADOR"
+    observaciones: Optional[str] = None
+
+
+@dataclass(frozen=True)
+class Certificado:
+    certificado_id: str
+    obra_id: str
+    numero_certificado: str
+    fecha_emision: date
+    importe_base_centimos: int
+    tipo_iva_centimos: int
+    fecha_vencimiento: Optional[date] = None
+    estado: str = "BORRADOR"
+    usa_cuenta_436: bool = False
+    motivo_no_facturacion: Optional[str] = None
+    notas: Optional[str] = None
+
+
+@dataclass(frozen=True)
+class Subcontrata:
+    subcontrata_id: str
+    empresa_id: str
+    tercero_id: str
+    especialidad: str
+    fecha_contrato: Optional[date] = None
+    activo: bool = True
+
+
+# ─── Comercio (IAE División 6) ───────────────────────────────────────────
+
+
+@dataclass(frozen=True)
+class Establecimiento:
+    establecimiento_id: str
+    nombre: str
+    direccion: Optional[str] = None
+    municipio: Optional[str] = None
+    codigo_postal: Optional[str] = None
+    activo: bool = True
+    subdominio_iae_codigo: str = "6"
+
+
+@dataclass(frozen=True)
+class LineaPedido:
+    linea_id: str
+    pedido_id: str
+    producto: str
+    cantidad_centimos: int = 0
+    precio_unitario_centimos: int = 0
+    tipo_iva_centimos: int = 2100
+
+
+@dataclass(frozen=True)
+class Pedido:
+    pedido_id: str
+    establecimiento_id: str
+    tercero_id: str
+    tipo: str  # "VENTA" | "COMPRA"
+    fecha_pedido: date
+    estado: str = "BORRADOR"
+    observaciones: Optional[str] = None
+
+
+@dataclass(frozen=True)
+class Albaran:
+    albaran_id: str
+    pedido_id: str
+    establecimiento_id: str
+    cliente_id: str
+    fecha_emision: date
+    importe_base_centimos: int
+    tipo_iva_centimos: int
+    estado: str = "BORRADOR"
+    observaciones: Optional[str] = None
+
+
+# ─── Transporte (IAE División 7) ─────────────────────────────────────────
+
+
+@dataclass(frozen=True)
+class Vehiculo:
+    vehiculo_id: str
+    matricula: str
+    marca: Optional[str] = None
+    modelo: Optional[str] = None
+    tipo: Optional[str] = None
+    activo: bool = True
+    subdominio_iae_codigo: str = "7"
+
+
+@dataclass(frozen=True)
+class Conductor:
+    conductor_id: str
+    nombre: str
+    nif: Optional[str] = None
+    licencia: Optional[str] = None
+    activo: bool = True
+
+
+@dataclass(frozen=True)
+class Ruta:
+    ruta_id: str
+    origen: str
+    destino: str
+    distancia_km_centimos: int = 0
+    activo: bool = True
+
+
+@dataclass(frozen=True)
+class Flete:
+    flete_id: str
+    vehiculo_id: str
+    conductor_id: str
+    ruta_id: str
+    cliente_id: str
+    fecha_servicio: date
+    importe_base_centimos: int
+    tipo_iva_centimos: int = 2100
+    estado: str = "BORRADOR"
+    observaciones: Optional[str] = None
+
+
+# ─── Operativo sectorial genérico (todos los subdominios IAE) ─────────────
+
+
+@dataclass(frozen=True)
+class UnidadOperativaSectorial:
+    unidad_id: str
+    nombre: str
+    subdominio_iae_codigo: str
+    direccion: Optional[str] = None
+    municipio: Optional[str] = None
+    codigo_postal: Optional[str] = None
+    activo: bool = True
+
+
+@dataclass(frozen=True)
+class LineaOperacionSectorial:
+    linea_id: str
+    operacion_id: str
+    concepto: str
+    cantidad_centimos: int = 0
+    precio_unitario_centimos: int = 0
+    tipo_iva_centimos: int = 2100
+
+
+@dataclass(frozen=True)
+class OperacionSectorial:
+    operacion_id: str
+    unidad_id: str
+    tipo_operacion: str  # venta | compra | servicio | gasto | cobro | pago | etc.
+    tercero_id: Optional[str] = None
+    fecha: Optional[date] = None
+    importe_base_centimos: int = 0
+    tipo_iva_centimos: int = 2100
+    estado: str = "BORRADOR"
+    observaciones: Optional[str] = None

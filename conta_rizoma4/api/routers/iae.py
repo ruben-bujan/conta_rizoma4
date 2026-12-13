@@ -39,6 +39,54 @@ from ...dominio.iae.arquetipos_transporte import (
     listar_arquetipos_transporte,
     obtener_arquetipo_transporte as obtener_tra,
 )
+from ...dominio.iae.arquetipos_ciencia import (
+    listar_arquetipos_ciencia,
+    obtener_arquetipo_ciencia as obtener_cie,
+)
+from ...dominio.iae.arquetipos_clinico import (
+    listar_arquetipos_clinico,
+    obtener_arquetipo_clinico as obtener_cli,
+)
+from ...dominio.iae.arquetipos_fiabilidad import (
+    listar_arquetipos_fiabilidad,
+    obtener_arquetipo_fiabilidad as obtener_fia,
+)
+from ...dominio.iae.arquetipos_informatica import (
+    listar_arquetipos_informatica,
+    obtener_arquetipo_informatica as obtener_inf,
+)
+from ...dominio.iae.arquetipos_juridico import (
+    listar_arquetipos_juridico,
+    obtener_arquetipo_juridico as obtener_jur,
+)
+from ...dominio.iae.arquetipos_ganaderia import (
+    listar_arquetipos_ganaderia,
+    obtener_arquetipo_ganaderia as obtener_gan,
+)
+from ...dominio.iae.arquetipos_energia import (
+    listar_arquetipos_energia,
+    obtener_arquetipo_energia as obtener_ene,
+)
+from ...dominio.iae.arquetipos_industria_quimica import (
+    listar_arquetipos_industria_quimica,
+    obtener_arquetipo_industria_quimica as obtener_iqui,
+)
+from ...dominio.iae.arquetipos_industria_metales import (
+    listar_arquetipos_industria_metales,
+    obtener_arquetipo_industria_metales as obtener_imeta,
+)
+from ...dominio.iae.arquetipos_otras_manufactureras import (
+    listar_arquetipos_otras_manufactureras,
+    obtener_arquetipo_otras_manufactureras as obtener_otras,
+)
+from ...dominio.iae.arquetipos_finanzas import (
+    listar_arquetipos_finanzas,
+    obtener_arquetipo_finanzas as obtener_fin,
+)
+from ...dominio.iae.arquetipos_otros_servicios import (
+    listar_arquetipos_otros_servicios,
+    obtener_arquetipo_otros_servicios as obtener_otros,
+)
 from ...dominio.casos_uso.obra import _aplicar_arquetipo_a_lineas, AsientoPropuesto
 
 router = APIRouter(prefix="/iae", tags=["iae"])
@@ -108,15 +156,39 @@ class SubdominioOut(BaseModel):
 # =============================================================================
 
 _ARQUETIPOS_POR_SUBDOMINIO: dict[str, tuple] = {
+    "0": tuple(listar_arquetipos_ganaderia()),
+    "1": tuple(listar_arquetipos_energia()),
+    "2": tuple(listar_arquetipos_industria_quimica()),
+    "3": tuple(listar_arquetipos_industria_metales()),
+    "4": tuple(listar_arquetipos_otras_manufactureras()),
     "5": tuple(listar_arquetipos_construccion()),
     "6": tuple(listar_arquetipos_comercio()),
     "7": tuple(listar_arquetipos_transporte()),
+    "8": tuple(listar_arquetipos_finanzas()),
+    "9": tuple(listar_arquetipos_otros_servicios()),
+    "C": tuple(listar_arquetipos_ciencia()),
+    "L": tuple(listar_arquetipos_clinico()),
+    "F": tuple(listar_arquetipos_fiabilidad()),
+    "I": tuple(listar_arquetipos_informatica()),
+    "J": tuple(listar_arquetipos_juridico()),
 }
 
 _OBTENER_POR_SUBDOMINIO: dict[str, callable] = {
+    "0": obtener_gan,
+    "1": obtener_ene,
+    "2": obtener_iqui,
+    "3": obtener_imeta,
+    "4": obtener_otras,
     "5": obtener_con,
     "6": obtener_com,
     "7": obtener_tra,
+    "8": obtener_fin,
+    "9": obtener_otros,
+    "C": obtener_cie,
+    "L": obtener_cli,
+    "F": obtener_fia,
+    "I": obtener_inf,
+    "J": obtener_jur,
 }
 
 

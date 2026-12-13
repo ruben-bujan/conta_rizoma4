@@ -12,7 +12,10 @@ CREATE TABLE IF NOT EXISTS asiento_contable (
     hash_anterior VARCHAR(64) NOT NULL,
     hash_actual VARCHAR(64) NOT NULL,
     creado_en TIMESTAMP WITHOUT TIME ZONE DEFAULT CURRENT_TIMESTAMP,
-    
+    firma_hex VARCHAR(512) NULL,
+    alerta VARCHAR(255) NULL,
+    aprobado_por VARCHAR(100) NULL,
+
     -- CLAVE PRIMARIA COMPUESTA: Permite aislar índices por tenant (H-02)
     CONSTRAINT asiento_contable_pkey PRIMARY KEY (empresa_id, indice)
 );

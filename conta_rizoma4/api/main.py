@@ -30,7 +30,7 @@ from ..dominio.servicios.seguridad_operativa import (
     gestor_seguridad,
     MiddlewareRateLimit,
 )
-from .routers import asientos, empresas, verificar, leases, obras, operarios, documentos, auth, corpus_forense, configuracion as config, construccion, iae
+from .routers import asientos, empresas, verificar, leases, obras, operarios, documentos, auth, corpus_forense, configuracion as config, construccion, iae, partidas, mediciones, certificados, subcontratas, establecimientos, pedidos, albaranes, fletes, transporte_base, operativo_sectorial, ciencia, clinico, fiabilidad, informatica, juridico, ganaderia, energia, industria_quimica, industria_metales, otras_manufactureras, finanzas, otros_servicios, proyecto, organizacion, clasificacion, medicion_parametrizada, informes_comparativos
 
 
 app = FastAPI(
@@ -77,6 +77,35 @@ app.include_router(iae.router)
 app.include_router(operarios.router)
 app.include_router(documentos.router)
 app.include_router(config.router)
+app.include_router(partidas.router)
+app.include_router(mediciones.router)
+app.include_router(certificados.router)
+app.include_router(subcontratas.router)
+app.include_router(establecimientos.router)
+app.include_router(pedidos.router)
+app.include_router(albaranes.router)
+app.include_router(transporte_base.router_vehiculos)
+app.include_router(transporte_base.router_conductores)
+app.include_router(transporte_base.router_rutas)
+app.include_router(fletes.router)
+app.include_router(operativo_sectorial.router)
+app.include_router(ciencia.router_ciencia)
+app.include_router(clinico.router_clinico)
+app.include_router(fiabilidad.router_fiabilidad)
+app.include_router(informatica.router_informatica)
+app.include_router(juridico.router_juridico)
+app.include_router(ganaderia.router_ganaderia)
+app.include_router(energia.router_energia)
+app.include_router(industria_quimica.router_industria_quimica)
+app.include_router(industria_metales.router_industria_metales)
+app.include_router(otras_manufactureras.router_otras_manufactureras)
+app.include_router(finanzas.router_finanzas)
+app.include_router(otros_servicios.router_otros_servicios)
+app.include_router(proyecto.router_proyecto)
+app.include_router(organizacion.router_organizacion)
+app.include_router(clasificacion.router_clasificacion)
+app.include_router(medicion_parametrizada.router_medicion_param)
+app.include_router(informes_comparativos.router_informes)
 
 
 # Servir el frontend estático

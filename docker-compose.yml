@@ -5,7 +5,7 @@ services:
     environment:
       POSTGRES_DB: conta_rizoma4
       POSTGRES_USER: conta_app
-      POSTGRES_PASSWORD: conta_app_dev
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?variable de entorno requerida}
     ports:
       - "5434:5432"
     volumes:
@@ -25,13 +25,13 @@ services:
     image: conta-rizoma4:local
     environment:
       CONTA_ENV: production
-      CONTA_PG_URL: postgresql://conta_app:conta_app_dev@db:5432/conta_rizoma4
+      CONTA_PG_URL: ${CONTA_PG_URL:?variable de entorno requerida}
       CONTA_PG_HOST: db
       CONTA_PG_PORT: 5432
       CONTA_PG_DB: conta_rizoma4
       CONTA_PG_USER: conta_app
-      CONTA_PG_PASSWORD: conta_app_dev
-      CONTA_JWT_SECRET: dev-secret-change-in-production-must-be-32-bytes-min
+      CONTA_PG_PASSWORD: ${CONTA_PG_PASSWORD:?variable de entorno requerida}
+      CONTA_JWT_SECRET: ${CONTA_JWT_SECRET:?variable de entorno requerida}
       CONTA_EMPRESAS_YAML: /app/config/empresas.yaml
       CONTA_API_CORS_ORIGINS: "*"
     volumes:
@@ -51,19 +51,19 @@ services:
     image: conta-rizoma4:local
     environment:
       CONTA_ENV: production
-      CONTA_PG_URL: postgresql://conta_app:conta_app_dev@db:5432/conta_rizoma4
+      CONTA_PG_URL: ${CONTA_PG_URL:?variable de entorno requerida}
       CONTA_PG_HOST: db
       CONTA_PG_PORT: 5432
       CONTA_PG_DB: conta_rizoma4
       CONTA_PG_USER: conta_app
-      CONTA_PG_PASSWORD: conta_app_dev
-      CONTA_JWT_SECRET: dev-secret-change-in-production-must-be-32-bytes-min
+      CONTA_PG_PASSWORD: ${CONTA_PG_PASSWORD:?variable de entorno requerida}
+      CONTA_JWT_SECRET: ${CONTA_JWT_SECRET:?variable de entorno requerida}
       CONTA_EMPRESAS_YAML: /app/config/empresas.yaml
       CONTA_API_CORS_ORIGINS: "*"
     volumes:
       - ./config/empresas.yaml:/app/config/empresas.yaml:ro
     ports:
-      - "8002:8001"
+      - "8004:8001"
     depends_on:
       db:
         condition: service_healthy
@@ -79,13 +79,13 @@ services:
     image: conta-rizoma4:local
     environment:
       CONTA_ENV: production
-      CONTA_PG_URL: postgresql://conta_app:conta_app_dev@db:5432/conta_rizoma4
+      CONTA_PG_URL: ${CONTA_PG_URL:?variable de entorno requerida}
       CONTA_PG_HOST: db
       CONTA_PG_PORT: 5432
       CONTA_PG_DB: conta_rizoma4
       CONTA_PG_USER: conta_app
-      CONTA_PG_PASSWORD: conta_app_dev
-      CONTA_JWT_SECRET: dev-secret-change-in-production-must-be-32-bytes-min
+      CONTA_PG_PASSWORD: ${CONTA_PG_PASSWORD:?variable de entorno requerida}
+      CONTA_JWT_SECRET: ${CONTA_JWT_SECRET:?variable de entorno requerida}
       CONTA_EMPRESAS_YAML: /app/config/empresas.yaml
       CONTA_API_CORS_ORIGINS: "*"
     volumes:

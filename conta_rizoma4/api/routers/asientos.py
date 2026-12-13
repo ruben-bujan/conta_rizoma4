@@ -388,7 +388,7 @@ def aprobar(
                 raise HTTPException(status_code=409, detail="El aprobador debe ser distinto del creador y del visador")
             cur.execute(
                 "UPDATE asiento_contable SET estado = 'APROBADO', "
-                "operario_aprobador = %s "
+                "aprobado_por = %s "
                 "WHERE empresa_id = %s AND indice = %s AND estado = 'VISADO'",
                 (actor_id, target_empresa, indice),
             )

@@ -168,6 +168,37 @@ SUBDOMINIOS_IAE: dict[str, SubdominioIAE] = {
         nombre="Otros servicios",
         descripcion="División 9 del IAE Sección 1ª",
     ),
+    # Subdominios no-IAE (dominios no económicos con contabilidad PGC)
+    "C": SubdominioIAE(
+        codigo="C",
+        dominio_codigo="0",
+        nombre="Ciencia / Metaciencia / Replicación",
+        descripcion="Dominio no económico: investigación científica y metaciencia",
+    ),
+    "L": SubdominioIAE(
+        codigo="L",
+        dominio_codigo="0",
+        nombre="Clínico / Seguridad del Paciente",
+        descripcion="Dominio no económico: actividad clínica y sanidad privada",
+    ),
+    "F": SubdominioIAE(
+        codigo="F",
+        dominio_codigo="0",
+        nombre="Fiabilidad / Postmortem / SRE",
+        descripcion="Dominio no económico: fiabilidad de sistemas e incidentes",
+    ),
+    "I": SubdominioIAE(
+        codigo="I",
+        dominio_codigo="0",
+        nombre="Informática / Servicios TI",
+        descripcion="Dominio no económico: servicios informáticos y desarrollo software",
+    ),
+    "J": SubdominioIAE(
+        codigo="J",
+        dominio_codigo="0",
+        nombre="Jurídico / Servicios Legales",
+        descripcion="Dominio no económico: servicios jurídicos y abogacía",
+    ),
 }
 
 
