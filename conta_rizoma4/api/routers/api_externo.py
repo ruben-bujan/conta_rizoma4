@@ -61,12 +61,17 @@ from ..rizoma4_client import ClienteRizoma4
 
 logger = logging.getLogger(__name__)
 
-# Cliente para notificar a rizoma4 (fire-and-forget, no bloquea la respuesta)
+# Cliente para notificar a rizoma4 (usado solo como fallback directo;
+# el camino normal es vía outbox + worker publicador).
 _client_rizoma4 = ClienteRizoma4()
 
 
-def _notificar_rizoma4_asiento(
+def _guardar_evento_outbox_asiento(
+    persistencia: PersistenciaContabilidad,
     *,
+    agregado_tipo: str,
+    agregado_id: str,
+    evento_tipo: str,
     operacion_id: str,
     hecho_id: str,
     empresa_id: str,
@@ -78,35 +83,33 @@ def _notificar_rizoma4_asiento(
     subdominio_iae: str | None = None,
     tipo_operacion: str | None = None,
 ) -> None:
-    """Notifica a rizoma4 de un asiento creado en conta-rizoma4.
+    """Guarda un evento de asiento en el outbox de sincronización.
 
-    Se ejecuta fire-and-forget: si rizoma4 no está disponible o rechaza
-    la notificación, la operación en cuenta sigue su curso normalmente.
-    El error solo se registra en logs para diagnóstico.
+    Se escribe en la misma unidad de trabajo que el asiento contable.
+    Un worker publicador (scripts/worker_publicador_outbox.py) se encarga
+    de reenviar los eventos no procesados al bus de mensajes / rizoma4.
     """
-    try:
-        _client_rizoma4._request(
-            "POST",
-            "/contabilidad/asiento",
-            json={
-                "operacion_id": operacion_id,
-                "hecho_id": hecho_id,
-                "empresa_id": empresa_id,
-                "fecha_contable": fecha_contable,
-                "debe_total_centimos": debe_total_centimos,
-                "haber_total_centimos": haber_total_centimos,
-                "asiento_cuadrado": asiento_cuadrado,
-                "linea_cuentas": linea_cuentas,
-                "subdominio_iae": subdominio_iae,
-                "tipo_operacion": tipo_operacion,
-                "origen": "conta-rizoma4",
-            },
-        )
-    except Exception as exc:  # noqa: BLE001
-        logger.warning(
-            "No se pudo notificar a rizoma4 del asiento %s: %s",
-            operacion_id, exc,
-        )
+    idempotency_key = f"{agregado_tipo}:{agregado_id}:{evento_tipo}"
+    payload = {
+        "operacion_id": operacion_id,
+        "hecho_id": hecho_id,
+        "empresa_id": empresa_id,
+        "fecha_contable": fecha_contable,
+        "debe_total_centimos": debe_total_centimos,
+        "haber_total_centimos": haber_total_centimos,
+        "asiento_cuadrado": asiento_cuadrado,
+        "linea_cuentas": linea_cuentas,
+        "subdominio_iae": subdominio_iae,
+        "tipo_operacion": tipo_operacion,
+        "origen": "conta-rizoma4",
+    }
+    persistencia.guardar_evento_outbox(
+        agregado_tipo=agregado_tipo,
+        agregado_id=agregado_id,
+        evento_tipo=evento_tipo,
+        payload=payload,
+        idempotency_key=idempotency_key,
+    )
 
 
 router_externo = APIRouter(prefix="/api-externo", tags=["api-externo"])
@@ -388,8 +391,12 @@ def crear_operacion_externa(
             haber_centimos=linea.haber_centimos,
         )
 
-    # Notificar a rizoma4 del asiento creado (fire-and-forget)
-    _notificar_rizoma4_asiento(
+    # Guardar evento en outbox de sincronización (misma transacción lógica)
+    _guardar_evento_outbox_asiento(
+        persistencia,
+        agregado_tipo="operacion",
+        agregado_id=entrada.operacion_id,
+        evento_tipo="asiento_creado",
         operacion_id=entrada.operacion_id,
         hecho_id=hecho_id,
         empresa_id=empresa_id,
@@ -561,8 +568,12 @@ def crear_certificado(
             haber_centimos=linea["haber_centimos"],
         )
 
-    # Notificar a rizoma4 del certificado/asiento creado (fire-and-forget)
-    _notificar_rizoma4_asiento(
+    # Guardar evento en outbox de sincronización (misma transacción lógica)
+    _guardar_evento_outbox_asiento(
+        persistencia,
+        agregado_tipo="certificado",
+        agregado_id=entrada.operacion_id,
+        evento_tipo="asiento_creado",
         operacion_id=entrada.operacion_id,
         hecho_id=hecho_id,
         empresa_id=empresa_id,

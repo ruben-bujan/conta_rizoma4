@@ -360,3 +360,42 @@ class PersistenciaContabilidad:
                         **data,
                     })
                 return resultados
+
+    # ---------------------------------------------------------------
+    # Outbox de sincronización con rizoma4
+    # ---------------------------------------------------------------
+    def guardar_evento_outbox(
+        self,
+        agregado_tipo: str,
+        agregado_id: str,
+        evento_tipo: str,
+        payload: dict,
+        idempotency_key: str,
+    ) -> None:
+        """Inserta un evento en el outbox de sincronización con rizoma4.
+
+        Debe llamarse dentro de la misma unidad de trabajo que el asiento
+        contable para garantizar consistencia eventual: si el asiento se
+        guarda, el evento de salida también se guarda (misma conexión o
+        inmediatamente después). Un worker publicador se encarga de
+        reenviar los eventos no procesados al bus de mensajes.
+        """
+        with self._conectar() as conn:
+            with conn.cursor() as cur:
+                cur.execute(
+                    """
+                    INSERT INTO outbox_asientos
+                        (agregado_tipo, agregado_id, evento_tipo, payload,
+                         idempotency_key)
+                    VALUES (%s, %s, %s, %s, %s)
+                    ON CONFLICT (idempotency_key) DO NOTHING
+                    """,
+                    (
+                        agregado_tipo,
+                        agregado_id,
+                        evento_tipo,
+                        _dumps(payload),
+                        idempotency_key,
+                    ),
+                )
+            conn.commit()
