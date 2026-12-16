@@ -1,5 +1,5 @@
 """Pruebas del cierre integral, autorización y reconstrucción en memoria."""
-from datetime import datetime
+from datetime import datetime, timedelta
 
 import pytest
 
@@ -22,9 +22,17 @@ from conta_rizoma4.dominio.casos_uso.cierre import (
 )
 
 
-INICIO = datetime(2025, 1, 1)
-FIN = datetime(2025, 12, 31)
-CIERRE_REGISTRADO = datetime(2025, 12, 31, 12)
+AHORA = datetime.now()
+INICIO = AHORA
+FIN = AHORA + timedelta(days=365)
+CIERRE_REGISTRADO = AHORA + timedelta(days=730)
+
+# Fechas futuras en cadena temporal para reapertura y segundo cierre
+REAPERTURA_OTORGAMIENTO = AHORA + timedelta(days=800)
+REAPERTURA_EJECUCION = AHORA + timedelta(days=801)
+CIERRE_2_OTORGAMIENTO = AHORA + timedelta(days=802)
+CIERRE_2_REGISTRO = AHORA + timedelta(days=803)
+COBRO_FECHA = AHORA
 
 
 def _representacion():
@@ -139,16 +147,16 @@ def test_cierra_con_autorizacion_y_reconstruye_cierre_y_reapertura():
             ejercicio=ejercicio, hecho_ids=("H-0",), interpretacion_id="I-0",
             decision_id="D-0", criterio_ids=("C-1",), representacion_id="R-0",
             autorizacion_id="A-0",
-            fecha=datetime(2025, 12, 30), importe_centimos=1_000, movimiento_id="M-0",
+            fecha=COBRO_FECHA, importe_centimos=1_000, movimiento_id="M-0",
         )
 
     nucleo.otorgar_autorizacion(Autorizacion(
         "AUT-REABRIR", "AUTORIZADOR", "REAPERTURA_EJERCICIO", "E-2025",
-        datetime(2026, 1, 14),
+        REAPERTURA_OTORGAMIENTO,
     ))
     reabierto = reabrir_ejercicio(
         ejercicio, "CONTADOR", "AUT-REABRIR", "Error detectado en factura",
-        datetime(2026, 1, 15), nucleo=nucleo,
+        REAPERTURA_EJECUCION, nucleo=nucleo,
     )
     assert reabierto.estado == "REABIERTO"
     assert len(nucleo.cierres) == 1  # el cierre previo permanece
@@ -157,12 +165,12 @@ def test_cierra_con_autorizacion_y_reconstruye_cierre_y_reapertura():
         ejercicio=ejercicio, hecho_ids=("H-2",), interpretacion_id="I-2",
         decision_id="D-2", criterio_ids=("C-1",), representacion_id="R-2",
         autorizacion_id="A-2",
-        fecha=datetime(2025, 12, 30), importe_centimos=1_000, movimiento_id="M-2",
+        fecha=COBRO_FECHA, importe_centimos=1_000, movimiento_id="M-2",
     )
     assert movimiento.importe == 1_000 and representacion.cuadra()
 
-    antes = nucleo.reconstruir(datetime(2026, 1, 14))
-    despues = nucleo.reconstruir(datetime(2026, 1, 15))
+    antes = nucleo.reconstruir(REAPERTURA_OTORGAMIENTO)
+    despues = nucleo.reconstruir(REAPERTURA_EJECUCION)
     assert antes["ejercicios"]["E-2025"]["estado"] == "CERRADO"
     assert despues["ejercicios"]["E-2025"]["estado"] == "REABIERTO"
     assert len(despues["cierres"]) == 1
@@ -170,7 +178,7 @@ def test_cierra_con_autorizacion_y_reconstruye_cierre_y_reapertura():
 
     # La reconstrucción procede del ledger; no depende del agregado mutable.
     nucleo.cierres.clear()
-    assert len(nucleo.reconstruir(datetime(2026, 1, 15))["cierres"]) == 1
+    assert len(nucleo.reconstruir(REAPERTURA_EJECUCION)["cierres"]) == 1
 
 
 def test_reapertura_exige_subdirector():
@@ -195,13 +203,13 @@ def test_reapertura_exige_subdirector():
     )
     nucleo.otorgar_autorizacion(Autorizacion(
         "AUT-REABRIR", "AUTORIZADOR", "REAPERTURA_EJERCICIO", "E-2025",
-        datetime(2026, 1, 14),
+        REAPERTURA_OTORGAMIENTO,
     ))
 
     with pytest.raises(CierreError, match="no tiene competencia"):
         reabrir_ejercicio(
             ejercicio, "JEFE", "AUT-REABRIR", "Error detectado",
-            datetime(2026, 1, 15), nucleo=nucleo,
+            REAPERTURA_EJECUCION, nucleo=nucleo,
         )
 
 
@@ -214,11 +222,11 @@ def test_reapertura_sin_motivo_o_autorizacion_no_cambia_estado():
     )
     nucleo.otorgar_autorizacion(Autorizacion(
         "AUT-REABRIR", "AUTORIZADOR", "REAPERTURA_EJERCICIO", "E-2025",
-        datetime(2026, 1, 14),
+        REAPERTURA_OTORGAMIENTO,
     ))
     with pytest.raises(CierreError, match="motivo"):
         reabrir_ejercicio(
-            ejercicio, "CONTADOR", "AUT-REABRIR", "", datetime(2026, 1, 15),
+            ejercicio, "CONTADOR", "AUT-REABRIR", "", REAPERTURA_EJECUCION,
             nucleo=nucleo,
         )
     assert ejercicio.estado == "CERRADO"
@@ -248,20 +256,20 @@ def test_ejercicio_reabierto_puede_volver_a_cerrarse_sin_perder_el_cierre_anteri
     )
     nucleo.otorgar_autorizacion(Autorizacion(
         "AUT-REABRIR", "AUTORIZADOR", "REAPERTURA_EJERCICIO", "E-2025",
-        datetime(2026, 1, 14),
+        REAPERTURA_OTORGAMIENTO,
     ))
     reabrir_ejercicio(
         ejercicio, "CONTADOR", "AUT-REABRIR", "Rectificación aprobada",
-        datetime(2026, 1, 15), nucleo=nucleo,
+        REAPERTURA_EJECUCION, nucleo=nucleo,
     )
     nucleo.otorgar_autorizacion(Autorizacion(
         "AUT-CIERRE-2", "AUTORIZADOR", "CIERRE_EJERCICIO", "E-2025",
-        datetime(2026, 1, 16),
+        CIERRE_2_OTORGAMIENTO,
     ))
     cerrar_ejercicio(
         ejercicio, "CONTADOR", "AUT-CIERRE-2", FIN,
         nucleo=nucleo, representaciones=[_representacion()], cierre_id="CIERRE-2",
-        registrado_en=datetime(2026, 1, 17), motivo="Nuevo cierre tras rectificación",
+        registrado_en=CIERRE_2_REGISTRO, motivo="Nuevo cierre tras rectificación",
     )
     assert ejercicio.estado == "CERRADO"
     assert [c.cierre_id for c in nucleo.cierres] == ["CIERRE-1", "CIERRE-2"]

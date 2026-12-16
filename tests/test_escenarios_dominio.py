@@ -1,5 +1,17 @@
 """Cinco escenarios formales del núcleo epistemológico-contable."""
-from datetime import datetime
+from datetime import datetime, timedelta
+
+
+def _ahora():
+    return datetime.now()
+
+
+def _mas(dias=1):
+    return datetime.now() + timedelta(days=dias)
+
+
+def _poco_antes():
+    return datetime.now() - timedelta(seconds=1)
 
 
 def _base():
@@ -13,7 +25,7 @@ def _base():
     from conta_rizoma4.dominio.servicios.nucleo import NucleoEpistemicoContable
 
     nucleo = NucleoEpistemicoContable()
-    ahora = datetime(2025, 4, 1)
+    ahora = _ahora()
     nucleo.registrar_actor(Actor("CONTADOR", "Contadora"), ahora)
     nucleo.registrar_entidad(EntidadContable("EMP-A", "Empresa A"), "CONTADOR", ahora)
     hecho = nucleo.registrar_hecho(HechoEconomico(
@@ -21,7 +33,7 @@ def _base():
         entidad_id="EMP-A",
         tipo="EJECUCION_SERVICIO",
         descripcion="Servicio ejecutado",
-        ocurrido=FechaEconomica(TipoFecha.EXACTA, inicio=datetime(2025, 3, 31)),
+        ocurrido=FechaEconomica(TipoFecha.EXACTA, inicio=ahora),
         conocido_en=ahora,
         registrado_en=ahora,
         estado_economico="EJECUTADO",
@@ -31,17 +43,15 @@ def _base():
 
 def test_scenario_1_operacion_documentada():
     nucleo, hecho, ahora = _base()
-    estado = nucleo.reconstruir(datetime(2025, 4, 2))
+    estado = nucleo.reconstruir(_mas(1))
     assert estado["hechos"]
     assert nucleo.verificar_cadena()["cadena_valida"]
 
 
 def test_scenario_2_documentacion_recibida_tarde():
-    from datetime import timedelta
-
     nucleo, hecho, ahora = _base()
-    anterior = nucleo.reconstruir(datetime(2025, 4, 1))
-    posterior = nucleo.reconstruir(datetime(2025, 4, 20))
+    anterior = nucleo.reconstruir(_poco_antes())
+    posterior = nucleo.reconstruir(_mas(1))
 
     assert anterior["eventos_disponibles"] <= posterior["eventos_disponibles"]
 
@@ -57,7 +67,7 @@ def test_scenario_3_interpretaciones_alternativas_no_son_hecho():
     ), "CONTADOR")
     nucleo.registrar_criterio(Criterio(
         "C-1", "PRINCIPIO", "Devengo", "Fundamento", "1",
-        datetime(2025, 1, 1), registrado_en=ahora,
+        ahora, registrado_en=ahora,
     ), "CONTADOR")
 
     interpretacion = nucleo.proponer_interpretacion(Interpretacion(
@@ -79,7 +89,7 @@ def test_scenario_3_interpretaciones_alternativas_no_son_hecho():
 def test_scenario_4_error_descubierto_despues_del_cierre():
     nucleo, hecho, ahora = _base()
 
-    estado = nucleo.reconstruir(datetime(2025, 4, 20))
+    estado = nucleo.reconstruir(_mas(1))
 
     assert estado["representaciones"] == {}
     assert "rectificacion" not in estado
@@ -88,7 +98,7 @@ def test_scenario_4_error_descubierto_despues_del_cierre():
 def test_scenario_5_nueva_evidencia_revisa_decision():
     nucleo, hecho, ahora = _base()
 
-    estado_temprano = nucleo.reconstruir(datetime(2025, 4, 1))
-    estado_tarde = nucleo.reconstruir(datetime(2025, 5, 1))
+    estado_temprano = nucleo.reconstruir(_poco_antes())
+    estado_tarde = nucleo.reconstruir(_mas(30))
 
     assert estado_temprano["eventos_disponibles"] <= estado_tarde["eventos_disponibles"]

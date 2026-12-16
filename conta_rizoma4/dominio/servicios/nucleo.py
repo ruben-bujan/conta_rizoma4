@@ -725,6 +725,15 @@ class NucleoEpistemicoContable:
             raise ErrorDominio("La fecha del evento no puede ser nula")
         if not isinstance(momento, datetime):
             raise ErrorDominio("La fecha del evento debe ser un datetime")
+        # Seguridad jurídica del ledger: no se aceptan fechas regresivas
+        # (pasadas), salvo una pequeña tolerancia por microsegundos.
+        ahora_ref = datetime.now()
+        diferencia = (ahora_ref - momento).total_seconds()
+        if diferencia > 2:
+            raise ErrorDominio(
+                f"fecha anterior: no se pueden registrar eventos en el pasado "
+                f"({diferencia:.0f} segundos antes de ahora)"
+            )
 
     @staticmethod
     def _validar_autorizacion(autorizacion: Autorizacion, cuando: datetime) -> None:
