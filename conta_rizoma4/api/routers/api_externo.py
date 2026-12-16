@@ -28,6 +28,8 @@ from pydantic import BaseModel, ConfigDict
 
 from ...dominio.servicios.nucleo import NucleoEpistemicoContable
 from ...dominio.servicios.persistencia import PersistenciaContabilidad
+from ...infra.schema_registry import schema_registry
+from ...infra.tracing import mensaje_con_trazado
 from ...dominio.servicios.programacion_rizomatica import (
     registrar_actividad_programada,
     registrar_precedencia,
@@ -91,6 +93,7 @@ def _guardar_evento_outbox_asiento(
     """
     idempotency_key = f"{agregado_tipo}:{agregado_id}:{evento_tipo}"
     payload = {
+        "schema_version": 1,
         "operacion_id": operacion_id,
         "hecho_id": hecho_id,
         "empresa_id": empresa_id,
@@ -103,6 +106,11 @@ def _guardar_evento_outbox_asiento(
         "tipo_operacion": tipo_operacion,
         "origen": "conta-rizoma4",
     }
+    payload = mensaje_con_trazado(payload)
+    # Validar contra el esquema registrado
+    valido, error = schema_registry.validar(payload, "asiento_creado")
+    if not valido:
+        logger.warning("Payload no cumple esquema asiento_creado: %s", error)
     persistencia.guardar_evento_outbox(
         agregado_tipo=agregado_tipo,
         agregado_id=agregado_id,
@@ -240,7 +248,19 @@ def listar_operaciones(
     return operaciones
 
 
-@router_externo.get("/operaciones/{operacion_id}", response_model=OperacionOut)
+@router_externo.get(
+    "/operaciones/{operacion_id}",
+    response_model=OperacionOut,
+    summary="Obtener operación externa",
+    description="""
+    Obtiene el detalle de una operación externa creada previamente.
+
+    Devuelve la información de la operación incluyendo el asiento contable
+    asociado, estado, importe y fechas.
+    """,
+    response_description="Detalle de la operación externa",
+    tags=["API Externa - Operaciones"],
+)
 def obtener_operacion(
     operacion_id: str,
     usuario: dict = Depends(requerir_usuario),
@@ -273,7 +293,26 @@ def obtener_operacion(
     )
 
 
-@router_externo.post("/operaciones", response_model=OperacionOut, status_code=201)
+@router_externo.post(
+    "/operaciones",
+    response_model=OperacionOut,
+    status_code=201,
+    summary="Crear operación externa y asiento contable",
+    description="""
+    Crea una operación externa y genera automáticamente el asiento contable
+    persistido en PostgreSQL.
+
+    Permite a sistemas externos (gestorías, bancos, clientes finales) registrar
+    una operación contable con sus líneas de asiento. El asiento se persiste
+    automáticamente en las tablas hechos_economicos, representaciones_contables
+    y lineas_asiento de PostgreSQL.
+
+    Se genera un evento en el outbox de sincronización para notificar a rizoma4
+    vía RabbitMQ (patrón Outbox bidireccional).
+    """,
+    response_description="Operación creada con su asiento contable asociado",
+    tags=["API Externa - Operaciones"],
+)
 def crear_operacion_externa(
     entrada: OperacionIn,
     usuario: dict = Depends(requerir_usuario),
@@ -434,7 +473,19 @@ def crear_operacion_externa(
     )
 
 
-@router_externo.get("/asientos/{operacion_id}", response_model=AsientoOut)
+@router_externo.get(
+    "/asientos/{operacion_id}",
+    response_model=AsientoOut,
+    summary="Obtener asiento contable de una operación",
+    description="""
+    Obtiene el asiento contable asociado a una operación externa.
+
+    Devuelve las líneas del asiento, totales de debe y haber, y verifica
+    que el asiento esté cuadrado.
+    """,
+    response_description="Detalle del asiento contable",
+    tags=["API Externa - Asientos"],
+)
 def obtener_asiento(
     operacion_id: str,
     usuario: dict = Depends(requerir_usuario),
@@ -473,7 +524,24 @@ def obtener_asiento(
     )
 
 
-@router_externo.post("/certificados", response_model=CertificadoOut, status_code=201)
+@router_externo.post(
+    "/certificados",
+    response_model=CertificadoOut,
+    status_code=201,
+    summary="Crear certificado y asiento contable asociado",
+    description="""
+    Crea un certificado y genera automáticamente el asiento contable asociado.
+
+    Este endpoint permite a sistemas externos (programas de medición de obra,
+    aplicaciones de gestión de proyectos) crear un certificado y que la suite
+    genere automáticamente el asiento contable correspondiente.
+
+    Se genera un evento en el outbox de sincronización para notificar a rizoma4
+    vía RabbitMQ (patrón Outbox bidireccional).
+    """,
+    response_description="Certificado creado con asiento contable cuadrado",
+    tags=["API Externa - Certificados"],
+)
 def crear_certificado(
     entrada: CertificadoIn,
     usuario: dict = Depends(requerir_roles("admin")),
@@ -619,7 +687,19 @@ def crear_certificado(
     )
 
 
-@router_externo.get("/estado/{operacion_id}", response_model=EstadoOperacionOut)
+@router_externo.get(
+    "/estado/{operacion_id}",
+    response_model=EstadoOperacionOut,
+    summary="Obtener estado de operación",
+    description="""
+    Devuelve el estado epistemológico y relaciones de una operación.
+
+    Útil para webhooks y consultas rápidas desde sistemas externos.
+    Permite verificar si una operación ha sido visada, aprobada o rizomizada.
+    """,
+    response_description="Estado de la operación",
+    tags=["API Externa - Estado"],
+)
 def obtener_estado_operacion(
     operacion_id: str,
     usuario: dict = Depends(requerir_usuario),
@@ -653,3 +733,97 @@ def obtener_estado_operacion(
         relaciones=relaciones,
         magnitudes=magnitudes,
     )
+
+
+@router_externo.get(
+    "/docs-sincronizacion",
+    summary="Documentación de sincronización cuenta↔rizoma4",
+    description="""
+    Devuelve información sobre los endpoints de sincronización entre
+    conta-rizoma4 y rizoma4, colas RabbitMQ, esquemas de mensajes y
+    tipos de evento soportados.
+
+    Útil para desarrolladores que quieran integrar sistemas externos
+    con el ecosistema de contabilidad.
+    """,
+    response_description="Documentación de sincronización",
+    tags=["API Externa - Documentación"],
+)
+def obtener_docs_sincronizacion():
+    """Documentación de la integración bidireccional cuenta↔rizoma4."""
+    return {
+        "endpoints_cuenta": {
+            "POST /api-externo/operaciones": {
+                "descripcion": "Crear operación y asiento contable en cuenta",
+                "sincroniza_con": "POST /contabilidad/asiento (rizoma4)",
+                "cola_rabbitmq": "rizoma4.asientos",
+                "autenticacion": "JWT Bearer (requerir_usuario)",
+            },
+            "POST /api-externo/certificados": {
+                "descripcion": "Crear certificado y asiento contable asociado",
+                "sincroniza_con": "POST /contabilidad/asiento (rizoma4)",
+                "cola_rabbitmq": "rizoma4.asientos",
+                "autenticacion": "JWT Bearer (requerir_roles admin)",
+            },
+            "GET /api-externo/operaciones/{operacion_id}": {
+                "descripcion": "Consultar detalle de operación",
+                "autenticacion": "JWT Bearer (requerir_usuario)",
+            },
+            "GET /api-externo/asientos/{operacion_id}": {
+                "descripcion": "Consultar asiento contable de operación",
+                "autenticacion": "JWT Bearer (requerir_usuario)",
+            },
+            "GET /api-externo/estado/{operacion_id}": {
+                "descripcion": "Consultar estado epistemológico de operación",
+                "autenticacion": "JWT Bearer (requerir_usuario)",
+            },
+        },
+        "colas_rabbitmq": {
+            "rizoma4.asientos": {
+                "direccion": "cuenta → rizoma4",
+                "consumidor": "scripts/consumidor_outbox_rizoma4.py",
+                "modos": ["HTTP (API rizoma4)", "DIRECTO (kernel SQLite)"],
+            },
+            "cuenta.asientos": {
+                "direccion": "rizoma4 → cuenta",
+                "consumidor": "scripts/consumidor_outbox_cuenta.py",
+                "modos": ["HTTP (API cuenta)"],
+            },
+        },
+        "tipos_evento_soportados": [
+            {
+                "nombre": "asiento_creado",
+                "version": 1,
+                "campos_requeridos": [
+                    "operacion_id", "hecho_id", "empresa_id",
+                    "fecha_contable", "asiento_cuadrado",
+                ],
+            },
+            {
+                "nombre": "autorizacion_otorgada",
+                "version": 1,
+                "campos_requeridos": [
+                    "autorizacion_id", "otorgante_id",
+                    "tipo_competencia", "objeto_id",
+                ],
+            },
+            {
+                "nombre": "reclasificacion",
+                "version": 1,
+                "campos_requeridos": [
+                    "representacion_id_origen",
+                    "representacion_id_destino", "motivo",
+                ],
+            },
+        ],
+        "patron": "Outbox bidireccional con idempotencia",
+        "garantias": [
+            "Atomicidad: asiento + outbox en misma transacción",
+            "No duplicados: Idempotency-Key en cabeceras de RabbitMQ",
+            "No pérdida: reintentos hasta 10 veces con backoff",
+            "Consistencia eventual: jobs de reconciliación detectan huecos",
+            "Trazabilidad: trace_id/span_id propagados en cabeceras",
+        ],
+    }
+
+

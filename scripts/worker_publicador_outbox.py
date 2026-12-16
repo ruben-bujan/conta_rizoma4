@@ -40,6 +40,7 @@ sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
 from conta_rizoma4.config.postgresql import PG_URL
 from conta_rizoma4.infra.bus_mensajes import publicar_evento
+from conta_rizoma4.infra.prometheus_metrics import metricas, servidor_metricas
 
 logger = logging.getLogger(__name__)
 
@@ -52,9 +53,6 @@ HEARTBEAT_PATH = os.environ.get(
     "WORKER_HEARTBEAT_PATH",
     "/tmp/worker_outbox_cuenta_heartbeat.txt",
 )
-_contador_publicados = 0
-_contador_errores = 0
-_contador_lotes = 0
 _ultimo_heartbeat = 0.0
 
 
@@ -62,12 +60,13 @@ def escribir_heartbeat():
     """Escribe un archivo de timestamp para que un monitor externo pueda
     verificar que el worker está vivo."""
     try:
+        valores = metricas.obtener_todos()
         with open(HEARTBEAT_PATH, "w", encoding="utf-8") as f:
             f.write(
                 f"{datetime.now(timezone.utc).isoformat()}\n"
-                f"publicados={_contador_publicados}\n"
-                f"errores={_contador_errores}\n"
-                f"lotes={_contador_lotes}\n"
+                f"publicados={valores.get('publicados', 0)}\n"
+                f"errores={valores.get('errores', 0)}\n"
+                f"lotes={valores.get('lotes', 0)}\n"
             )
     except OSError:
         pass  # No bloquear el worker por problemas de escritura de heartbeat
@@ -76,11 +75,12 @@ def escribir_heartbeat():
 def log_metricas():
     """Loguea métricas actuales para sistemas de monitorizacion (Prometheus,
     etc. pueden parsear estos logs)."""
+    valores = metricas.obtener_todos()
     logger.info(
         "METRICAS publicados=%d errores=%d lotes=%d",
-        _contador_publicados,
-        _contador_errores,
-        _contador_lotes,
+        valores.get("publicados", 0),
+        valores.get("errores", 0),
+        valores.get("lotes", 0),
     )
 
 
@@ -153,7 +153,7 @@ def procesar_lote(conn):
 
     Retorna (publicados, errores).
     """
-    global _contador_publicados, _contador_errores, _contador_lotes, _ultimo_heartbeat
+    global _ultimo_heartbeat
 
     eventos = leer_eventos_no_procesados(conn)
     if not eventos:
@@ -166,7 +166,7 @@ def procesar_lote(conn):
         marcar_procesado(conn, evento["id"], exito, error)
         if exito:
             publicados += 1
-            _contador_publicados += 1
+            metricas.incrementar("publicados")
             logger.debug(
                 "Evento publicado a rizoma4: id=%s agregado=%s:%s tipo=%s",
                 evento["idempotency_key"],
@@ -175,7 +175,7 @@ def procesar_lote(conn):
             )
         else:
             errores += 1
-            _contador_errores += 1
+            metricas.incrementar("errores")
             logger.warning(
                 "Error publicando evento %s (intento %d/%d): %s",
                 evento["idempotency_key"],
@@ -184,7 +184,7 @@ def procesar_lote(conn):
                 error,
             )
 
-    _contador_lotes += 1
+    metricas.incrementar("lotes")
     ahora = time.time()
     if ahora - _ultimo_heartbeat > 30:
         escribir_heartbeat()
@@ -197,6 +197,7 @@ def procesar_lote(conn):
 def bucle_continuo(intervalo: int = 5):
     """Ejecuta el worker en bucle continuo."""
     logger.info("Iniciando worker publicador de outbox (bucle continuo, intervalo=%ds)", intervalo)
+    servidor_metricas.iniciar()
     escribir_heartbeat()
     while True:
         try:
@@ -219,6 +220,7 @@ def bucle_continuo(intervalo: int = 5):
 def una_pasada():
     """Ejecuta una pasada y sale."""
     logger.info("Ejecutando una pasada del worker publicador de outbox")
+    servidor_metricas.iniciar()
     escribir_heartbeat()
     conn = obtener_conexion()
     try:
