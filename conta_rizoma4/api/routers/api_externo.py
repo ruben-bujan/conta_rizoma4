@@ -21,6 +21,7 @@ from datetime import date, datetime
 from decimal import Decimal
 from typing import Optional
 import uuid
+import logging
 
 from fastapi import APIRouter, Depends, HTTPException, Query
 from pydantic import BaseModel, ConfigDict
@@ -56,6 +57,56 @@ from ...dominio.iae.arquetipos_construccion import (
 from ...config.postgresql import PG_URL
 from ...custodia.modelo import OperacionSectorial
 from .auth import requerir_usuario, requerir_roles
+from ..rizoma4_client import ClienteRizoma4
+
+logger = logging.getLogger(__name__)
+
+# Cliente para notificar a rizoma4 (fire-and-forget, no bloquea la respuesta)
+_client_rizoma4 = ClienteRizoma4()
+
+
+def _notificar_rizoma4_asiento(
+    *,
+    operacion_id: str,
+    hecho_id: str,
+    empresa_id: str,
+    fecha_contable: str,
+    debe_total_centimos: int,
+    haber_total_centimos: int,
+    asiento_cuadrado: bool,
+    linea_cuentas: list[str],
+    subdominio_iae: str | None = None,
+    tipo_operacion: str | None = None,
+) -> None:
+    """Notifica a rizoma4 de un asiento creado en conta-rizoma4.
+
+    Se ejecuta fire-and-forget: si rizoma4 no está disponible o rechaza
+    la notificación, la operación en cuenta sigue su curso normalmente.
+    El error solo se registra en logs para diagnóstico.
+    """
+    try:
+        _client_rizoma4._request(
+            "POST",
+            "/contabilidad/asiento",
+            json={
+                "operacion_id": operacion_id,
+                "hecho_id": hecho_id,
+                "empresa_id": empresa_id,
+                "fecha_contable": fecha_contable,
+                "debe_total_centimos": debe_total_centimos,
+                "haber_total_centimos": haber_total_centimos,
+                "asiento_cuadrado": asiento_cuadrado,
+                "linea_cuentas": linea_cuentas,
+                "subdominio_iae": subdominio_iae,
+                "tipo_operacion": tipo_operacion,
+                "origen": "conta-rizoma4",
+            },
+        )
+    except Exception as exc:  # noqa: BLE001
+        logger.warning(
+            "No se pudo notificar a rizoma4 del asiento %s: %s",
+            operacion_id, exc,
+        )
 
 
 router_externo = APIRouter(prefix="/api-externo", tags=["api-externo"])
@@ -337,6 +388,20 @@ def crear_operacion_externa(
             haber_centimos=linea.haber_centimos,
         )
 
+    # Notificar a rizoma4 del asiento creado (fire-and-forget)
+    _notificar_rizoma4_asiento(
+        operacion_id=entrada.operacion_id,
+        hecho_id=hecho_id,
+        empresa_id=empresa_id,
+        fecha_contable=entrada.fecha.isoformat(),
+        debe_total_centimos=debe_total,
+        haber_total_centimos=haber_total,
+        asiento_cuadrado=debe_total == haber_total,
+        linea_cuentas=[l.cuenta for l in entrada.lineas],
+        subdominio_iae=entrada.subdominio_iae_codigo,
+        tipo_operacion=entrada.tipo_operacion,
+    )
+
     return OperacionOut(
         operacion_id=entrada.operacion_id,
         nombre=entrada.nombre,
@@ -495,6 +560,20 @@ def crear_certificado(
             debe_centimos=linea["debe_centimos"],
             haber_centimos=linea["haber_centimos"],
         )
+
+    # Notificar a rizoma4 del certificado/asiento creado (fire-and-forget)
+    _notificar_rizoma4_asiento(
+        operacion_id=entrada.operacion_id,
+        hecho_id=hecho_id,
+        empresa_id=empresa_id,
+        fecha_contable=entrada.fecha.isoformat(),
+        debe_total_centimos=entrada.importe_base_centimos + entrada.tipo_iva_centimos,
+        haber_total_centimos=total,
+        asiento_cuadrado=True,
+        linea_cuentas=["600", "472", "400"],
+        subdominio_iae=entrada.subdominio_iae_codigo,
+        tipo_operacion="certificacion",
+    )
 
     return CertificadoOut(
         operacion_id=entrada.operacion_id,
