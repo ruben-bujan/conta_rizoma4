@@ -16,6 +16,23 @@ services:
       timeout: 5s
       retries: 10
 
+  rabbitmq:
+    image: rabbitmq:3-management-alpine
+    container_name: conta_rizoma4_rabbitmq
+    environment:
+      RABBITMQ_DEFAULT_USER: ${RABBITMQ_USER:-guest}
+      RABBITMQ_DEFAULT_PASS: ${RABBITMQ_PASS:-guest}
+    ports:
+      - "5672:5672"
+      - "15672:15672"
+    volumes:
+      - conta_rabbitmq_data:/var/lib/rabbitmq
+    healthcheck:
+      test: ["CMD", "rabbitmq-diagnostics", "check_running"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
   migrate:
     build:
       context: .
@@ -39,6 +56,8 @@ services:
     depends_on:
       db:
         condition: service_healthy
+      rabbitmq:
+        condition: service_healthy
     entrypoint: ["/bin/bash", "-lc", "scripts/aplicar_ddl_canonico.sh \"$$CONTA_PG_URL\""]
     restart: "no"
 
@@ -60,6 +79,11 @@ services:
       CONTA_JWT_SECRET: ${CONTA_JWT_SECRET:?variable de entorno requerida}
       CONTA_EMPRESAS_YAML: /app/config/empresas.yaml
       CONTA_API_CORS_ORIGINS: "*"
+      RABBITMQ_HOST: rabbitmq
+      RABBITMQ_PORT: 5672
+      RABBITMQ_USER: ${RABBITMQ_USER:-guest}
+      RABBITMQ_PASS: ${RABBITMQ_PASS:-guest}
+      RIZOMA4_COLA: rizoma4.asientos
     volumes:
       - ./config/empresas.yaml:/app/config/empresas.yaml:ro
     ports:
@@ -69,6 +93,40 @@ services:
         condition: service_healthy
       migrate:
         condition: service_completed_successfully
+      rabbitmq:
+        condition: service_healthy
+
+  worker-outbox-cuenta:
+    build:
+      context: .
+      dockerfile: Dockerfile
+      additional_contexts:
+        rizoma4: ../rizoma4
+    image: conta-rizoma4:local
+    environment:
+      CONTA_ENV: production
+      CONTA_PG_HOST: db
+      CONTA_PG_PORT: 5432
+      CONTA_PG_DB: conta_rizoma4
+      CONTA_PG_USER: conta_app
+      CONTA_PG_PASSWORD: ${CONTA_PG_PASSWORD:?variable de entorno requerida}
+      RABBITMQ_HOST: rabbitmq
+      RABBITMQ_PORT: 5672
+      RABBITMQ_USER: ${RABBITMQ_USER:-guest}
+      RABBITMQ_PASS: ${RABBITMQ_PASS:-guest}
+      RIZOMA4_COLA: rizoma4.asientos
+    volumes:
+      - ./config/empresas.yaml:/app/config/empresas.yaml:ro
+    depends_on:
+      db:
+        condition: service_healthy
+      migrate:
+        condition: service_completed_successfully
+      rabbitmq:
+        condition: service_healthy
+    healthcheck:
+      disable: true
+    command: ["python", "scripts/worker_publicador_outbox.py", "--loop", "--interval", "5"]
 
   worker:
     build:
@@ -95,9 +153,46 @@ services:
         condition: service_healthy
       migrate:
         condition: service_completed_successfully
+      rabbitmq:
+        condition: service_healthy
     healthcheck:
       disable: true
     command: ["python", "scripts/worker_leases.py", "--loop"]
 
+  consumidor-outbox-cuenta:
+    build:
+      context: .
+      dockerfile: Dockerfile
+      additional_contexts:
+        rizoma4: ../rizoma4
+    image: conta-rizoma4:local
+    environment:
+      CONTA_ENV: production
+      CONTA_PG_HOST: db
+      CONTA_PG_PORT: 5432
+      CONTA_PG_DB: conta_rizoma4
+      CONTA_PG_USER: conta_app
+      CONTA_PG_PASSWORD: ${CONTA_PG_PASSWORD:?variable de entorno requerida}
+      RABBITMQ_HOST: rabbitmq
+      RABBITMQ_PORT: 5672
+      RABBITMQ_USER: ${RABBITMQ_USER:-guest}
+      RABBITMQ_PASS: ${RABBITMQ_PASS:-guest}
+      CUENTA_COLA: cuenta.asientos
+      CONTA_RIZOMA4_URL: http://api:8004
+      CONTA_JWT_TOKEN: ${CONTA_JWT_TOKEN:-}
+    volumes:
+      - ./config/empresas.yaml:/app/config/empresas.yaml:ro
+    depends_on:
+      db:
+        condition: service_healthy
+      rabbitmq:
+        condition: service_healthy
+      api:
+        condition: service_healthy
+    healthcheck:
+      disable: true
+    command: ["python", "scripts/consumidor_outbox_cuenta.py"]
+
 volumes:
   conta_pgdata:
+  conta_rabbitmq_data:

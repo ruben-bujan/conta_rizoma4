@@ -130,10 +130,22 @@ class PersistenciaContabilidad:
     # ---------------------------------------------------------------
     # Entidades contables
     # ---------------------------------------------------------------
-    def guardar_entidad(self, entidad_id: str, datos: dict) -> None:
+    def guardar_entidad(
+        self, entidad_id: str, datos: dict, cur: Optional[Any] = None
+    ) -> None:
+        if cur is not None:
+            cur.execute(
+                """INSERT INTO entidades_contables (entidad_id, data)
+                   VALUES (%s, %s)
+                   ON CONFLICT (entidad_id) DO UPDATE
+                       SET data = EXCLUDED.data,
+                           fecha_actualizacion = NOW()""",
+                (entidad_id, _dumps(datos)),
+            )
+            return
         with self._conectar() as conn:
-            with conn.cursor() as cur:
-                cur.execute(
+            with conn.cursor() as cur_local:
+                cur_local.execute(
                     """INSERT INTO entidades_contables (entidad_id, data)
                        VALUES (%s, %s)
                        ON CONFLICT (entidad_id) DO UPDATE
@@ -162,10 +174,22 @@ class PersistenciaContabilidad:
     # ---------------------------------------------------------------
     # Actores
     # ---------------------------------------------------------------
-    def guardar_actor(self, actor_id: str, datos: dict) -> None:
+    def guardar_actor(
+        self, actor_id: str, datos: dict, cur: Optional[Any] = None
+    ) -> None:
+        if cur is not None:
+            cur.execute(
+                """INSERT INTO actores (actor_id, data)
+                   VALUES (%s, %s)
+                   ON CONFLICT (actor_id) DO UPDATE
+                       SET data = EXCLUDED.data,
+                           fecha_actualizacion = NOW()""",
+                (actor_id, _dumps(datos)),
+            )
+            return
         with self._conectar() as conn:
-            with conn.cursor() as cur:
-                cur.execute(
+            with conn.cursor() as cur_local:
+                cur_local.execute(
                     """INSERT INTO actores (actor_id, data)
                        VALUES (%s, %s)
                        ON CONFLICT (actor_id) DO UPDATE
@@ -194,10 +218,31 @@ class PersistenciaContabilidad:
     # ---------------------------------------------------------------
     # Hechos económicos
     # ---------------------------------------------------------------
-    def guardar_hecho(self, hecho_id: str, datos: dict) -> None:
+    def guardar_hecho(
+        self, hecho_id: str, datos: dict, cur: Optional[Any] = None
+    ) -> None:
+        if cur is not None:
+            cur.execute(
+                """INSERT INTO hechos_economicos
+                   (hecho_id, entidad_id, tipo, estado_economico,
+                    estado_epistemologico, data)
+                   VALUES (%s, %s, %s, %s, %s, %s)
+                   ON CONFLICT (hecho_id) DO UPDATE
+                       SET data = EXCLUDED.data,
+                           fecha_registro = NOW()""",
+                (
+                    hecho_id,
+                    datos.get("entidad_id"),
+                    datos.get("tipo"),
+                    datos.get("estado_economico"),
+                    datos.get("estado_epistemologico"),
+                    _dumps(datos),
+                ),
+            )
+            return
         with self._conectar() as conn:
-            with conn.cursor() as cur:
-                cur.execute(
+            with conn.cursor() as cur_local:
+                cur_local.execute(
                     """INSERT INTO hechos_economicos
                        (hecho_id, entidad_id, tipo, estado_economico,
                         estado_epistemologico, data)
@@ -235,10 +280,28 @@ class PersistenciaContabilidad:
     # ---------------------------------------------------------------
     # Representaciones contables (asientos)
     # ---------------------------------------------------------------
-    def guardar_representacion(self, representacion_id: str, datos: dict) -> None:
+    def guardar_representacion(
+        self, representacion_id: str, datos: dict, cur: Optional[Any] = None
+    ) -> None:
+        if cur is not None:
+            cur.execute(
+                """INSERT INTO representaciones_contables
+                   (representacion_id, hecho_id, data, fecha_contable)
+                   VALUES (%s, %s, %s, %s)
+                   ON CONFLICT (representacion_id) DO UPDATE
+                       SET data = EXCLUDED.data,
+                           fecha_registro = NOW()""",
+                (
+                    representacion_id,
+                    datos.get("hecho_id"),
+                    _dumps(datos),
+                    datos.get("fecha_contable"),
+                ),
+            )
+            return
         with self._conectar() as conn:
-            with conn.cursor() as cur:
-                cur.execute(
+            with conn.cursor() as cur_local:
+                cur_local.execute(
                     """INSERT INTO representaciones_contables
                        (representacion_id, hecho_id, data, fecha_contable)
                        VALUES (%s, %s, %s, %s)
@@ -267,12 +330,22 @@ class PersistenciaContabilidad:
     # ---------------------------------------------------------------
     # Líneas de asiento
     # ---------------------------------------------------------------
-    def guardar_linea(self, representacion_id: str, linea_id: str,
-                      cuenta: str, debe_centimos: int,
-                      haber_centimos: int) -> None:
+    def guardar_linea(
+        self, representacion_id: str, linea_id: str,
+        cuenta: str, debe_centimos: int,
+        haber_centimos: int, cur: Optional[Any] = None
+    ) -> None:
+        if cur is not None:
+            cur.execute(
+                """INSERT INTO lineas_asiento
+                   (representacion_id, cuenta, debe_centimos, haber_centimos)
+                   VALUES (%s, %s, %s, %s)""",
+                (representacion_id, cuenta, debe_centimos, haber_centimos),
+            )
+            return
         with self._conectar() as conn:
-            with conn.cursor() as cur:
-                cur.execute(
+            with conn.cursor() as cur_local:
+                cur_local.execute(
                     """INSERT INTO lineas_asiento
                        (representacion_id, cuenta, debe_centimos, haber_centimos)
                        VALUES (%s, %s, %s, %s)""",
@@ -371,31 +444,43 @@ class PersistenciaContabilidad:
         evento_tipo: str,
         payload: dict,
         idempotency_key: str,
+        cur: Optional[Any] = None,
     ) -> None:
-        """Inserta un evento en el outbox de sincronización con rizoma4.
-
-        Debe llamarse dentro de la misma unidad de trabajo que el asiento
-        contable para garantizar consistencia eventual: si el asiento se
-        guarda, el evento de salida también se guarda (misma conexión o
-        inmediatamente después). Un worker publicador se encarga de
-        reenviar los eventos no procesados al bus de mensajes.
-        """
-        with self._conectar() as conn:
-            with conn.cursor() as cur:
-                cur.execute(
-                    """
-                    INSERT INTO outbox_asientos
-                        (agregado_tipo, agregado_id, evento_tipo, payload,
-                         idempotency_key)
-                    VALUES (%s, %s, %s, %s, %s)
-                    ON CONFLICT (idempotency_key) DO NOTHING
-                    """,
-                    (
-                        agregado_tipo,
-                        agregado_id,
-                        evento_tipo,
-                        _dumps(payload),
-                        idempotency_key,
-                    ),
-                )
-            conn.commit()
+        if cur is not None:
+            cur.execute(
+                """
+                INSERT INTO outbox_asientos
+                    (agregado_tipo, agregado_id, evento_tipo, payload,
+                     idempotency_key)
+                VALUES (%s, %s, %s, %s, %s)
+                ON CONFLICT (idempotency_key) DO NOTHING
+                """,
+                (
+                    agregado_tipo,
+                    agregado_id,
+                    evento_tipo,
+                    _dumps(payload),
+                    idempotency_key,
+                ),
+            )
+            return
+        else:
+            with self._conectar() as conn:
+                with conn.cursor() as cur_local:
+                    cur_local.execute(
+                        """
+                        INSERT INTO outbox_asientos
+                            (agregado_tipo, agregado_id, evento_tipo, payload,
+                             idempotency_key)
+                        VALUES (%s, %s, %s, %s, %s)
+                        ON CONFLICT (idempotency_key) DO NOTHING
+                        """,
+                        (
+                            agregado_tipo,
+                            agregado_id,
+                            evento_tipo,
+                            _dumps(payload),
+                            idempotency_key,
+                        ),
+                    )
+                conn.commit()

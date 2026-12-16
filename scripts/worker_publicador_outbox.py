@@ -4,7 +4,8 @@
 Worker publicador de outbox — conta-rizoma4 -> rizoma4.
 
 Lee eventos de la tabla outbox_asientos (PostgreSQL de cuenta) y los
-reenvía a rizoma4 vía HTTP (POST /contabilidad/asiento).
+publica al bus de mensajes RabbitMQ (cola: rizoma4.asientos).
+Un consumidor en rizoma4 lee de esa cola y persiste los asientos.
 
 Este worker implementa el patrón Outbox: los eventos se escriben en la
 misma transacción que el asiento contable, y este worker se encarga de
@@ -18,8 +19,8 @@ Uso:
 Variables de entorno:
     CONTA_PG_URL, CONTA_PG_HOST, CONTA_PG_PORT, CONTA_PG_DB,
     CONTA_PG_USER, CONTA_PG_PASSWORD  (conexión PostgreSQL de cuenta)
-    RIZOMA4_URL                      (URL base de la API de rizoma4, default http://localhost:8001)
-    RIZOMA4_TOKEN                    (token JWT opcional para auth en rizoma4)
+    RABBITMQ_HOST, RABBITMQ_PORT, RABBITMQ_USER, RABBITMQ_PASS  (RabbitMQ)
+    RIZOMA4_COLA                    (cola de destino, default: rizoma4.asientos)
 """
 
 from __future__ import annotations
@@ -30,23 +31,57 @@ import logging
 import os
 import sys
 import time
-import uuid
 from datetime import datetime, timezone
 
-import httpx
 import psycopg2
 from psycopg2.extras import RealDictCursor
 
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
 from conta_rizoma4.config.postgresql import PG_URL
+from conta_rizoma4.infra.bus_mensajes import publicar_evento
 
 logger = logging.getLogger(__name__)
 
-RIZOMA4_URL = os.environ.get("RIZOMA4_URL", "http://localhost:8001")
-RIZOMA4_TOKEN = os.environ.get("RIZOMA4_TOKEN", "")
+RIZOMA4_COLA = os.environ.get("RIZOMA4_COLA", "rizoma4.asientos")
 MAX_INTENTOS = 10
 BATCH_SIZE = 50
+
+# --- Monitoreo ---
+HEARTBEAT_PATH = os.environ.get(
+    "WORKER_HEARTBEAT_PATH",
+    "/tmp/worker_outbox_cuenta_heartbeat.txt",
+)
+_contador_publicados = 0
+_contador_errores = 0
+_contador_lotes = 0
+_ultimo_heartbeat = 0.0
+
+
+def escribir_heartbeat():
+    """Escribe un archivo de timestamp para que un monitor externo pueda
+    verificar que el worker está vivo."""
+    try:
+        with open(HEARTBEAT_PATH, "w", encoding="utf-8") as f:
+            f.write(
+                f"{datetime.now(timezone.utc).isoformat()}\n"
+                f"publicados={_contador_publicados}\n"
+                f"errores={_contador_errores}\n"
+                f"lotes={_contador_lotes}\n"
+            )
+    except OSError:
+        pass  # No bloquear el worker por problemas de escritura de heartbeat
+
+
+def log_metricas():
+    """Loguea métricas actuales para sistemas de monitorizacion (Prometheus,
+    etc. pueden parsear estos logs)."""
+    logger.info(
+        "METRICAS publicados=%d errores=%d lotes=%d",
+        _contador_publicados,
+        _contador_errores,
+        _contador_lotes,
+    )
 
 
 def obtener_conexion():
@@ -73,26 +108,15 @@ def leer_eventos_no_procesados(conn, limite: int = BATCH_SIZE):
 
 
 def publicar_en_rizoma4(evento: dict) -> tuple[bool, str | None]:
-    """Envía un evento a rizoma4 vía HTTP. Devuelve (exito, error)."""
-    payload = evento["payload"]
-    headers = {"Content-Type": "application/json"}
-    if RIZOMA4_TOKEN:
-        headers["Authorization"] = f"Bearer {RIZOMA4_TOKEN}"
-    # Cabecera de idempotencia para evitar duplicados en rizoma4
-    headers["Idempotency-Key"] = evento["idempotency_key"]
+    """Publica un evento en la cola RabbitMQ de rizoma4.
 
+    Devuelve (exito, error). Si falla, el worker reintentará.
+    """
+    idempotency_key = evento.get("idempotency_key", "")
     try:
-        with httpx.Client(timeout=15.0) as client:
-            resp = client.post(
-                f"{RIZOMA4_URL}/contabilidad/asiento",
-                json=payload,
-                headers=headers,
-            )
-            if resp.status_code in (200, 201):
-                return True, None
-            else:
-                return False, f"HTTP {resp.status_code}: {resp.text[:200]}"
-    except httpx.RequestError as exc:
+        publicar_evento(RIZOMA4_COLA, evento["payload"], idempotency_key)
+        return True, None
+    except Exception as exc:  # noqa: BLE001
         return False, str(exc)
 
 
@@ -125,24 +149,33 @@ def marcar_procesado(conn, evento_id: int, exito: bool, error: str | None = None
 
 
 def procesar_lote(conn):
-    """Procesa un lote de eventos del outbox."""
+    """Procesa un lote de eventos del outbox.
+
+    Retorna (publicados, errores).
+    """
+    global _contador_publicados, _contador_errores, _contador_lotes, _ultimo_heartbeat
+
     eventos = leer_eventos_no_procesados(conn)
     if not eventos:
-        return 0
+        return 0, 0
 
     publicados = 0
+    errores = 0
     for evento in eventos:
         exito, error = publicar_en_rizoma4(evento)
         marcar_procesado(conn, evento["id"], exito, error)
         if exito:
             publicados += 1
-            logger.info(
+            _contador_publicados += 1
+            logger.debug(
                 "Evento publicado a rizoma4: id=%s agregado=%s:%s tipo=%s",
                 evento["idempotency_key"],
                 evento["agregado_tipo"],
                 evento["agregado_id"],
             )
         else:
+            errores += 1
+            _contador_errores += 1
             logger.warning(
                 "Error publicando evento %s (intento %d/%d): %s",
                 evento["idempotency_key"],
@@ -151,23 +184,32 @@ def procesar_lote(conn):
                 error,
             )
 
-    return publicados
+    _contador_lotes += 1
+    ahora = time.time()
+    if ahora - _ultimo_heartbeat > 30:
+        escribir_heartbeat()
+        log_metricas()
+        _ultimo_heartbeat = ahora
+
+    return publicados, errores
 
 
 def bucle_continuo(intervalo: int = 5):
     """Ejecuta el worker en bucle continuo."""
     logger.info("Iniciando worker publicador de outbox (bucle continuo, intervalo=%ds)", intervalo)
+    escribir_heartbeat()
     while True:
         try:
             conn = obtener_conexion()
             try:
-                n = procesar_lote(conn)
-                if n == 0:
+                publicados, errores = procesar_lote(conn)
+                if publicados == 0 and errores == 0:
                     time.sleep(intervalo)
             finally:
                 conn.close()
         except KeyboardInterrupt:
             logger.info("Worker detenido por el usuario")
+            escribir_heartbeat()
             break
         except Exception as exc:  # noqa: BLE001
             logger.error("Error en bucle del worker: %s", exc)
@@ -177,10 +219,15 @@ def bucle_continuo(intervalo: int = 5):
 def una_pasada():
     """Ejecuta una pasada y sale."""
     logger.info("Ejecutando una pasada del worker publicador de outbox")
+    escribir_heartbeat()
     conn = obtener_conexion()
     try:
-        n = procesar_lote(conn)
-        logger.info("Eventos publicados en esta pasada: %d", n)
+        publicados, errores = procesar_lote(conn)
+        logger.info(
+            "Eventos publicados en esta pasada: publicados=%d errores=%d",
+            publicados,
+            errores,
+        )
     finally:
         conn.close()
 

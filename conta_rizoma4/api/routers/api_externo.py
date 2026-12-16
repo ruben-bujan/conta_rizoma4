@@ -308,106 +308,117 @@ def crear_operacion_externa(
         raise HTTPException(status_code=400, detail="El asiento no puede tener importe cero")
 
     persistencia = PersistenciaContabilidad(PG_URL)
+    conn = persistencia._conectar()
+    cur = conn.cursor()
+    try:
+        # 1. Registrar EntidadContable (empresa) si no existe en Postgres
+        persistencia.guardar_entidad(empresa_id, {
+            "entidad_id": empresa_id,
+            "nombre": empresa_id,
+            "moneda": "EUR",
+            "tipo": "EMPRESA",
+            "activo": True,
+        }, cur=cur)
 
-    # 1. Registrar EntidadContable (empresa) si no existe en Postgres
-    persistencia.guardar_entidad(empresa_id, {
-        "entidad_id": empresa_id,
-        "nombre": empresa_id,
-        "moneda": "EUR",
-        "tipo": "EMPRESA",
-        "activo": True,
-    })
-
-    # 2. Registrar Actor si no existe en Postgres
-    rol_usuario = usuario.get("rol", "OPERARIO")
-    persistencia.guardar_actor(actor_id, {
-        "actor_id": actor_id,
-        "nombre": actor_id,
-        "tipo": "HUMANO",
-        "rol": rol_usuario,
-    })
-
-    # 3. Crear HechoEconomico y persistir en hechos_economicos
-    hecho_id = f"HE-OP-{entrada.operacion_id}"
-    importe_total = entrada.importe_base_centimos + entrada.tipo_iva_centimos
-
-    hechos_datos = {
-        "hecho_id": hecho_id,
-        "entidad_id": empresa_id,
-        "tipo": "OPERACION_CONTABILIZADA",
-        "descripcion": entrada.nombre,
-        "ocurrido": {"tipo": "EXACTA", "inicio": entrada.fecha.isoformat()},
-        "conocido_en": ahora.isoformat(),
-        "registrado_en": ahora.isoformat(),
-        "estado_economico": "CONTABILIZADA",
-        "estado_epistemologico": EstadoEpistemologico.DECLARADO.value,
-        "partes": [],
-        "magnitudes": [
-            {"tipo": "importe_base", "importe": entrada.importe_base_centimos, "moneda": "EUR"},
-            {"tipo": "importe_iva", "importe": entrada.tipo_iva_centimos, "moneda": "EUR"},
-            {"tipo": "importe_total", "importe": importe_total, "moneda": "EUR"},
-        ],
-        "relaciones": {
-            "operacion_id": entrada.operacion_id,
-            "nombre": entrada.nombre,
-            "tipo_operacion": entrada.tipo_operacion,
-            "subdominio_iae_codigo": entrada.subdominio_iae_codigo,
-            "fecha": entrada.fecha.isoformat(),
+        # 2. Registrar Actor si no existe en Postgres
+        rol_usuario = usuario.get("rol", "OPERARIO")
+        persistencia.guardar_actor(actor_id, {
             "actor_id": actor_id,
-            "importe_base_centimos": entrada.importe_base_centimos,
-            "tipo_iva_centimos": entrada.tipo_iva_centimos,
-        },
-    }
-    persistencia.guardar_hecho(hecho_id, hechos_datos)
+            "nombre": actor_id,
+            "tipo": "HUMANO",
+            "rol": rol_usuario,
+        }, cur=cur)
 
-    # 4. Crear RepresentacionContable (asiento) vinculada al hecho
-    representacion_id = f"REP-{entrada.operacion_id}"
-    lineas_datos = [
-        {
-            "cuenta": l.cuenta,
-            "debe_centimos": l.debe_centimos,
-            "haber_centimos": l.haber_centimos,
+        # 3. Crear HechoEconomico y persistir en hechos_economicos
+        hecho_id = f"HE-OP-{entrada.operacion_id}"
+        importe_total = entrada.importe_base_centimos + entrada.tipo_iva_centimos
+
+        hechos_datos = {
+            "hecho_id": hecho_id,
+            "entidad_id": empresa_id,
+            "tipo": "OPERACION_CONTABILIZADA",
+            "descripcion": entrada.nombre,
+            "ocurrido": {"tipo": "EXACTA", "inicio": entrada.fecha.isoformat()},
+            "conocido_en": ahora.isoformat(),
+            "registrado_en": ahora.isoformat(),
+            "estado_economico": "CONTABILIZADA",
+            "estado_epistemologico": EstadoEpistemologico.DECLARADO.value,
+            "partes": [],
+            "magnitudes": [
+                {"tipo": "importe_base", "importe": entrada.importe_base_centimos, "moneda": "EUR"},
+                {"tipo": "importe_iva", "importe": entrada.tipo_iva_centimos, "moneda": "EUR"},
+                {"tipo": "importe_total", "importe": importe_total, "moneda": "EUR"},
+            ],
+            "relaciones": {
+                "operacion_id": entrada.operacion_id,
+                "nombre": entrada.nombre,
+                "tipo_operacion": entrada.tipo_operacion,
+                "subdominio_iae_codigo": entrada.subdominio_iae_codigo,
+                "fecha": entrada.fecha.isoformat(),
+                "actor_id": actor_id,
+                "importe_base_centimos": entrada.importe_base_centimos,
+                "tipo_iva_centimos": entrada.tipo_iva_centimos,
+            },
         }
-        for l in entrada.lineas
-    ]
+        persistencia.guardar_hecho(hecho_id, hechos_datos, cur=cur)
 
-    persistencia.guardar_representacion(representacion_id, {
-        "representacion_id": representacion_id,
-        "hecho_id": hecho_id,
-        "fecha_contable": entrada.fecha.isoformat(),
-        "lineas": lineas_datos,
-        "debe_total": debe_total,
-        "haber_total": haber_total,
-        "asiento_cuadrado": debe_total == haber_total,
-    })
+        # 4. Crear RepresentacionContable (asiento) vinculada al hecho
+        representacion_id = f"REP-{entrada.operacion_id}"
+        lineas_datos = [
+            {
+                "cuenta": l.cuenta,
+                "debe_centimos": l.debe_centimos,
+                "haber_centimos": l.haber_centimos,
+            }
+            for l in entrada.lineas
+        ]
 
-    # 5. Guardar líneas de asiento en lineas_asiento
-    for linea in entrada.lineas:
-        persistencia.guardar_linea(
-            representacion_id=representacion_id,
-            linea_id=f"LIN-{representacion_id}-{linea.cuenta}",
-            cuenta=linea.cuenta,
-            debe_centimos=linea.debe_centimos,
-            haber_centimos=linea.haber_centimos,
+        persistencia.guardar_representacion(representacion_id, {
+            "representacion_id": representacion_id,
+            "hecho_id": hecho_id,
+            "fecha_contable": entrada.fecha.isoformat(),
+            "lineas": lineas_datos,
+            "debe_total": debe_total,
+            "haber_total": haber_total,
+            "asiento_cuadrado": debe_total == haber_total,
+        }, cur=cur)
+
+        # 5. Guardar líneas de asiento en lineas_asiento
+        for linea in entrada.lineas:
+            persistencia.guardar_linea(
+                representacion_id=representacion_id,
+                linea_id=f"LIN-{representacion_id}-{linea.cuenta}",
+                cuenta=linea.cuenta,
+                debe_centimos=linea.debe_centimos,
+                haber_centimos=linea.haber_centimos,
+                cur=cur,
+            )
+
+        # Guardar evento en outbox de sincronización (misma transacción atómica)
+        _guardar_evento_outbox_asiento(
+            persistencia,
+            agregado_tipo="operacion",
+            agregado_id=entrada.operacion_id,
+            evento_tipo="asiento_creado",
+            operacion_id=entrada.operacion_id,
+            hecho_id=hecho_id,
+            empresa_id=empresa_id,
+            fecha_contable=entrada.fecha.isoformat(),
+            debe_total_centimos=debe_total,
+            haber_total_centimos=haber_total,
+            asiento_cuadrado=debe_total == haber_total,
+            linea_cuentas=[l.cuenta for l in entrada.lineas],
+            subdominio_iae=entrada.subdominio_iae_codigo,
+            tipo_operacion=entrada.tipo_operacion,
+            cur=cur,
         )
 
-    # Guardar evento en outbox de sincronización (misma transacción lógica)
-    _guardar_evento_outbox_asiento(
-        persistencia,
-        agregado_tipo="operacion",
-        agregado_id=entrada.operacion_id,
-        evento_tipo="asiento_creado",
-        operacion_id=entrada.operacion_id,
-        hecho_id=hecho_id,
-        empresa_id=empresa_id,
-        fecha_contable=entrada.fecha.isoformat(),
-        debe_total_centimos=debe_total,
-        haber_total_centimos=haber_total,
-        asiento_cuadrado=debe_total == haber_total,
-        linea_cuentas=[l.cuenta for l in entrada.lineas],
-        subdominio_iae=entrada.subdominio_iae_codigo,
-        tipo_operacion=entrada.tipo_operacion,
-    )
+        conn.commit()
+    except Exception:
+        conn.rollback()
+        raise
+    finally:
+        conn.close()
 
     return OperacionOut(
         operacion_id=entrada.operacion_id,
@@ -498,93 +509,105 @@ def crear_certificado(
     if arquetipo is None:
         raise HTTPException(status_code=404, detail=f"Arquetipo no encontrado: {entrada.arquetipo_id}")
 
-    # Registrar EntidadContable y Actor si no existen
-    persistencia.guardar_entidad(empresa_id, {
-        "entidad_id": empresa_id,
-        "nombre": empresa_id,
-        "moneda": "EUR",
-        "tipo": "EMPRESA",
-        "activo": True,
-    })
-    persistencia.guardar_actor(actor_id, {
-        "actor_id": actor_id,
-        "nombre": actor_id,
-        "tipo": "HUMANO",
-        "rol": usuario.get("rol", "OPERARIO"),
-    })
-
-    # Crear el hecho de certificado y persistir en PostgreSQL
-    hecho_id = f"HE-CERT-{entrada.operacion_id}"
-    total = entrada.importe_base_centimos + entrada.tipo_iva_centimos
-
-    persistencia.guardar_hecho(hecho_id, {
-        "hecho_id": hecho_id,
-        "entidad_id": empresa_id,
-        "tipo": "CERTIFICACION",
-        "descripcion": f"Certificado {entrada.operacion_id}: {entrada.nombre}",
-        "ocurrido": {"tipo": "EXACTA", "inicio": entrada.fecha.isoformat()},
-        "conocido_en": ahora.isoformat(),
-        "registrado_en": ahora.isoformat(),
-        "estado_economico": "CONTABILIZADA",
-        "estado_epistemologico": EstadoEpistemologico.DECLARADO.value,
-        "partes": [],
-        "magnitudes": [
-            {"tipo": "importe_base", "importe": entrada.importe_base_centimos, "moneda": "EUR"},
-            {"tipo": "importe_iva", "importe": entrada.tipo_iva_centimos, "moneda": "EUR"},
-            {"tipo": "importe_total", "importe": total, "moneda": "EUR"},
-        ],
-        "relaciones": {
-            "operacion_id": entrada.operacion_id,
-            "arquetipo_id": entrada.arquetipo_id,
-            "subdominio_iae": entrada.subdominio_iae_codigo,
+    # Registrar EntidadContable y Actor si no existen (misma transacción atómica)
+    conn = persistencia._conectar()
+    cur = conn.cursor()
+    try:
+        persistencia.guardar_entidad(empresa_id, {
+            "entidad_id": empresa_id,
+            "nombre": empresa_id,
+            "moneda": "EUR",
+            "tipo": "EMPRESA",
+            "activo": True,
+        }, cur=cur)
+        persistencia.guardar_actor(actor_id, {
             "actor_id": actor_id,
-        },
-    })
+            "nombre": actor_id,
+            "tipo": "HUMANO",
+            "rol": usuario.get("rol", "OPERARIO"),
+        }, cur=cur)
 
-    # Representación contable con líneas PGC estándar
-    # Debe: 600 (Compras) = base, 472 (IVA soportado) = iva
-    # Haber: 400 (Proveedores) = total
-    representacion_id = f"REP-CERT-{entrada.operacion_id}"
-    lineas_pgc = [
-        {"cuenta": "600", "debe_centimos": entrada.importe_base_centimos, "haber_centimos": 0},
-        {"cuenta": "472", "debe_centimos": entrada.tipo_iva_centimos, "haber_centimos": 0},
-        {"cuenta": "400", "debe_centimos": 0, "haber_centimos": total},
-    ]
-    persistencia.guardar_representacion(representacion_id, {
-        "representacion_id": representacion_id,
-        "hecho_id": hecho_id,
-        "fecha_contable": entrada.fecha.isoformat(),
-        "lineas": lineas_pgc,
-        "debe_total": entrada.importe_base_centimos + entrada.tipo_iva_centimos,
-        "haber_total": total,
-        "asiento_cuadrado": True,
-    })
-    for linea in lineas_pgc:
-        persistencia.guardar_linea(
-            representacion_id=representacion_id,
-            linea_id=f"LIN-CERT-{entrada.operacion_id}-{linea['cuenta']}",
-            cuenta=linea["cuenta"],
-            debe_centimos=linea["debe_centimos"],
-            haber_centimos=linea["haber_centimos"],
+        # Crear el hecho de certificado y persistir en PostgreSQL
+        hecho_id = f"HE-CERT-{entrada.operacion_id}"
+        total = entrada.importe_base_centimos + entrada.tipo_iva_centimos
+
+        persistencia.guardar_hecho(hecho_id, {
+            "hecho_id": hecho_id,
+            "entidad_id": empresa_id,
+            "tipo": "CERTIFICACION",
+            "descripcion": f"Certificado {entrada.operacion_id}: {entrada.nombre}",
+            "ocurrido": {"tipo": "EXACTA", "inicio": entrada.fecha.isoformat()},
+            "conocido_en": ahora.isoformat(),
+            "registrado_en": ahora.isoformat(),
+            "estado_economico": "CONTABILIZADA",
+            "estado_epistemologico": EstadoEpistemologico.DECLARADO.value,
+            "partes": [],
+            "magnitudes": [
+                {"tipo": "importe_base", "importe": entrada.importe_base_centimos, "moneda": "EUR"},
+                {"tipo": "importe_iva", "importe": entrada.tipo_iva_centimos, "moneda": "EUR"},
+                {"tipo": "importe_total", "importe": total, "moneda": "EUR"},
+            ],
+            "relaciones": {
+                "operacion_id": entrada.operacion_id,
+                "arquetipo_id": entrada.arquetipo_id,
+                "subdominio_iae": entrada.subdominio_iae_codigo,
+                "actor_id": actor_id,
+            },
+        }, cur=cur)
+
+        # Representación contable con líneas PGC estándar
+        # Debe: 600 (Compras) = base, 472 (IVA soportado) = iva
+        # Haber: 400 (Proveedores) = total
+        representacion_id = f"REP-CERT-{entrada.operacion_id}"
+        lineas_pgc = [
+            {"cuenta": "600", "debe_centimos": entrada.importe_base_centimos, "haber_centimos": 0},
+            {"cuenta": "472", "debe_centimos": entrada.tipo_iva_centimos, "haber_centimos": 0},
+            {"cuenta": "400", "debe_centimos": 0, "haber_centimos": total},
+        ]
+        persistencia.guardar_representacion(representacion_id, {
+            "representacion_id": representacion_id,
+            "hecho_id": hecho_id,
+            "fecha_contable": entrada.fecha.isoformat(),
+            "lineas": lineas_pgc,
+            "debe_total": entrada.importe_base_centimos + entrada.tipo_iva_centimos,
+            "haber_total": total,
+            "asiento_cuadrado": True,
+        }, cur=cur)
+        for linea in lineas_pgc:
+            persistencia.guardar_linea(
+                representacion_id=representacion_id,
+                linea_id=f"LIN-CERT-{entrada.operacion_id}-{linea['cuenta']}",
+                cuenta=linea["cuenta"],
+                debe_centimos=linea["debe_centimos"],
+                haber_centimos=linea["haber_centimos"],
+                cur=cur,
+            )
+
+        # Guardar evento en outbox de sincronización (misma transacción atómica)
+        _guardar_evento_outbox_asiento(
+            persistencia,
+            agregado_tipo="certificado",
+            agregado_id=entrada.operacion_id,
+            evento_tipo="asiento_creado",
+            operacion_id=entrada.operacion_id,
+            hecho_id=hecho_id,
+            empresa_id=empresa_id,
+            fecha_contable=entrada.fecha.isoformat(),
+            debe_total_centimos=entrada.importe_base_centimos + entrada.tipo_iva_centimos,
+            haber_total_centimos=total,
+            asiento_cuadrado=True,
+            linea_cuentas=["600", "472", "400"],
+            subdominio_iae=entrada.subdominio_iae_codigo,
+            tipo_operacion="certificacion",
+            cur=cur,
         )
 
-    # Guardar evento en outbox de sincronización (misma transacción lógica)
-    _guardar_evento_outbox_asiento(
-        persistencia,
-        agregado_tipo="certificado",
-        agregado_id=entrada.operacion_id,
-        evento_tipo="asiento_creado",
-        operacion_id=entrada.operacion_id,
-        hecho_id=hecho_id,
-        empresa_id=empresa_id,
-        fecha_contable=entrada.fecha.isoformat(),
-        debe_total_centimos=entrada.importe_base_centimos + entrada.tipo_iva_centimos,
-        haber_total_centimos=total,
-        asiento_cuadrado=True,
-        linea_cuentas=["600", "472", "400"],
-        subdominio_iae=entrada.subdominio_iae_codigo,
-        tipo_operacion="certificacion",
-    )
+        conn.commit()
+    except Exception:
+        conn.rollback()
+        raise
+    finally:
+        conn.close()
 
     return CertificadoOut(
         operacion_id=entrada.operacion_id,
