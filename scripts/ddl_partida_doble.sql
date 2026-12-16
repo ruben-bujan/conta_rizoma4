@@ -9,12 +9,17 @@ CREATE TABLE IF NOT EXISTS asiento_contable (
     concepto TEXT NOT NULL,
     estado VARCHAR(30) NOT NULL DEFAULT 'BORRADOR',
     documento_ref VARCHAR(255) NULL,
-    hash_anterior VARCHAR(64) NOT NULL,
-    hash_actual VARCHAR(64) NOT NULL,
+    hash_previo VARCHAR(64) NOT NULL,
+    hash VARCHAR(64) NOT NULL,
+    metadatos JSONB NOT NULL DEFAULT '{}'::jsonb,
     creado_en TIMESTAMP WITHOUT TIME ZONE DEFAULT CURRENT_TIMESTAMP,
     firma_hex VARCHAR(512) NULL,
     alerta VARCHAR(255) NULL,
     aprobado_por VARCHAR(100) NULL,
+    caso_id TEXT NULL,
+    obra_id VARCHAR(50) NULL,
+    operario_creador VARCHAR(100) NULL,
+    lease_id VARCHAR(50) NULL,
 
     -- CLAVE PRIMARIA COMPUESTA: Permite aislar índices por tenant (H-02)
     CONSTRAINT asiento_contable_pkey PRIMARY KEY (empresa_id, indice)
@@ -28,7 +33,7 @@ CREATE TABLE IF NOT EXISTS linea_asiento (
     debe_centimos BIGINT NOT NULL DEFAULT 0,
     haber_centimos BIGINT NOT NULL DEFAULT 0,
     parrafo_pgc_id INTEGER NULL,
-    descripcion TEXT NULL,
+    concepto_linea TEXT NULL,
 
     -- CLAVE FORÁNEA COMPUESTA: Asegura integridad referencial por tenant
     CONSTRAINT fk_linea_asiento_cabecera 

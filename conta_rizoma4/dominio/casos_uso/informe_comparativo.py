@@ -16,7 +16,7 @@ from typing import Optional
 
 from ..entidades.informe_comparativo import (
     DesviacionPartida,
-    ResumenObra,
+    ResumenActividad,
     ResumenProyecto,
 )
 from ..excepciones import ErrorDominio
@@ -47,7 +47,7 @@ class DatosPartida:
     """Datos mínimos necesarios de una partida para calcular desviaciones."""
 
     partida_id: str
-    obra_id: str
+    actividad_id: str
     proyecto_id: Optional[str]
     codigo_capitulo: str
     descripcion: str
@@ -119,7 +119,7 @@ def calcular_desviacion_partida(datos: DatosPartida) -> DesviacionPartida:
 
     return DesviacionPartida(
         partida_id=datos.partida_id,
-        obra_id=datos.obra_id,
+        actividad_id=datos.actividad_id,
         proyecto_id=datos.proyecto_id,
         codigo_capitulo=datos.codigo_capitulo,
         descripcion=datos.descripcion,
@@ -144,17 +144,17 @@ def calcular_desviacion_partida(datos: DatosPartida) -> DesviacionPartida:
     )
 
 
-def calcular_resumen_obra(
-    obra_id: str,
-    nombre_obra: str,
+def calcular_resumen_actividad(
+    actividad_id: str,
+    nombre_actividad: str,
     desviaciones: list[DesviacionPartida],
     proyecto_id: Optional[str] = None,
-) -> ResumenObra:
-    """Agrega desviaciones de partidas en un resumen de obra."""
+) -> ResumenActividad:
+    """Agrega desviaciones de partidas en un resumen de actividad."""
     if not desviaciones:
-        return ResumenObra(
-            obra_id=obra_id,
-            nombre_obra=nombre_obra,
+        return ResumenActividad(
+            actividad_id=actividad_id,
+            nombre_actividad=nombre_actividad,
             proyecto_id=proyecto_id,
             fecha_calculo=date.today(),
         )
@@ -186,9 +186,9 @@ def calcular_resumen_obra(
         if d.desviacion_importe_presupuesto_vs_ejecutado != 0
     )
 
-    return ResumenObra(
-        obra_id=obra_id,
-        nombre_obra=nombre_obra,
+    return ResumenActividad(
+        actividad_id=actividad_id,
+        nombre_actividad=nombre_actividad,
         proyecto_id=proyecto_id,
         importe_presupuestado_total=total_presupuestado,
         importe_ejecutado_total=total_ejecutado,
@@ -212,20 +212,20 @@ def calcular_resumen_obra(
 def calcular_resumen_proyecto(
     proyecto_id: str,
     nombre_proyecto: str,
-    resumenes_obra: list[ResumenObra],
+    resumenes_actividad: list[ResumenActividad],
 ) -> ResumenProyecto:
-    """Agrega resúmenes de obra en un resumen de proyecto."""
-    if not resumenes_obra:
+    """Agrega resúmenes de actividad en un resumen de proyecto."""
+    if not resumenes_actividad:
         return ResumenProyecto(
             proyecto_id=proyecto_id,
             nombre_proyecto=nombre_proyecto,
             fecha_calculo=date.today(),
         )
 
-    total_presupuestado = sum(r.importe_presupuestado_total for r in resumenes_obra)
-    total_ejecutado = sum(r.importe_ejecutado_total for r in resumenes_obra)
-    total_certificado = sum(r.importe_certificado_total for r in resumenes_obra)
-    total_contabilizado = sum(r.importe_contabilizado_total for r in resumenes_obra)
+    total_presupuestado = sum(r.importe_presupuestado_total for r in resumenes_actividad)
+    total_ejecutado = sum(r.importe_ejecutado_total for r in resumenes_actividad)
+    total_certificado = sum(r.importe_certificado_total for r in resumenes_actividad)
+    total_contabilizado = sum(r.importe_contabilizado_total for r in resumenes_actividad)
 
     desviacion_total_pres_ejec = total_ejecutado - total_presupuestado
     desviacion_total_pres_cert = total_certificado - total_presupuestado
@@ -235,11 +235,11 @@ def calcular_resumen_proyecto(
     if total_presupuestado > 0:
         confianza_ponderada = sum(
             r.indice_confianza_global * r.importe_presupuestado_total
-            for r in resumenes_obra
+            for r in resumenes_actividad
         ) / total_presupuestado
         precision_ponderada = sum(
             r.indice_precision_global * r.importe_contabilizado_total
-            for r in resumenes_obra
+            for r in resumenes_actividad
         ) / max(total_contabilizado, Decimal("1"))
     else:
         confianza_ponderada = Decimal("0")
@@ -261,7 +261,7 @@ def calcular_resumen_proyecto(
         indice_precision_global=precision_ponderada.quantize(
             Decimal("0.01"), rounding=ROUND_HALF_UP
         ),
-        numero_obras=len(resumenes_obra),
-        numero_partidas=sum(r.numero_partidas for r in resumenes_obra),
+        numero_obras=len(resumenes_actividad),
+        numero_partidas=sum(r.numero_partidas for r in resumenes_actividad),
         fecha_calculo=date.today(),
     )

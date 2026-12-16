@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""Endpoints de certificados de avance de obra (INCIVSA, IAE División 5)."""
+"""Endpoints de certificados de avance (cualquier actividad)."""
 from __future__ import annotations
 
 from datetime import date
@@ -16,14 +16,13 @@ router = APIRouter(prefix="/certificados", tags=["certificados"])
 
 class CertificadoIn(BaseModel):
     certificado_id: str
-    obra_id: str
+    actividad_id: str
     numero_certificado: str
     fecha_emision: date
     importe_base_centimos: int
     tipo_iva_centimos: int
     fecha_vencimiento: date | None = None
     estado: str = "BORRADOR"
-    usa_cuenta_436: bool = False
     motivo_no_facturacion: str | None = None
     notas: str | None = None
 
@@ -38,11 +37,11 @@ def crear(
 
 
 @router.get("")
-def listar_por_obra(
-    obra_id: str,
+def listar_por_actividad(
+    actividad_id: str,
     usuario: dict = Depends(requerir_usuario),
 ):
-    return RepositorioCertificado().listar_por_obra(obra_id)
+    return RepositorioCertificado().listar_por_actividad(actividad_id)
 
 
 @router.get("/{certificado_id}")

@@ -21,7 +21,7 @@ router = APIRouter(prefix="/mediciones", tags=["mediciones"])
 
 class MedicionIn(BaseModel):
     medicion_id: str
-    obra_id: str
+    actividad_id: str
     partida_id: str
     cantidad_medida_centimos: int
     fecha_medicion: date
@@ -33,7 +33,6 @@ class CertificarMedicionIn(BaseModel):
     numero_certificado: str
     fecha_emision: date
     tipo_iva: str = "21"
-    usa_cuenta_436: bool = False
 
 
 class LineaOut(BaseModel):
@@ -44,14 +43,13 @@ class LineaOut(BaseModel):
 
 class CertificarMedicionOut(BaseModel):
     certificado_id: str
-    obra_id: str
+    actividad_id: str
     numero_certificado: str
     fecha_emision: date
     importe_base_centimos: int
     tipo_iva_centimos: int
     importe_total_centimos: int
     estado: str
-    usa_cuenta_436: bool
     hecho_id: str
     asiento: dict
 
@@ -66,11 +64,11 @@ def crear(
 
 
 @router.get("")
-def listar_por_obra(
-    obra_id: str,
+def listar_por_actividad(
+    actividad_id: str,
     usuario: dict = Depends(requerir_usuario),
 ):
-    return RepositorioMedicion().listar_por_obra(obra_id)
+    return RepositorioMedicion().listar_por_actividad(actividad_id)
 
 
 @router.get("/{medicion_id}")
@@ -94,9 +92,9 @@ def certificar(
     Cierra el flujo partida → medición → certificado → asiento contable.
 
     Lee la medición y su partida de presupuesto, calcula el importe base,
-    crea el certificado, lo contabiliza (arquetipo de construcción) y lo
-    persiste. Devuelve el certificado, el hecho económico y el asiento
-    propuesto (líneas contables sobre cuentas PGC existentes).
+    crea el certificado, lo contabiliza (arquetipo sectorial según tipo de
+    operación) y lo persiste. Devuelve el certificado, el hecho económico y
+    el asiento propuesto (líneas contables sobre cuentas PGC existentes).
     """
     actor_id = usuario.get("usuario_id")
     if not actor_id:
@@ -123,7 +121,7 @@ def certificar(
 
     medicion = Medicion(
         medicion_id=medicion_d["medicion_id"],
-        obra_id=medicion_d["obra_id"],
+        actividad_id=medicion_d["actividad_id"],
         partida_id=medicion_d["partida_id"],
         cantidad_medida_centimos=medicion_d["cantidad_medida"],
         fecha_medicion=medicion_d["fecha_medicion"],
@@ -132,7 +130,7 @@ def certificar(
     )
     partida = PartidaPresupuesto(
         partida_id=partida_d["partida_id"],
-        obra_id=partida_d["obra_id"],
+        actividad_id=partida_d["actividad_id"],
         codigo_capitulo=partida_d["codigo_capitulo"],
         descripcion=partida_d["descripcion"],
         unidad_medida=partida_d["unidad_medida"],
@@ -151,20 +149,18 @@ def certificar(
         numero_certificado=entrada.numero_certificado,
         fecha_emision=entrada.fecha_emision,
         tipo_iva=tipo_iva,
-        usa_cuenta_436=entrada.usa_cuenta_436,
     )
 
     # Persistir el certificado generado
     certificado_persistido = Certificado(
         certificado_id=resultado.certificado.certificado_id,
-        obra_id=resultado.certificado.obra_id,
+        actividad_id=resultado.certificado.actividad_id,
         numero_certificado=resultado.certificado.numero_certificado,
         fecha_emision=resultado.certificado.fecha_emision,
         importe_base_centimos=int(resultado.certificado.importe_base * 100),
         tipo_iva_centimos=int(resultado.certificado.tipo_iva * 100),
         fecha_vencimiento=resultado.certificado.fecha_vencimiento,
         estado=resultado.certificado.estado,
-        usa_cuenta_436=resultado.certificado.usa_cuenta_436,
         motivo_no_facturacion=resultado.certificado.motivo_no_facturacion,
         notas=resultado.certificado.notas,
     )
@@ -172,14 +168,13 @@ def certificar(
 
     return CertificarMedicionOut(
         certificado_id=resultado.certificado.certificado_id,
-        obra_id=resultado.certificado.obra_id,
+        actividad_id=resultado.certificado.actividad_id,
         numero_certificado=resultado.certificado.numero_certificado,
         fecha_emision=resultado.certificado.fecha_emision,
         importe_base_centimos=int(resultado.certificado.importe_base * 100),
         tipo_iva_centimos=int(resultado.certificado.tipo_iva * 100),
         importe_total_centimos=int(resultado.certificado.importe_total * 100),
         estado=resultado.certificado.estado,
-        usa_cuenta_436=resultado.certificado.usa_cuenta_436,
         hecho_id=resultado.hecho_id,
         asiento={
             "arquetipo_id": resultado.asiento_propuesto.arquetipo_id,

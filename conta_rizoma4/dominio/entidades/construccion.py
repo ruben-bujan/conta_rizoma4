@@ -106,14 +106,14 @@ class Obra:
 @dataclass
 class PartidaPresupuesto:
     """
-    Partida de presupuesto de una obra.
+    Partida de presupuesto de una actividad (obra, proyecto, servicio, etc.).
 
-    Estructura jerárquica de capítulos (nivel 1 a 7) similar al modelo
+    Estructura jerárquica de capítulos (nivel 1 a 8) similar al modelo
     de INCIVSA pero sobre cuentas PGC existentes.
     """
 
     partida_id: str
-    obra_id: str
+    actividad_id: str
     codigo_capitulo: str  # Código jerárquico (ej. "1", "1.1", "1.1.1")
     descripcion: str
     unidad_medida: str  # "m2", "m3", "kg", "h", "u", etc.
@@ -133,8 +133,8 @@ class PartidaPresupuesto:
     def __post_init__(self) -> None:
         if not self.partida_id:
             raise ValueError("partida_id es obligatorio")
-        if not self.obra_id:
-            raise ValueError("obra_id es obligatorio")
+        if not self.actividad_id:
+            raise ValueError("actividad_id es obligatorio")
         if not self.codigo_capitulo:
             raise ValueError("codigo_capitulo es obligatorio")
 
@@ -147,13 +147,13 @@ class PartidaPresupuesto:
 @dataclass
 class Medicion:
     """
-    Medición de avance de obra sobre una partida de presupuesto.
+    Medición de avance de una actividad sobre una partida de presupuesto.
 
     Genera un HechoEconomico de tipo "MEDICION" en el núcleo rizomático.
     """
 
     medicion_id: str
-    obra_id: str
+    actividad_id: str
     partida_id: str
     cantidad_medida: Decimal
     fecha_medicion: date
@@ -163,8 +163,8 @@ class Medicion:
     def __post_init__(self) -> None:
         if not self.medicion_id:
             raise ValueError("medicion_id es obligatorio")
-        if not self.obra_id:
-            raise ValueError("obra_id es obligatorio")
+        if not self.actividad_id:
+            raise ValueError("actividad_id es obligatorio")
         if not self.partida_id:
             raise ValueError("partida_id es obligatorio")
         if self.cantidad_medida < 0:
@@ -179,22 +179,21 @@ class Medicion:
 @dataclass
 class Certificado:
     """
-    Certificado de avance de obra emitido al cliente.
+    Certificado de avance de una actividad emitido al cliente.
 
     Genera un HechoEconomico de tipo "CERTIFICACION" y, al contabilizarse,
-    aplica el arquetipo ARC-CON-CERTIFICACION o ARC-CON-OBRA-EJECUTADA-
-    PENDIENTE según corresponda.
+    aplica el arquetipo sectorial correspondiente según el tipo de
+    operación (servicio, venta, alquiler, etc.).
     """
 
     certificado_id: str
-    obra_id: str
+    actividad_id: str
     numero_certificado: str
     fecha_emision: date
     importe_base: Decimal
     tipo_iva: Decimal
     fecha_vencimiento: Optional[date] = None
     estado: str = EstadoCertificado.BORRADOR
-    usa_cuenta_436: bool = False  # True si se usa cuenta especial 436
     motivo_no_facturacion: str = ""
     notas: str = ""
 
@@ -209,8 +208,8 @@ class Certificado:
     def __post_init__(self) -> None:
         if not self.certificado_id:
             raise ValueError("certificado_id es obligatorio")
-        if not self.obra_id:
-            raise ValueError("obra_id es obligatorio")
+        if not self.actividad_id:
+            raise ValueError("actividad_id es obligatorio")
         if not self.numero_certificado:
             raise ValueError("numero_certificado es obligatorio")
         if self.importe_base < 0:

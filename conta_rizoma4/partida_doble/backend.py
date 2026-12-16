@@ -95,9 +95,23 @@ class BackendHTTP(BackendContable):
             data = r.json()
             return ReporteCadenaAsientos(empresa_id=empresa_id, desde=data['desde'], hasta=data['hasta'], total=data['total'], cadena_valida=data['cadena_valida'], roturas=data['roturas'])
     def borrar(self, empresa_id, indice, motivo="Anulación vía backend", actor="backend"):
-        raise NotImplementedError(
-            "El backend HTTP no ofrece borrado ni reversión; solicita un endpoint de reversión explícito."
-        )
+        """Reversión append-only vía HTTP.
+
+        Llama al endpoint POST /asientos/{indice}/revertir del servidor
+        remoto, que crea un asiento de reversión (no borrado físico), de
+        forma que la cadena de asientos queda intacta y jurídicamente
+        defendible.
+        """
+        import httpx
+        with httpx.Client(timeout=self._timeout) as c:
+            r = c.post(
+                f'{self._base_url}/asientos/{indice}/revertir',
+                json={'motivo': motivo, 'actor': actor},
+            )
+            if r.status_code == 404:
+                return None
+            r.raise_for_status()
+            return r.json()
 
 
 def get_backend():

@@ -53,6 +53,36 @@ from ..dominio.entidades.finanzas import (
 from ..dominio.entidades.otros_servicios import (
     LineaOtrosServicios as _LineaOtrosServicios, OperacionOtrosServicios as _OperacionOtrosServicios,
 )
+from ..dominio.entidades.agricultura import (
+    LineaAgricultura as _LineaAgricultura, OperacionAgricultura as _OperacionAgricultura,
+)
+from ..dominio.entidades.educacion import (
+    LineaEducacion as _LineaEducacion, OperacionEducacion as _OperacionEducacion,
+)
+from ..dominio.entidades.sanidad_privada import (
+    LineaSanidadPrivada as _LineaSanidadPrivada, OperacionSanidadPrivada as _OperacionSanidadPrivada,
+)
+from ..dominio.entidades.inmobiliario import (
+    LineaInmobiliario as _LineaInmobiliario, OperacionInmobiliario as _OperacionInmobiliario,
+)
+from ..dominio.entidades.hosteleria import (
+    LineaHosteleria as _LineaHosteleria, OperacionHosteleria as _OperacionHosteleria,
+)
+from ..dominio.entidades.logistica import (
+    LineaLogistica as _LineaLogistica, OperacionLogistica as _OperacionLogistica,
+)
+from ..dominio.entidades.energia_renovable import (
+    LineaEnergiaRenovable as _LineaEnergiaRenovable, OperacionEnergiaRenovable as _OperacionEnergiaRenovable,
+)
+from ..dominio.entidades.tecnologia_saas import (
+    LineaTecnologiaSaaS as _LineaTecnologiaSaaS, OperacionTecnologiaSaaS as _OperacionTecnologiaSaaS,
+)
+from ..dominio.entidades.consultoria import (
+    LineaConsultoria as _LineaConsultoria, OperacionConsultoria as _OperacionConsultoria,
+)
+from ..dominio.entidades.turismo import (
+    LineaTurismo as _LineaTurismo, OperacionTurismo as _OperacionTurismo,
+)
 from ..dominio.entidades.proyecto import (
     TipoProyecto as _TipoProyecto, Proyecto as _Proyecto,
     ProyectoVersion as _ProyectoVersion, ProyectoObra as _ProyectoObra,
@@ -328,12 +358,12 @@ class RepositorioPartida:
             with conn.cursor() as cur:
                 cur.execute(
                     """INSERT INTO partidas_presupuesto
-                    (partida_id, obra_id, codigo_capitulo, descripcion,
+                    (partida_id, actividad_id, codigo_capitulo, descripcion,
                      unidad_medida, cantidad_presupuestada,
                      precio_unitario_presupuesto, cantidad_ejecutada, estado)
                     VALUES (%s, %s, %s, %s, %s, %s, %s, %s, %s)
                     ON CONFLICT (partida_id) DO NOTHING""",
-                    (partida.partida_id, partida.obra_id, partida.codigo_capitulo,
+                    (partida.partida_id, partida.actividad_id, partida.codigo_capitulo,
                      partida.descripcion, partida.unidad_medida,
                      partida.cantidad_presupuestada_centimos,
                      partida.precio_unitario_presupuesto_centimos,
@@ -351,12 +381,12 @@ class RepositorioPartida:
                 )
                 return cur.fetchone()
 
-    def listar_por_obra(self, obra_id: str) -> list[dict]:
+    def listar_por_actividad(self, actividad_id: str) -> list[dict]:
         with self._conn() as conn:
             with conn.cursor() as cur:
                 cur.execute(
-                    "SELECT * FROM partidas_presupuesto WHERE obra_id = %s ORDER BY codigo_capitulo",
-                    (obra_id,),
+                    "SELECT * FROM partidas_presupuesto WHERE actividad_id = %s ORDER BY codigo_capitulo",
+                    (actividad_id,),
                 )
                 return cur.fetchall()
 
@@ -375,11 +405,11 @@ class RepositorioMedicion:
             with conn.cursor() as cur:
                 cur.execute(
                     """INSERT INTO mediciones
-                    (medicion_id, obra_id, partida_id, cantidad_medida,
+                    (medicion_id, actividad_id, partida_id, cantidad_medida,
                      fecha_medicion, estado, observaciones)
                     VALUES (%s, %s, %s, %s, %s, %s, %s)
                     ON CONFLICT (medicion_id) DO NOTHING""",
-                    (medicion.medicion_id, medicion.obra_id, medicion.partida_id,
+                    (medicion.medicion_id, medicion.actividad_id, medicion.partida_id,
                      medicion.cantidad_medida_centimos, medicion.fecha_medicion,
                      medicion.estado, medicion.observaciones),
                 )
@@ -394,12 +424,12 @@ class RepositorioMedicion:
                 )
                 return cur.fetchone()
 
-    def listar_por_obra(self, obra_id: str) -> list[dict]:
+    def listar_por_actividad(self, actividad_id: str) -> list[dict]:
         with self._conn() as conn:
             with conn.cursor() as cur:
                 cur.execute(
-                    "SELECT * FROM mediciones WHERE obra_id = %s ORDER BY fecha_medicion DESC",
-                    (obra_id,),
+                    "SELECT * FROM mediciones WHERE actividad_id = %s ORDER BY fecha_medicion DESC",
+                    (actividad_id,),
                 )
                 return cur.fetchall()
 
@@ -418,16 +448,16 @@ class RepositorioCertificado:
             with conn.cursor() as cur:
                 cur.execute(
                     """INSERT INTO certificados
-                    (certificado_id, obra_id, numero_certificado, fecha_emision,
+                    (certificado_id, actividad_id, numero_certificado, fecha_emision,
                      importe_base, tipo_iva, fecha_vencimiento, estado,
-                     usa_cuenta_436, motivo_no_facturacion, notas)
-                    VALUES (%s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s)
+                     motivo_no_facturacion, notas)
+                    VALUES (%s, %s, %s, %s, %s, %s, %s, %s, %s, %s)
                     ON CONFLICT (certificado_id) DO NOTHING""",
-                    (certificado.certificado_id, certificado.obra_id,
+                    (certificado.certificado_id, certificado.actividad_id,
                      certificado.numero_certificado, certificado.fecha_emision,
                      certificado.importe_base_centimos, certificado.tipo_iva_centimos,
                      certificado.fecha_vencimiento, certificado.estado,
-                     certificado.usa_cuenta_436, certificado.motivo_no_facturacion,
+                     certificado.motivo_no_facturacion,
                      certificado.notas),
                 )
             conn.commit()
@@ -442,12 +472,12 @@ class RepositorioCertificado:
                 )
                 return cur.fetchone()
 
-    def listar_por_obra(self, obra_id: str) -> list[dict]:
+    def listar_por_actividad(self, actividad_id: str) -> list[dict]:
         with self._conn() as conn:
             with conn.cursor() as cur:
                 cur.execute(
-                    "SELECT * FROM certificados WHERE obra_id = %s ORDER BY fecha_emision DESC",
-                    (obra_id,),
+                    "SELECT * FROM certificados WHERE actividad_id = %s ORDER BY fecha_emision DESC",
+                    (actividad_id,),
                 )
                 return cur.fetchall()
 
@@ -1999,6 +2029,846 @@ class RepositorioLineaOtrosServicios:
                 return cur.fetchall()
 
 
+# ─── Operaciones de Agricultura ────────────────────────────────────────────
+
+class RepositorioOperacionAgricultura:
+    def __init__(self, pg_url: Optional[str] = None):
+        self._url = pg_url or PG_URL
+
+    def _conn(self):
+        return psycopg.connect(self._url, row_factory=dict_row)
+
+    def crear(self, operacion: _OperacionAgricultura) -> _OperacionAgricultura:
+        with self._conn() as conn:
+            with conn.cursor() as cur:
+                cur.execute(
+                    """INSERT INTO operaciones_agricultura
+                    (operacion_id, nombre, subdominio_iae_codigo, tipo_operacion,
+                     tercero_id, fecha, importe_base_centimos, tipo_iva_centimos,
+                     estado, observaciones, arquetipo_id)
+                    VALUES (%s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s)
+                    ON CONFLICT (operacion_id) DO NOTHING""",
+                    (operacion.operacion_id, operacion.nombre,
+                     operacion.subdominio_iae_codigo, operacion.tipo_operacion,
+                     operacion.tercero_id, operacion.fecha,
+                     operacion.importe_base_centimos, operacion.tipo_iva_centimos,
+                     operacion.estado, operacion.observaciones,
+                     operacion.arquetipo_id),
+                )
+            conn.commit()
+        return operacion
+
+    def obtener(self, operacion_id: str) -> Optional[dict]:
+        with self._conn() as conn:
+            with conn.cursor() as cur:
+                cur.execute(
+                    "SELECT * FROM operaciones_agricultura WHERE operacion_id = %s",
+                    (operacion_id,),
+                )
+                return cur.fetchone()
+
+    def listar(self, estado: str | None = None) -> list[dict]:
+        with self._conn() as conn:
+            with conn.cursor() as cur:
+                if estado is None:
+                    cur.execute("SELECT * FROM operaciones_agricultura ORDER BY fecha DESC")
+                else:
+                    cur.execute(
+                        "SELECT * FROM operaciones_agricultura WHERE estado = %s ORDER BY fecha DESC",
+                        (estado,),
+                    )
+                return cur.fetchall()
+
+
+class RepositorioLineaAgricultura:
+    def __init__(self, pg_url: Optional[str] = None):
+        self._url = pg_url or PG_URL
+
+    def _conn(self):
+        return psycopg.connect(self._url, row_factory=dict_row)
+
+    def crear(self, linea: _LineaAgricultura) -> _LineaAgricultura:
+        with self._conn() as conn:
+            with conn.cursor() as cur:
+                cur.execute(
+                    """INSERT INTO lineas_agricultura
+                    (linea_id, operacion_id, concepto, cantidad,
+                     precio_unitario, tipo_iva)
+                    VALUES (%s, %s, %s, %s, %s, %s)
+                    ON CONFLICT (linea_id) DO NOTHING""",
+                    (linea.linea_id, linea.operacion_id, linea.concepto,
+                     linea.cantidad_centimos, linea.precio_unitario_centimos,
+                     linea.tipo_iva_centimos),
+                )
+            conn.commit()
+        return linea
+
+    def listar_por_operacion(self, operacion_id: str) -> list[dict]:
+        with self._conn() as conn:
+            with conn.cursor() as cur:
+                cur.execute(
+                    "SELECT * FROM lineas_agricultura WHERE operacion_id = %s ORDER BY linea_id",
+                    (operacion_id,),
+                )
+                return cur.fetchall()
+
+
+# ─── Operaciones de Educación ────────────────────────────────────────────
+
+class RepositorioOperacionEducacion:
+    def __init__(self, pg_url: Optional[str] = None):
+        self._url = pg_url or PG_URL
+
+    def _conn(self):
+        return psycopg.connect(self._url, row_factory=dict_row)
+
+    def crear(self, operacion: _OperacionEducacion) -> _OperacionEducacion:
+        with self._conn() as conn:
+            with conn.cursor() as cur:
+                cur.execute(
+                    """INSERT INTO operaciones_educacion
+                    (operacion_id, nombre, subdominio_iae_codigo, tipo_operacion,
+                     tercero_id, fecha, importe_base_centimos, tipo_iva_centimos,
+                     estado, observaciones, arquetipo_id)
+                    VALUES (%s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s)
+                    ON CONFLICT (operacion_id) DO NOTHING""",
+                    (operacion.operacion_id, operacion.nombre,
+                     operacion.subdominio_iae_codigo, operacion.tipo_operacion,
+                     operacion.tercero_id, operacion.fecha,
+                     operacion.importe_base_centimos, operacion.tipo_iva_centimos,
+                     operacion.estado, operacion.observaciones,
+                     operacion.arquetipo_id),
+                )
+            conn.commit()
+        return operacion
+
+    def obtener(self, operacion_id: str) -> Optional[dict]:
+        with self._conn() as conn:
+            with conn.cursor() as cur:
+                cur.execute(
+                    "SELECT * FROM operaciones_educacion WHERE operacion_id = %s",
+                    (operacion_id,),
+                )
+                return cur.fetchone()
+
+    def listar(self, estado: str | None = None) -> list[dict]:
+        with self._conn() as conn:
+            with conn.cursor() as cur:
+                if estado is None:
+                    cur.execute("SELECT * FROM operaciones_educacion ORDER BY fecha DESC")
+                else:
+                    cur.execute(
+                        "SELECT * FROM operaciones_educacion WHERE estado = %s ORDER BY fecha DESC",
+                        (estado,),
+                    )
+                return cur.fetchall()
+
+
+class RepositorioLineaEducacion:
+    def __init__(self, pg_url: Optional[str] = None):
+        self._url = pg_url or PG_URL
+
+    def _conn(self):
+        return psycopg.connect(self._url, row_factory=dict_row)
+
+    def crear(self, linea: _LineaEducacion) -> _LineaEducacion:
+        with self._conn() as conn:
+            with conn.cursor() as cur:
+                cur.execute(
+                    """INSERT INTO lineas_educacion
+                    (linea_id, operacion_id, concepto, cantidad,
+                     precio_unitario, tipo_iva)
+                    VALUES (%s, %s, %s, %s, %s, %s)
+                    ON CONFLICT (linea_id) DO NOTHING""",
+                    (linea.linea_id, linea.operacion_id, linea.concepto,
+                     linea.cantidad_centimos, linea.precio_unitario_centimos,
+                     linea.tipo_iva_centimos),
+                )
+            conn.commit()
+        return linea
+
+    def listar_por_operacion(self, operacion_id: str) -> list[dict]:
+        with self._conn() as conn:
+            with conn.cursor() as cur:
+                cur.execute(
+                    "SELECT * FROM lineas_educacion WHERE operacion_id = %s ORDER BY linea_id",
+                    (operacion_id,),
+                )
+                return cur.fetchall()
+
+
+# ─── Operaciones de Sanidad Privada ───────────────────────────────────────
+
+class RepositorioOperacionSanidadPrivada:
+    def __init__(self, pg_url: Optional[str] = None):
+        self._url = pg_url or PG_URL
+
+    def _conn(self):
+        return psycopg.connect(self._url, row_factory=dict_row)
+
+    def crear(self, operacion: _OperacionSanidadPrivada) -> _OperacionSanidadPrivada:
+        with self._conn() as conn:
+            with conn.cursor() as cur:
+                cur.execute(
+                    """INSERT INTO operaciones_sanidad_privada
+                    (operacion_id, nombre, subdominio_iae_codigo, tipo_operacion,
+                     tercero_id, fecha, importe_base_centimos, tipo_iva_centimos,
+                     estado, observaciones, arquetipo_id)
+                    VALUES (%s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s)
+                    ON CONFLICT (operacion_id) DO NOTHING""",
+                    (operacion.operacion_id, operacion.nombre,
+                     operacion.subdominio_iae_codigo, operacion.tipo_operacion,
+                     operacion.tercero_id, operacion.fecha,
+                     operacion.importe_base_centimos, operacion.tipo_iva_centimos,
+                     operacion.estado, operacion.observaciones,
+                     operacion.arquetipo_id),
+                )
+            conn.commit()
+        return operacion
+
+    def obtener(self, operacion_id: str) -> Optional[dict]:
+        with self._conn() as conn:
+            with conn.cursor() as cur:
+                cur.execute(
+                    "SELECT * FROM operaciones_sanidad_privada WHERE operacion_id = %s",
+                    (operacion_id,),
+                )
+                return cur.fetchone()
+
+    def listar(self, estado: str | None = None) -> list[dict]:
+        with self._conn() as conn:
+            with conn.cursor() as cur:
+                if estado is None:
+                    cur.execute("SELECT * FROM operaciones_sanidad_privada ORDER BY fecha DESC")
+                else:
+                    cur.execute(
+                        "SELECT * FROM operaciones_sanidad_privada WHERE estado = %s ORDER BY fecha DESC",
+                        (estado,),
+                    )
+                return cur.fetchall()
+
+
+class RepositorioLineaSanidadPrivada:
+    def __init__(self, pg_url: Optional[str] = None):
+        self._url = pg_url or PG_URL
+
+    def _conn(self):
+        return psycopg.connect(self._url, row_factory=dict_row)
+
+    def crear(self, linea: _LineaSanidadPrivada) -> _LineaSanidadPrivada:
+        with self._conn() as conn:
+            with conn.cursor() as cur:
+                cur.execute(
+                    """INSERT INTO lineas_sanidad_privada
+                    (linea_id, operacion_id, concepto, cantidad,
+                     precio_unitario, tipo_iva)
+                    VALUES (%s, %s, %s, %s, %s, %s)
+                    ON CONFLICT (linea_id) DO NOTHING""",
+                    (linea.linea_id, linea.operacion_id, linea.concepto,
+                     linea.cantidad_centimos, linea.precio_unitario_centimos,
+                     linea.tipo_iva_centimos),
+                )
+            conn.commit()
+        return linea
+
+    def listar_por_operacion(self, operacion_id: str) -> list[dict]:
+        with self._conn() as conn:
+            with conn.cursor() as cur:
+                cur.execute(
+                    "SELECT * FROM lineas_sanidad_privada WHERE operacion_id = %s ORDER BY linea_id",
+                    (operacion_id,),
+                )
+                return cur.fetchall()
+
+
+# ─── Operaciones de Inmobiliario ──────────────────────────────────────────
+
+class RepositorioOperacionInmobiliario:
+    def __init__(self, pg_url: Optional[str] = None):
+        self._url = pg_url or PG_URL
+
+    def _conn(self):
+        return psycopg.connect(self._url, row_factory=dict_row)
+
+    def crear(self, operacion: _OperacionInmobiliario) -> _OperacionInmobiliario:
+        with self._conn() as conn:
+            with conn.cursor() as cur:
+                cur.execute(
+                    """INSERT INTO operaciones_inmobiliario
+                    (operacion_id, nombre, subdominio_iae_codigo, tipo_operacion,
+                     tercero_id, fecha, importe_base_centimos, tipo_iva_centimos,
+                     estado, observaciones, arquetipo_id)
+                    VALUES (%s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s)
+                    ON CONFLICT (operacion_id) DO NOTHING""",
+                    (operacion.operacion_id, operacion.nombre,
+                     operacion.subdominio_iae_codigo, operacion.tipo_operacion,
+                     operacion.tercero_id, operacion.fecha,
+                     operacion.importe_base_centimos, operacion.tipo_iva_centimos,
+                     operacion.estado, operacion.observaciones,
+                     operacion.arquetipo_id),
+                )
+            conn.commit()
+        return operacion
+
+    def obtener(self, operacion_id: str) -> Optional[dict]:
+        with self._conn() as conn:
+            with conn.cursor() as cur:
+                cur.execute(
+                    "SELECT * FROM operaciones_inmobiliario WHERE operacion_id = %s",
+                    (operacion_id,),
+                )
+                return cur.fetchone()
+
+    def listar(self, estado: str | None = None) -> list[dict]:
+        with self._conn() as conn:
+            with conn.cursor() as cur:
+                if estado is None:
+                    cur.execute("SELECT * FROM operaciones_inmobiliario ORDER BY fecha DESC")
+                else:
+                    cur.execute(
+                        "SELECT * FROM operaciones_inmobiliario WHERE estado = %s ORDER BY fecha DESC",
+                        (estado,),
+                    )
+                return cur.fetchall()
+
+
+class RepositorioLineaInmobiliario:
+    def __init__(self, pg_url: Optional[str] = None):
+        self._url = pg_url or PG_URL
+
+    def _conn(self):
+        return psycopg.connect(self._url, row_factory=dict_row)
+
+    def crear(self, linea: _LineaInmobiliario) -> _LineaInmobiliario:
+        with self._conn() as conn:
+            with conn.cursor() as cur:
+                cur.execute(
+                    """INSERT INTO lineas_inmobiliario
+                    (linea_id, operacion_id, concepto, cantidad,
+                     precio_unitario, tipo_iva)
+                    VALUES (%s, %s, %s, %s, %s, %s)
+                    ON CONFLICT (linea_id) DO NOTHING""",
+                    (linea.linea_id, linea.operacion_id, linea.concepto,
+                     linea.cantidad_centimos, linea.precio_unitario_centimos,
+                     linea.tipo_iva_centimos),
+                )
+            conn.commit()
+        return linea
+
+    def listar_por_operacion(self, operacion_id: str) -> list[dict]:
+        with self._conn() as conn:
+            with conn.cursor() as cur:
+                cur.execute(
+                    "SELECT * FROM lineas_inmobiliario WHERE operacion_id = %s ORDER BY linea_id",
+                    (operacion_id,),
+                )
+                return cur.fetchall()
+
+
+# ─── Operaciones de Hostelería ────────────────────────────────────────────
+
+class RepositorioOperacionHosteleria:
+    def __init__(self, pg_url: Optional[str] = None):
+        self._url = pg_url or PG_URL
+
+    def _conn(self):
+        return psycopg.connect(self._url, row_factory=dict_row)
+
+    def crear(self, operacion: _OperacionHosteleria) -> _OperacionHosteleria:
+        with self._conn() as conn:
+            with conn.cursor() as cur:
+                cur.execute(
+                    """INSERT INTO operaciones_hosteleria
+                    (operacion_id, nombre, subdominio_iae_codigo, tipo_operacion,
+                     tercero_id, fecha, importe_base_centimos, tipo_iva_centimos,
+                     estado, observaciones, arquetipo_id)
+                    VALUES (%s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s)
+                    ON CONFLICT (operacion_id) DO NOTHING""",
+                    (operacion.operacion_id, operacion.nombre,
+                     operacion.subdominio_iae_codigo, operacion.tipo_operacion,
+                     operacion.tercero_id, operacion.fecha,
+                     operacion.importe_base_centimos, operacion.tipo_iva_centimos,
+                     operacion.estado, operacion.observaciones,
+                     operacion.arquetipo_id),
+                )
+            conn.commit()
+        return operacion
+
+    def obtener(self, operacion_id: str) -> Optional[dict]:
+        with self._conn() as conn:
+            with conn.cursor() as cur:
+                cur.execute(
+                    "SELECT * FROM operaciones_hosteleria WHERE operacion_id = %s",
+                    (operacion_id,),
+                )
+                return cur.fetchone()
+
+    def listar(self, estado: str | None = None) -> list[dict]:
+        with self._conn() as conn:
+            with conn.cursor() as cur:
+                if estado is None:
+                    cur.execute("SELECT * FROM operaciones_hosteleria ORDER BY fecha DESC")
+                else:
+                    cur.execute(
+                        "SELECT * FROM operaciones_hosteleria WHERE estado = %s ORDER BY fecha DESC",
+                        (estado,),
+                    )
+                return cur.fetchall()
+
+
+class RepositorioLineaHosteleria:
+    def __init__(self, pg_url: Optional[str] = None):
+        self._url = pg_url or PG_URL
+
+    def _conn(self):
+        return psycopg.connect(self._url, row_factory=dict_row)
+
+    def crear(self, linea: _LineaHosteleria) -> _LineaHosteleria:
+        with self._conn() as conn:
+            with conn.cursor() as cur:
+                cur.execute(
+                    """INSERT INTO lineas_hosteleria
+                    (linea_id, operacion_id, concepto, cantidad,
+                     precio_unitario, tipo_iva)
+                    VALUES (%s, %s, %s, %s, %s, %s)
+                    ON CONFLICT (linea_id) DO NOTHING""",
+                    (linea.linea_id, linea.operacion_id, linea.concepto,
+                     linea.cantidad_centimos, linea.precio_unitario_centimos,
+                     linea.tipo_iva_centimos),
+                )
+            conn.commit()
+        return linea
+
+    def listar_por_operacion(self, operacion_id: str) -> list[dict]:
+        with self._conn() as conn:
+            with conn.cursor() as cur:
+                cur.execute(
+                    "SELECT * FROM lineas_hosteleria WHERE operacion_id = %s ORDER BY linea_id",
+                    (operacion_id,),
+                )
+                return cur.fetchall()
+
+
+# ─── Operaciones de Logística ─────────────────────────────────────────────
+
+class RepositorioOperacionLogistica:
+    def __init__(self, pg_url: Optional[str] = None):
+        self._url = pg_url or PG_URL
+
+    def _conn(self):
+        return psycopg.connect(self._url, row_factory=dict_row)
+
+    def crear(self, operacion: _OperacionLogistica) -> _OperacionLogistica:
+        with self._conn() as conn:
+            with conn.cursor() as cur:
+                cur.execute(
+                    """INSERT INTO operaciones_logistica
+                    (operacion_id, nombre, subdominio_iae_codigo, tipo_operacion,
+                     tercero_id, fecha, importe_base_centimos, tipo_iva_centimos,
+                     estado, observaciones, arquetipo_id)
+                    VALUES (%s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s)
+                    ON CONFLICT (operacion_id) DO NOTHING""",
+                    (operacion.operacion_id, operacion.nombre,
+                     operacion.subdominio_iae_codigo, operacion.tipo_operacion,
+                     operacion.tercero_id, operacion.fecha,
+                     operacion.importe_base_centimos, operacion.tipo_iva_centimos,
+                     operacion.estado, operacion.observaciones,
+                     operacion.arquetipo_id),
+                )
+            conn.commit()
+        return operacion
+
+    def obtener(self, operacion_id: str) -> Optional[dict]:
+        with self._conn() as conn:
+            with conn.cursor() as cur:
+                cur.execute(
+                    "SELECT * FROM operaciones_logistica WHERE operacion_id = %s",
+                    (operacion_id,),
+                )
+                return cur.fetchone()
+
+    def listar(self, estado: str | None = None) -> list[dict]:
+        with self._conn() as conn:
+            with conn.cursor() as cur:
+                if estado is None:
+                    cur.execute("SELECT * FROM operaciones_logistica ORDER BY fecha DESC")
+                else:
+                    cur.execute(
+                        "SELECT * FROM operaciones_logistica WHERE estado = %s ORDER BY fecha DESC",
+                        (estado,),
+                    )
+                return cur.fetchall()
+
+
+class RepositorioLineaLogistica:
+    def __init__(self, pg_url: Optional[str] = None):
+        self._url = pg_url or PG_URL
+
+    def _conn(self):
+        return psycopg.connect(self._url, row_factory=dict_row)
+
+    def crear(self, linea: _LineaLogistica) -> _LineaLogistica:
+        with self._conn() as conn:
+            with conn.cursor() as cur:
+                cur.execute(
+                    """INSERT INTO lineas_logistica
+                    (linea_id, operacion_id, concepto, cantidad,
+                     precio_unitario, tipo_iva)
+                    VALUES (%s, %s, %s, %s, %s, %s)
+                    ON CONFLICT (linea_id) DO NOTHING""",
+                    (linea.linea_id, linea.operacion_id, linea.concepto,
+                     linea.cantidad_centimos, linea.precio_unitario_centimos,
+                     linea.tipo_iva_centimos),
+                )
+            conn.commit()
+        return linea
+
+    def listar_por_operacion(self, operacion_id: str) -> list[dict]:
+        with self._conn() as conn:
+            with conn.cursor() as cur:
+                cur.execute(
+                    "SELECT * FROM lineas_logistica WHERE operacion_id = %s ORDER BY linea_id",
+                    (operacion_id,),
+                )
+                return cur.fetchall()
+
+
+# ─── Operaciones de Energía Renovable ─────────────────────────────────────
+
+class RepositorioOperacionEnergiaRenovable:
+    def __init__(self, pg_url: Optional[str] = None):
+        self._url = pg_url or PG_URL
+
+    def _conn(self):
+        return psycopg.connect(self._url, row_factory=dict_row)
+
+    def crear(self, operacion: _OperacionEnergiaRenovable) -> _OperacionEnergiaRenovable:
+        with self._conn() as conn:
+            with conn.cursor() as cur:
+                cur.execute(
+                    """INSERT INTO operaciones_energia_renovable
+                    (operacion_id, nombre, subdominio_iae_codigo, tipo_operacion,
+                     tercero_id, fecha, importe_base_centimos, tipo_iva_centimos,
+                     estado, observaciones, arquetipo_id)
+                    VALUES (%s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s)
+                    ON CONFLICT (operacion_id) DO NOTHING""",
+                    (operacion.operacion_id, operacion.nombre,
+                     operacion.subdominio_iae_codigo, operacion.tipo_operacion,
+                     operacion.tercero_id, operacion.fecha,
+                     operacion.importe_base_centimos, operacion.tipo_iva_centimos,
+                     operacion.estado, operacion.observaciones,
+                     operacion.arquetipo_id),
+                )
+            conn.commit()
+        return operacion
+
+    def obtener(self, operacion_id: str) -> Optional[dict]:
+        with self._conn() as conn:
+            with conn.cursor() as cur:
+                cur.execute(
+                    "SELECT * FROM operaciones_energia_renovable WHERE operacion_id = %s",
+                    (operacion_id,),
+                )
+                return cur.fetchone()
+
+    def listar(self, estado: str | None = None) -> list[dict]:
+        with self._conn() as conn:
+            with conn.cursor() as cur:
+                if estado is None:
+                    cur.execute("SELECT * FROM operaciones_energia_renovable ORDER BY fecha DESC")
+                else:
+                    cur.execute(
+                        "SELECT * FROM operaciones_energia_renovable WHERE estado = %s ORDER BY fecha DESC",
+                        (estado,),
+                    )
+                return cur.fetchall()
+
+
+class RepositorioLineaEnergiaRenovable:
+    def __init__(self, pg_url: Optional[str] = None):
+        self._url = pg_url or PG_URL
+
+    def _conn(self):
+        return psycopg.connect(self._url, row_factory=dict_row)
+
+    def crear(self, linea: _LineaEnergiaRenovable) -> _LineaEnergiaRenovable:
+        with self._conn() as conn:
+            with conn.cursor() as cur:
+                cur.execute(
+                    """INSERT INTO lineas_energia_renovable
+                    (linea_id, operacion_id, concepto, cantidad,
+                     precio_unitario, tipo_iva)
+                    VALUES (%s, %s, %s, %s, %s, %s)
+                    ON CONFLICT (linea_id) DO NOTHING""",
+                    (linea.linea_id, linea.operacion_id, linea.concepto,
+                     linea.cantidad_centimos, linea.precio_unitario_centimos,
+                     linea.tipo_iva_centimos),
+                )
+            conn.commit()
+        return linea
+
+    def listar_por_operacion(self, operacion_id: str) -> list[dict]:
+        with self._conn() as conn:
+            with conn.cursor() as cur:
+                cur.execute(
+                    "SELECT * FROM lineas_energia_renovable WHERE operacion_id = %s ORDER BY linea_id",
+                    (operacion_id,),
+                )
+                return cur.fetchall()
+
+
+# ─── Operaciones de Tecnología SaaS ───────────────────────────────────────
+
+class RepositorioOperacionTecnologiaSaaS:
+    def __init__(self, pg_url: Optional[str] = None):
+        self._url = pg_url or PG_URL
+
+    def _conn(self):
+        return psycopg.connect(self._url, row_factory=dict_row)
+
+    def crear(self, operacion: _OperacionTecnologiaSaaS) -> _OperacionTecnologiaSaaS:
+        with self._conn() as conn:
+            with conn.cursor() as cur:
+                cur.execute(
+                    """INSERT INTO operaciones_tecnologia_saas
+                    (operacion_id, nombre, subdominio_iae_codigo, tipo_operacion,
+                     tercero_id, fecha, importe_base_centimos, tipo_iva_centimos,
+                     estado, observaciones, arquetipo_id)
+                    VALUES (%s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s)
+                    ON CONFLICT (operacion_id) DO NOTHING""",
+                    (operacion.operacion_id, operacion.nombre,
+                     operacion.subdominio_iae_codigo, operacion.tipo_operacion,
+                     operacion.tercero_id, operacion.fecha,
+                     operacion.importe_base_centimos, operacion.tipo_iva_centimos,
+                     operacion.estado, operacion.observaciones,
+                     operacion.arquetipo_id),
+                )
+            conn.commit()
+        return operacion
+
+    def obtener(self, operacion_id: str) -> Optional[dict]:
+        with self._conn() as conn:
+            with conn.cursor() as cur:
+                cur.execute(
+                    "SELECT * FROM operaciones_tecnologia_saas WHERE operacion_id = %s",
+                    (operacion_id,),
+                )
+                return cur.fetchone()
+
+    def listar(self, estado: str | None = None) -> list[dict]:
+        with self._conn() as conn:
+            with conn.cursor() as cur:
+                if estado is None:
+                    cur.execute("SELECT * FROM operaciones_tecnologia_saas ORDER BY fecha DESC")
+                else:
+                    cur.execute(
+                        "SELECT * FROM operaciones_tecnologia_saas WHERE estado = %s ORDER BY fecha DESC",
+                        (estado,),
+                    )
+                return cur.fetchall()
+
+
+class RepositorioLineaTecnologiaSaaS:
+    def __init__(self, pg_url: Optional[str] = None):
+        self._url = pg_url or PG_URL
+
+    def _conn(self):
+        return psycopg.connect(self._url, row_factory=dict_row)
+
+    def crear(self, linea: _LineaTecnologiaSaaS) -> _LineaTecnologiaSaaS:
+        with self._conn() as conn:
+            with conn.cursor() as cur:
+                cur.execute(
+                    """INSERT INTO lineas_tecnologia_saas
+                    (linea_id, operacion_id, concepto, cantidad,
+                     precio_unitario, tipo_iva)
+                    VALUES (%s, %s, %s, %s, %s, %s)
+                    ON CONFLICT (linea_id) DO NOTHING""",
+                    (linea.linea_id, linea.operacion_id, linea.concepto,
+                     linea.cantidad_centimos, linea.precio_unitario_centimos,
+                     linea.tipo_iva_centimos),
+                )
+            conn.commit()
+        return linea
+
+    def listar_por_operacion(self, operacion_id: str) -> list[dict]:
+        with self._conn() as conn:
+            with conn.cursor() as cur:
+                cur.execute(
+                    "SELECT * FROM lineas_tecnologia_saas WHERE operacion_id = %s ORDER BY linea_id",
+                    (operacion_id,),
+                )
+                return cur.fetchall()
+
+
+# ─── Operaciones de Consultoría ───────────────────────────────────────────
+
+class RepositorioOperacionConsultoria:
+    def __init__(self, pg_url: Optional[str] = None):
+        self._url = pg_url or PG_URL
+
+    def _conn(self):
+        return psycopg.connect(self._url, row_factory=dict_row)
+
+    def crear(self, operacion: _OperacionConsultoria) -> _OperacionConsultoria:
+        with self._conn() as conn:
+            with conn.cursor() as cur:
+                cur.execute(
+                    """INSERT INTO operaciones_consultoria
+                    (operacion_id, nombre, subdominio_iae_codigo, tipo_operacion,
+                     tercero_id, fecha, importe_base_centimos, tipo_iva_centimos,
+                     estado, observaciones, arquetipo_id)
+                    VALUES (%s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s)
+                    ON CONFLICT (operacion_id) DO NOTHING""",
+                    (operacion.operacion_id, operacion.nombre,
+                     operacion.subdominio_iae_codigo, operacion.tipo_operacion,
+                     operacion.tercero_id, operacion.fecha,
+                     operacion.importe_base_centimos, operacion.tipo_iva_centimos,
+                     operacion.estado, operacion.observaciones,
+                     operacion.arquetipo_id),
+                )
+            conn.commit()
+        return operacion
+
+    def obtener(self, operacion_id: str) -> Optional[dict]:
+        with self._conn() as conn:
+            with conn.cursor() as cur:
+                cur.execute(
+                    "SELECT * FROM operaciones_consultoria WHERE operacion_id = %s",
+                    (operacion_id,),
+                )
+                return cur.fetchone()
+
+    def listar(self, estado: str | None = None) -> list[dict]:
+        with self._conn() as conn:
+            with conn.cursor() as cur:
+                if estado is None:
+                    cur.execute("SELECT * FROM operaciones_consultoria ORDER BY fecha DESC")
+                else:
+                    cur.execute(
+                        "SELECT * FROM operaciones_consultoria WHERE estado = %s ORDER BY fecha DESC",
+                        (estado,),
+                    )
+                return cur.fetchall()
+
+
+class RepositorioLineaConsultoria:
+    def __init__(self, pg_url: Optional[str] = None):
+        self._url = pg_url or PG_URL
+
+    def _conn(self):
+        return psycopg.connect(self._url, row_factory=dict_row)
+
+    def crear(self, linea: _LineaConsultoria) -> _LineaConsultoria:
+        with self._conn() as conn:
+            with conn.cursor() as cur:
+                cur.execute(
+                    """INSERT INTO lineas_consultoria
+                    (linea_id, operacion_id, concepto, cantidad,
+                     precio_unitario, tipo_iva)
+                    VALUES (%s, %s, %s, %s, %s, %s)
+                    ON CONFLICT (linea_id) DO NOTHING""",
+                    (linea.linea_id, linea.operacion_id, linea.concepto,
+                     linea.cantidad_centimos, linea.precio_unitario_centimos,
+                     linea.tipo_iva_centimos),
+                )
+            conn.commit()
+        return linea
+
+    def listar_por_operacion(self, operacion_id: str) -> list[dict]:
+        with self._conn() as conn:
+            with conn.cursor() as cur:
+                cur.execute(
+                    "SELECT * FROM lineas_consultoria WHERE operacion_id = %s ORDER BY linea_id",
+                    (operacion_id,),
+                )
+                return cur.fetchall()
+
+
+# ─── Operaciones de Turismo ───────────────────────────────────────────────
+
+class RepositorioOperacionTurismo:
+    def __init__(self, pg_url: Optional[str] = None):
+        self._url = pg_url or PG_URL
+
+    def _conn(self):
+        return psycopg.connect(self._url, row_factory=dict_row)
+
+    def crear(self, operacion: _OperacionTurismo) -> _OperacionTurismo:
+        with self._conn() as conn:
+            with conn.cursor() as cur:
+                cur.execute(
+                    """INSERT INTO operaciones_turismo
+                    (operacion_id, nombre, subdominio_iae_codigo, tipo_operacion,
+                     tercero_id, fecha, importe_base_centimos, tipo_iva_centimos,
+                     estado, observaciones, arquetipo_id)
+                    VALUES (%s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s)
+                    ON CONFLICT (operacion_id) DO NOTHING""",
+                    (operacion.operacion_id, operacion.nombre,
+                     operacion.subdominio_iae_codigo, operacion.tipo_operacion,
+                     operacion.tercero_id, operacion.fecha,
+                     operacion.importe_base_centimos, operacion.tipo_iva_centimos,
+                     operacion.estado, operacion.observaciones,
+                     operacion.arquetipo_id),
+                )
+            conn.commit()
+        return operacion
+
+    def obtener(self, operacion_id: str) -> Optional[dict]:
+        with self._conn() as conn:
+            with conn.cursor() as cur:
+                cur.execute(
+                    "SELECT * FROM operaciones_turismo WHERE operacion_id = %s",
+                    (operacion_id,),
+                )
+                return cur.fetchone()
+
+    def listar(self, estado: str | None = None) -> list[dict]:
+        with self._conn() as conn:
+            with conn.cursor() as cur:
+                if estado is None:
+                    cur.execute("SELECT * FROM operaciones_turismo ORDER BY fecha DESC")
+                else:
+                    cur.execute(
+                        "SELECT * FROM operaciones_turismo WHERE estado = %s ORDER BY fecha DESC",
+                        (estado,),
+                    )
+                return cur.fetchall()
+
+
+class RepositorioLineaTurismo:
+    def __init__(self, pg_url: Optional[str] = None):
+        self._url = pg_url or PG_URL
+
+    def _conn(self):
+        return psycopg.connect(self._url, row_factory=dict_row)
+
+    def crear(self, linea: _LineaTurismo) -> _LineaTurismo:
+        with self._conn() as conn:
+            with conn.cursor() as cur:
+                cur.execute(
+                    """INSERT INTO lineas_turismo
+                    (linea_id, operacion_id, concepto, cantidad,
+                     precio_unitario, tipo_iva)
+                    VALUES (%s, %s, %s, %s, %s, %s)
+                    ON CONFLICT (linea_id) DO NOTHING""",
+                    (linea.linea_id, linea.operacion_id, linea.concepto,
+                     linea.cantidad_centimos, linea.precio_unitario_centimos,
+                     linea.tipo_iva_centimos),
+                )
+            conn.commit()
+        return linea
+
+    def listar_por_operacion(self, operacion_id: str) -> list[dict]:
+        with self._conn() as conn:
+            with conn.cursor() as cur:
+                cur.execute(
+                    "SELECT * FROM lineas_turismo WHERE operacion_id = %s ORDER BY linea_id",
+                    (operacion_id,),
+                )
+                return cur.fetchall()
+
+
 # ─── Proyecto ──────────────────────────────────────────────────────────────
 
 class RepositorioTipoProyecto:
@@ -2850,4 +3720,237 @@ class RepositorioAsientoPartidaObra:
                     (obra_id,),
                 )
                 return cur.fetchall()
+
+
+# ─── Programación CPM ──────────────────────────────────────────────────────
+
+class RepositorioActividadProgramada:
+    def __init__(self, pg_url: Optional[str] = None):
+        self._url = pg_url or PG_URL
+
+    def _conn(self):
+        return psycopg.connect(self._url, row_factory=dict_row)
+
+    def crear(self, actividad: ActividadProgramadaCustodia) -> ActividadProgramadaCustodia:
+        with self._conn() as conn:
+            with conn.cursor() as cur:
+                cur.execute(
+                    """INSERT INTO actividad_programada
+                    (actividad_id, nombre, tipo_actividad, subdominio_iae_codigo,
+                     duracion_horas, duracion_unidad, fecha_inicio_plan,
+                     fecha_fin_plan, fecha_inicio_real, fecha_fin_real, estado,
+                     prioridad, es_critico, holgura_total, holgura_libre,
+                     fecha_inicio_temprano, fecha_fin_temprano,
+                     fecha_inicio_tardio, fecha_fin_tardia, observaciones)
+                    VALUES (%s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s,
+                            %s, %s, %s, %s, %s, %s, %s, %s)
+                    ON CONFLICT (actividad_id) DO NOTHING""",
+                    (
+                        actividad.actividad_id, actividad.nombre,
+                        actividad.tipo_actividad, actividad.subdominio_iae_codigo,
+                        actividad.duracion_horas, actividad.duracion_unidad,
+                        actividad.fecha_inicio_plan, actividad.fecha_fin_plan,
+                        actividad.fecha_inicio_real, actividad.fecha_fin_real,
+                        actividad.estado, actividad.prioridad,
+                        actividad.es_critico, actividad.holgura_total,
+                        actividad.holgura_libre,
+                        actividad.fecha_inicio_temprano,
+                        actividad.fecha_fin_temprano,
+                        actividad.fecha_inicio_tardio,
+                        actividad.fecha_fin_tardia,
+                        actividad.observaciones,
+                    ),
+                )
+            conn.commit()
+        return actividad
+
+    def obtener(self, actividad_id: str) -> Optional[dict]:
+        with self._conn() as conn:
+            with conn.cursor() as cur:
+                cur.execute(
+                    "SELECT * FROM actividad_programada WHERE actividad_id = %s",
+                    (actividad_id,),
+                )
+                return cur.fetchone()
+
+    def listar(self, estado: str | None = None) -> list[dict]:
+        with self._conn() as conn:
+            with conn.cursor() as cur:
+                if estado is None:
+                    cur.execute(
+                        "SELECT * FROM actividad_programada ORDER BY nombre"
+                    )
+                else:
+                    cur.execute(
+                        "SELECT * FROM actividad_programada WHERE estado = %s ORDER BY nombre",
+                        (estado,),
+                    )
+                return cur.fetchall()
+
+    def actualizar(self, actividad: ActividadProgramadaCustodia) -> ActividadProgramadaCustodia:
+        with self._conn() as conn:
+            with conn.cursor() as cur:
+                cur.execute(
+                    """UPDATE actividad_programada SET
+                    nombre = %s, tipo_actividad = %s,
+                    subdominio_iae_codigo = %s, duracion_horas = %s,
+                    duracion_unidad = %s, fecha_inicio_plan = %s,
+                    fecha_fin_plan = %s, fecha_inicio_real = %s,
+                    fecha_fin_real = %s, estado = %s, prioridad = %s,
+                    es_critico = %s, holgura_total = %s, holgura_libre = %s,
+                    fecha_inicio_temprano = %s, fecha_fin_temprano = %s,
+                    fecha_inicio_tardio = %s, fecha_fin_tardia = %s,
+                    observaciones = %s
+                    WHERE actividad_id = %s""",
+                    (
+                        actividad.nombre, actividad.tipo_actividad,
+                        actividad.subdominio_iae_codigo, actividad.duracion_horas,
+                        actividad.duracion_unidad,
+                        actividad.fecha_inicio_plan, actividad.fecha_fin_plan,
+                        actividad.fecha_inicio_real, actividad.fecha_fin_real,
+                        actividad.estado, actividad.prioridad,
+                        actividad.es_critico, actividad.holgura_total,
+                        actividad.holgura_libre,
+                        actividad.fecha_inicio_temprano,
+                        actividad.fecha_fin_temprano,
+                        actividad.fecha_inicio_tardio,
+                        actividad.fecha_fin_tardia,
+                        actividad.observaciones,
+                        actividad.actividad_id,
+                    ),
+                )
+            conn.commit()
+        return actividad
+
+
+class RepositorioPrecedenciaActividad:
+    def __init__(self, pg_url: Optional[str] = None):
+        self._url = pg_url or PG_URL
+
+    def _conn(self):
+        return psycopg.connect(self._url, row_factory=dict_row)
+
+    def crear(self, prelacion: PrecedenciaActividadCustodia) -> PrecedenciaActividadCustodia:
+        with self._conn() as conn:
+            with conn.cursor() as cur:
+                cur.execute(
+                    """INSERT INTO precedencia_actividad
+                    (prelacion_id, actividad_origen_id, actividad_destino_id,
+                     tipo_prelacion, retardo_horas, porcentaje_superposicion,
+                     obligatoria)
+                    VALUES (%s, %s, %s, %s, %s, %s, %s)
+                    ON CONFLICT (prelacion_id) DO NOTHING""",
+                    (
+                        prelacion.prelacion_id,
+                        prelacion.actividad_origen_id,
+                        prelacion.actividad_destino_id,
+                        prelacion.tipo_prelacion,
+                        prelacion.retardo_horas,
+                        prelacion.porcentaje_superposicion,
+                        prelacion.obligatoria,
+                    ),
+                )
+            conn.commit()
+        return prelacion
+
+    def obtener(self, prelacion_id: str) -> Optional[dict]:
+        with self._conn() as conn:
+            with conn.cursor() as cur:
+                cur.execute(
+                    "SELECT * FROM precedencia_actividad WHERE prelacion_id = %s",
+                    (prelacion_id,),
+                )
+                return cur.fetchone()
+
+    def listar_por_actividad(self, actividad_id: str) -> list[dict]:
+        """Devuelve todas las prelaciones donde la actividad es origen o destino."""
+        with self._conn() as conn:
+            with conn.cursor() as cur:
+                cur.execute(
+                    """SELECT * FROM precedencia_actividad
+                    WHERE actividad_origen_id = %s OR actividad_destino_id = %s
+                    ORDER BY actividad_origen_id, actividad_destino_id""",
+                    (actividad_id, actividad_id),
+                )
+                return cur.fetchall()
+
+    def listar_sucesores(self, actividad_id: str) -> list[dict]:
+        with self._conn() as conn:
+            with conn.cursor() as cur:
+                cur.execute(
+                    """SELECT * FROM precedencia_actividad
+                    WHERE actividad_origen_id = %s ORDER BY actividad_destino_id""",
+                    (actividad_id,),
+                )
+                return cur.fetchall()
+
+    def listar_predecesores(self, actividad_id: str) -> list[dict]:
+        with self._conn() as conn:
+            with conn.cursor() as cur:
+                cur.execute(
+                    """SELECT * FROM precedencia_actividad
+                    WHERE actividad_destino_id = %s ORDER BY actividad_origen_id""",
+                    (actividad_id,),
+                )
+                return cur.fetchall()
+
+    def eliminar(self, prelacion_id: str) -> bool:
+        with self._conn() as conn:
+            with conn.cursor() as cur:
+                cur.execute(
+                    "DELETE FROM precedencia_actividad WHERE prelacion_id = %s",
+                    (prelacion_id,),
+                )
+            conn.commit()
+            return cur.rowcount > 0
+
+
+class RepositorioHito:
+    def __init__(self, pg_url: Optional[str] = None):
+        self._url = pg_url or PG_URL
+
+    def _conn(self):
+        return psycopg.connect(self._url, row_factory=dict_row)
+
+    def crear(self, hito: HitoCustodia) -> HitoCustodia:
+        with self._conn() as conn:
+            with conn.cursor() as cur:
+                cur.execute(
+                    """INSERT INTO hito
+                    (hito_id, nombre, actividad_id, tipo,
+                     fecha_planificada, fecha_real, critico)
+                    VALUES (%s, %s, %s, %s, %s, %s, %s)
+                    ON CONFLICT (hito_id) DO NOTHING""",
+                    (
+                        hito.hito_id, hito.nombre, hito.actividad_id,
+                        hito.tipo, hito.fecha_planificada, hito.fecha_real,
+                        hito.critico,
+                    ),
+                )
+            conn.commit()
+        return hito
+
+    def obtener(self, hito_id: str) -> Optional[dict]:
+        with self._conn() as conn:
+            with conn.cursor() as cur:
+                cur.execute(
+                    "SELECT * FROM hito WHERE hito_id = %s", (hito_id,),
+                )
+                return cur.fetchone()
+
+    def listar_por_actividad(self, actividad_id: str) -> list[dict]:
+        with self._conn() as conn:
+            with conn.cursor() as cur:
+                cur.execute(
+                    "SELECT * FROM hito WHERE actividad_id = %s ORDER BY fecha_planificada",
+                    (actividad_id,),
+                )
+                return cur.fetchall()
+
+    def listar(self) -> list[dict]:
+        with self._conn() as conn:
+            with conn.cursor() as cur:
+                cur.execute("SELECT * FROM hito ORDER BY fecha_planificada")
+                return cur.fetchall()
+
 

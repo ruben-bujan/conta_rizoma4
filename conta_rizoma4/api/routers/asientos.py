@@ -9,9 +9,10 @@ from typing import Optional
 from fastapi import APIRouter, HTTPException, Query, Depends
 from pydantic import BaseModel
 
-from ..schemas import AsientoIn, AsientoOut, LineaOut
+from ..schemas import AsientoIn, AsientoOut, LineaIn, LineaOut
 from ...partida_doble import RepositorioAsiento
 from ...partida_doble.backend import BackendPostgres
+from ...partida_doble.modelo import Linea, PartidaDobleError
 from ...actos.catalogo import obtener as obtener_acto
 from ...custodia.casos_rizoma4 import RepositorioCasoRizoma4, CasoRizoma4Error
 from .auth import requerir_usuario, requerir_roles
@@ -216,19 +217,78 @@ def crear_asiento(
     from ...partida_doble.creacion import crear_asiento
     metadatos = dict(acto.metadatos or {})
     metadatos["caso_id"] = caso_id
+
+    # Usar líneas personalizadas si se proporcionan, si no las del código_acto.
+    if entrada.lineas is not None:
+        lineas_usar = [
+            Linea(cuenta_pgc=l.cuenta_pgc, debe_centimos=l.debe_centimos, haber_centimos=l.haber_centimos)
+            for l in entrada.lineas
+        ]
+    else:
+        lineas_usar = list(acto.lineas)
+
+    total_debe = sum(l.debe_centimos for l in lineas_usar)
+    total_haber = sum(l.haber_centimos for l in lineas_usar)
+    if total_debe != total_haber:
+        raise HTTPException(
+            status_code=400,
+            detail=f"Asiento descuadrado: debe={total_debe} != haber={total_haber}",
+        )
+
     acto = crear_asiento(
         indice=acto.indice,
         fecha=acto.fecha,
         concepto=acto.concepto,
-        lineas=list(acto.lineas),
+        lineas=lineas_usar,
         hash_previo=acto.hash_previo,
         metadatos=metadatos,
     )
 
-    # 5. Persistir asiento y destino en la misma inserción.
-    from ...partida_doble.persistencia import guardar_asiento
+    # 5. Persistir asiento y custodia en una sola transacción atómica.
+    import psycopg
+    from ...partida_doble.persistencia import (
+        guardar_asiento, PG_URL,
+    )
+
+    docs_a_vincular = set(entrada.documentos_refs)
+    if entrada.documento_ref:
+        docs_a_vincular.add(entrada.documento_ref)
+
     try:
-        guardar_asiento(acto, empresa_id=entrada.empresa_id, caso_id=caso_id)
+        with psycopg.connect(PG_URL) as conn:
+            with conn.cursor() as cur:
+                guardar_asiento(
+                    acto,
+                    empresa_id=entrada.empresa_id,
+                    caso_id=caso_id,
+                    cur=cur,
+                )
+
+                cur.execute(
+                    """
+                    UPDATE asiento_contable
+                    SET obra_id = %s, operario_creador = %s,
+                        lease_id = %s, estado = %s,
+                        documento_ref = %s
+                    WHERE empresa_id = %s AND indice = %s
+                    """,
+                    (entrada.obra_id, entrada.creado_por,
+                     entrada.lease_id, "BORRADOR",
+                     entrada.documento_ref, entrada.empresa_id, indice),
+                )
+
+                # Inserción en la tabla puente N:M asiento_documentos (H-15)
+                for doc_hash in docs_a_vincular:
+                    cur.execute(
+                        """
+                        INSERT INTO asiento_documentos (empresa_id, asiento_indice, documento_id)
+                        SELECT %s, %s, id FROM documentos
+                        WHERE empresa_id = %s AND hash_cas = %s
+                        ON CONFLICT DO NOTHING
+                        """,
+                        (entrada.empresa_id, indice, entrada.empresa_id, doc_hash)
+                    )
+            conn.commit()
     except Exception as exc:
         # La FK/trigger es la última barrera frente a una desasociación
         # concurrente entre la validación API y la inserción.
@@ -239,42 +299,6 @@ def crear_asiento(
                 detail="La asociación empresa-caso dejó de estar activa antes de guardar el asiento",
             ) from exc
         raise
-
-    # 5. Actualizar campos de custodia y registrar relación N:M en asiento_documentos (H-15)
-    import psycopg
-    from ...partida_doble.persistencia import PG_URL
-
-    docs_a_vincular = set(entrada.documentos_refs)
-    if entrada.documento_ref:
-        docs_a_vincular.add(entrada.documento_ref)
-
-    with psycopg.connect(PG_URL) as conn:
-        with conn.cursor() as cur:
-            cur.execute(
-                """
-                UPDATE asiento_contable
-                SET obra_id = %s, operario_creador = %s,
-                    lease_id = %s, estado = %s,
-                    documento_ref = %s
-                WHERE empresa_id = %s AND indice = %s
-                """,
-                (entrada.obra_id, entrada.creado_por,
-                 entrada.lease_id, "BORRADOR",
-                 entrada.documento_ref, entrada.empresa_id, indice),
-            )
-
-            # Inserción en la tabla puente N:M asiento_documentos (H-15)
-            for doc_hash in docs_a_vincular:
-                cur.execute(
-                    """
-                    INSERT INTO asiento_documentos (empresa_id, asiento_indice, documento_id)
-                    SELECT %s, %s, id FROM documentos
-                    WHERE empresa_id = %s AND hash_cas = %s
-                    ON CONFLICT DO NOTHING
-                    """,
-                    (entrada.empresa_id, indice, entrada.empresa_id, doc_hash)
-                )
-        conn.commit()
 
     # 6. Marcar lease como USADO
     if lease:
@@ -441,13 +465,34 @@ def rizomizar(
     return {"ok": True, "estado": "RIZOMIZADO" if entrada.ok else "EN_CUARENTENA"}
 
 
-    # 2. Calcular índice y hash previo.
-    # El índice es SIEMPRE el siguiente libre por orden de registro. Tras elegir
-    # la Ruta B (cadena ordenada por índice), la posición en la cadena ES el
-    # índice: no admite huecos ni reservas de posición por adelantado.
-    # Mismo criterio que backend.py, cli_pd.py y los demos.
-    ultimo_idx = repo.ultimo_indice()
-    indice = ultimo_idx + 1
-    ultimo_data = repo.obtener(ultimo_idx) if ultimo_idx >= 0 else None
-    from ...operativo.asiento import GENESIS
-    hash_previo = ultimo_data["hash"] if ultimo_data else GENESIS
+class RevertirIn(BaseModel):
+    motivo: str
+    actor: Optional[str] = None
+
+
+@router.post("/{indice}/revertir")
+def revertir(
+    indice: int,
+    entrada: RevertirIn,
+    usuario: dict = Depends(requerir_roles("admin")),
+    empresa_id: Optional[str] = Query(None),
+):
+    target_empresa = empresa_id if (usuario.get("rol") == "admin" and empresa_id) else usuario.get("empresa_id")
+    if not target_empresa:
+        raise HTTPException(status_code=403, detail="Usuario sin empresa asociada en el token")
+
+    actor_id = str(entrada.actor or usuario.get("sub") or usuario.get("usuario_id") or "")
+    if not actor_id:
+        raise HTTPException(status_code=401, detail="El usuario autenticado no tiene identidad")
+
+    try:
+        nuevo_indice = revertir_asiento(
+            indice_original=indice,
+            motivo=entrada.motivo,
+            actor=actor_id,
+            empresa_id=target_empresa,
+        )
+    except ValueError as e:
+        raise HTTPException(status_code=404, detail=str(e))
+
+    return {"ok": True, "indice_reversion": nuevo_indice, "estado": "REVERTIDO"}

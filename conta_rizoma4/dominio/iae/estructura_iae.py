@@ -199,6 +199,66 @@ SUBDOMINIOS_IAE: dict[str, SubdominioIAE] = {
         nombre="Jurídico / Servicios Legales",
         descripcion="Dominio no económico: servicios jurídicos y abogacía",
     ),
+    "A": SubdominioIAE(
+        codigo="A",
+        dominio_codigo="0",
+        nombre="Agricultura / Sector primario",
+        descripcion="Dominio no económico: agricultura, cosechas, subvenciones PAC",
+    ),
+    "E": SubdominioIAE(
+        codigo="E",
+        dominio_codigo="0",
+        nombre="Educación / Servicios docentes",
+        descripcion="Dominio no económico: centros educativos, matrículas, subvenciones educativas",
+    ),
+    "S": SubdominioIAE(
+        codigo="S",
+        dominio_codigo="0",
+        nombre="Sanidad privada / Servicios sanitarios",
+        descripcion="Dominio no económico: clínicas privadas, hospitalización, servicios sanitarios no concertados",
+    ),
+    "M": SubdominioIAE(
+        codigo="M",
+        dominio_codigo="0",
+        nombre="Inmobiliario / Compraventa y alquiler de inmuebles",
+        descripcion="Dominio no económico: inmobiliario, compraventa de inmuebles, comunidades de propietarios",
+    ),
+    "H": SubdominioIAE(
+        codigo="H",
+        dominio_codigo="0",
+        nombre="Hostelería / Restaurantes y hoteles",
+        descripcion="Dominio no económico: restaurantes, hoteles, catering",
+    ),
+    "G": SubdominioIAE(
+        codigo="G",
+        dominio_codigo="0",
+        nombre="Logística / Almacenamiento y distribución",
+        descripcion="Dominio no económico: almacenamiento, distribución, logística integral",
+    ),
+    "R": SubdominioIAE(
+        codigo="R",
+        dominio_codigo="0",
+        nombre="Energía renovable / Parques eólicos y solares",
+        descripcion="Dominio no económico: parques eólicos, solares, autoconsumo",
+    ),
+    "T": SubdominioIAE(
+        codigo="T",
+        dominio_codigo="0",
+        nombre="Tecnología SaaS / Software como servicio",
+        descripcion="Dominio no económico: software como servicio, licencias, cloud computing",
+    ),
+    "V": SubdominioIAE(
+        codigo="V",
+        dominio_codigo="0",
+        nombre="Consultoría / Servicios empresariales",
+        descripcion="Dominio no económico: consultoría empresarial, auditoría, asesoría",
+    ),
+    "W": SubdominioIAE(
+        codigo="W",
+        dominio_codigo="0",
+        nombre="Turismo / Agencias y operadores turísticos",
+        descripcion="Dominio no económico: agencias de viajes, operadores turísticos, guías",
+    ),
 }
 
 

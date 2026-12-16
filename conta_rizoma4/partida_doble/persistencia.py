@@ -5,7 +5,7 @@ from __future__ import annotations
 import json
 import os
 from datetime import date, datetime, timezone
-from typing import Optional
+from typing import Any, Optional
 
 import psycopg
 from psycopg.errors import UniqueViolation
@@ -65,20 +65,30 @@ def guardar_asiento(
     pg_url: Optional[str] = None,
     empresa_id: str = "default",
     caso_id: Optional[str] = None,
+    cur: Optional[Any] = None,
 ) -> None:
     """Inserta el asiento y sus lineas. Idempotente real por (empresa_id, indice).
 
     Si el asiento ya existe con el MISMO hash, no hace nada (éxito idempotente).
     Si existe con un hash DISTINTO, lanza UniqueViolation (conflicto de datos).
+
+    Si se pasa ``cur``, se usa ese cursor y no se abre conexión propia ni se
+    hace commit, permitiendo incluir el asiento en una transacción más grande.
     """
     if not empresa_id or not empresa_id.strip():
         raise ValueError("empresa_id no puede estar vacio")
     
     url = pg_url or PG_URL
+
+    if cur is not None:
+        _bloquear_empresa(cur, empresa_id)
+        _guardar_en_cursor(cur, acto, empresa_id, caso_id)
+        return
+
     with psycopg.connect(url) as conn:
-        with conn.cursor() as cur:
-            _bloquear_empresa(cur, empresa_id)
-            _guardar_en_cursor(cur, acto, empresa_id, caso_id)
+        with conn.cursor() as cur_local:
+            _bloquear_empresa(cur_local, empresa_id)
+            _guardar_en_cursor(cur_local, acto, empresa_id, caso_id)
         conn.commit()
 
 

@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>PERT - Diagrama de Gantt del Proyecto</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: 'Segoe UI', system-ui, -apple-system, sans-serif; background: #f8fafc; color: #1e293b; padding: 24px; }
+  h1 { font-size: 22px; margin-bottom: 8px; color: #0f172a; }
+  .subtitle { font-size: 14px; color: #64748b; margin-bottom: 24px; }
+  .gantt-container { max-width: 1100px; margin: 0 auto; background: #ffffff; border-radius: 12px; border: 1px solid #e2e8f0; overflow: hidden; display: block; }
+  svg { width: 100%; height: 620px; background: #ffffff; display: block; }
+  .axis-line { stroke: #94a3b8; stroke-width: 1; }
+  .grid-line { stroke: #f1f5f9; stroke-width: 1; }
+  .month-label { font-size: 11px; fill: #64748b; text-anchor: middle; }
+  .year-label { font-size: 12px; font-weight: 700; fill: #475569; text-anchor: middle; }
+  .row-label { font-size: 13px; fill: #334155; font-weight: 600; text-anchor: end; dominant-baseline: middle; }
+  .bar { rx: 4; ry: 4; }
+  .bar.critical { fill: #ef4444; }
+  .bar.normal { fill: #94a3b8; }
+  .milestone { fill: #f59e0b; stroke: #b45309; stroke-width: 1.5; }
+  .dep-line { fill: none; stroke: #cbd5e1; stroke-width: 1.5; stroke-dasharray: 4 2; marker-end: url(#dep-arrow); }
+  .dep-line.critical { stroke: #dc2626; stroke-dasharray: 6 3; }
+  .legend { margin-top: 16px; display: flex; gap: 18px; justify-content: center; flex-wrap: wrap; }
+  .legend-item { display: flex; align-items: center; gap: 7px; font-size: 13px; color: #475569; }
+  .legend-box { width: 14px; height: 14px; border-radius: 3px; border: 1px solid #cbd5e1; }
+  .stats { margin-top: 16px; background: #ffffff; border: 1px solid #e2e8f0; border-radius: 10px; padding: 16px; max-width: 1100px; margin-left: auto; margin-right: auto; }
+  .stats-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 12px; }
+  .stat-card { background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 8px; padding: 12px; }
+  .stat-value { font-size: 18px; font-weight: 700; color: #0f172a; }
+  .stat-label { font-size: 12px; color: #64748b; margin-top: 4px; }
+
+</style>
+</head>
+<body>
+<h1>PERT — Diagrama de Gantt</h1>
+<p class="subtitle">Construcción de Edificio Residencial - Fase 1 · Cronograma con camino crítico y hitos</p>
+<div class="gantt-container">
+  <svg viewBox="0 0 1100 620" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <marker id="dep-arrow" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto">
+        <polygon points="0 0, 8 3, 0 6" fill="#94a3b8" />
+      </marker>
+      <marker id="dep-arrow-crit" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto">
+        <polygon points="0 0, 8 3, 0 6" fill="#dc2626" />
+      </marker>
+    </defs>
+    <text x="120" y="25" class="year-label" text-anchor="middle">2025</text>
+    <text x="1050" y="25" class="year-label" text-anchor="middle">2025</text>
+  <text x="41" y="25" class="year-label" text-anchor="middle">2025</text>
+  <text x="41" y="42" class="month-label" text-anchor="middle">Ene</text>  <text x="530" y="42" class="month-label" text-anchor="middle">Feb</text>  <text x="971" y="42" class="month-label" text-anchor="middle">Mar</text>
+  <line class="grid-line" x1="41" y1="60" x2="41" y2="560" />  <line class="grid-line" x1="530" y1="60" x2="530" y2="560" />  <line class="grid-line" x1="971" y1="60" x2="971" y2="560" />  <line class="axis-line" x1="120" y1="60" x2="1050" y2="60" />
+    <rect class="bar critical" x="120" y="95" width="63" height="30" />
+      <text x="100" y="114" class="row-label">ACT-001 Estudio de suelos y cimentación</text>    <rect class="bar critical" x="199" y="139" width="142" height="30" />
+      <text x="100" y="158" class="row-label">ACT-002 Estructura de hormigón planta baja</text>    <rect class="bar critical" x="356" y="183" width="221" height="30" />
+      <text x="100" y="202" class="row-label">ACT-003 Estructura de hormigón plantas 1-3</text>    <rect class="bar critical" x="593" y="227" width="110" height="30" />
+      <text x="100" y="246" class="row-label">ACT-004 Cerramientos y fachadas</text>    <rect class="bar critical" x="719" y="271" width="79" height="30" />
+      <text x="100" y="290" class="row-label">ACT-005 Instalaciones eléctricas</text>    <rect class="bar normal" x="719" y="315" width="63" height="30" />
+      <text x="100" y="334" class="row-label">ACT-006 Instalaciones de fontanería y saneamiento</text>    <rect class="bar critical" x="814" y="359" width="79" height="30" />
+      <text x="100" y="378" class="row-label">ACT-007 Revestimientos interiores y solados</text>    <rect class="bar critical" x="908" y="403" width="47" height="30" />
+      <text x="100" y="422" class="row-label">ACT-008 Carpintería y acabados</text>    <rect class="bar critical" x="971" y="447" width="32" height="30" />
+      <text x="100" y="466" class="row-label">ACT-009 Pintura y acabados finales</text>    <rect class="bar critical" x="1018" y="491" width="16" height="30" />
+      <text x="100" y="510" class="row-label">ACT-010 Limpieza final y entrega de llaves</text>
+    <path class="milestone" d="M 183.05084745762713 104 L 189.05084745762713 110 L 183.05084745762713 116 L 177.05084745762713 110 Z" />    <path class="milestone" d="M 577.1186440677966 192 L 583.1186440677966 198 L 577.1186440677966 204 L 571.1186440677966 198 Z" />    <path class="milestone" d="M 782.0338983050848 324 L 788.0338983050848 330 L 782.0338983050848 336 L 776.0338983050848 330 Z" />    <path class="milestone" d="M 1034.2372881355932 500 L 1040.2372881355932 506 L 1034.2372881355932 512 L 1028.2372881355932 506 Z" />
+  <path class="dep_line critical" d="M 183 110 Q 191 132 199 154" stroke="#dc2626" stroke-width="1.5" fill="none" marker-end="url(#dep-arrow-crit)" />  <path class="dep_line critical" d="M 341 154 Q 349 176 356 198" stroke="#dc2626" stroke-width="1.5" fill="none" marker-end="url(#dep-arrow-crit)" />  <path class="dep_line critical" d="M 341 154 Q 467 198 593 242" stroke="#dc2626" stroke-width="1.5" fill="none" marker-end="url(#dep-arrow-crit)" />  <path class="dep_line critical" d="M 577 198 Q 585 220 593 242" stroke="#dc2626" stroke-width="1.5" fill="none" marker-end="url(#dep-arrow-crit)" />  <path class="dep_line critical" d="M 577 198 Q 648 242 719 286" stroke="#dc2626" stroke-width="1.5" fill="none" marker-end="url(#dep-arrow-crit)" />  <path class="dep_line normal" d="M 577 198 Q 648 264 719 330" stroke="#cbd5e1" stroke-width="1.5" fill="none" marker-end="url(#dep-arrow)" />  <path class="dep_line critical" d="M 703 242 Q 711 264 719 286" stroke="#dc2626" stroke-width="1.5" fill="none" marker-end="url(#dep-arrow-crit)" />  <path class="dep_line normal" d="M 703 242 Q 711 286 719 330" stroke="#cbd5e1" stroke-width="1.5" fill="none" marker-end="url(#dep-arrow)" />  <path class="dep_line critical" d="M 798 286 Q 806 330 814 374" stroke="#dc2626" stroke-width="1.5" fill="none" marker-end="url(#dep-arrow-crit)" />  <path class="dep_line normal" d="M 782 330 Q 798 352 814 374" stroke="#cbd5e1" stroke-width="1.5" fill="none" marker-end="url(#dep-arrow)" />  <path class="dep_line critical" d="M 892 374 Q 900 396 908 418" stroke="#dc2626" stroke-width="1.5" fill="none" marker-end="url(#dep-arrow-crit)" />  <path class="dep_line critical" d="M 955 418 Q 963 440 971 462" stroke="#dc2626" stroke-width="1.5" fill="none" marker-end="url(#dep-arrow-crit)" />  <path class="dep_line critical" d="M 1003 462 Q 1011 484 1018 506" stroke="#dc2626" stroke-width="1.5" fill="none" marker-end="url(#dep-arrow-crit)" />
+  </svg>
+</div>
+<div class="legend">
+  <div class="legend-item"><div class="legend-box" style="background:#ef4444;border-color:#dc2626"></div><span>Actividad crítica</span></div>
+  <div class="legend-item"><div class="legend-box" style="background:#94a3b8;border-color:#64748b"></div><span>Actividad no crítica</span></div>
+  <div class="legend-item"><span style="font-size:14px">◆</span> <span>Hito</span></div>
+  <div class="legend-item"><span style="font-size:10px;color:#dc2626">━━━━</span> <span>Dependencia crítica</span></div>
+  <div class="legend-item"><span style="font-size:10px;color:#cbd5e1">- - - -</span> <span>Dependencia no crítica</span></div>
+</div>
+<div class="stats">
+  <div class="stats-grid">
+    <div class="stat-card"><div class="stat-value">10</div><div class="stat-label">Actividades</div></div>
+    <div class="stat-card"><div class="stat-value">59 d</div><div class="stat-label">Duración crítica total</div></div>
+    <div class="stat-card"><div class="stat-value">2025-03-05</div><div class="stat-label">Fecha fin prevista</div></div>
+    <div class="stat-card"><div class="stat-value">1</div><div class="stat-label">Con holgura</div></div>
+    <div class="stat-card"><div class="stat-value">2025-01-06</div><div class="stat-label">Fecha inicio</div></div>
+    <div class="stat-card"><div class="stat-value">~1 meses</div><div class="stat-label">Duración calendario</div></div>
+  </div>
+</div>
+</body>
+</html>

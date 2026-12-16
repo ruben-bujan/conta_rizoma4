@@ -21,7 +21,7 @@ class DesviacionPartida:
     """Desviación de una partida de presupuesto vs ejecutado/certificado."""
 
     partida_id: str
-    obra_id: str
+    actividad_id: str
     proyecto_id: Optional[str] = None
     codigo_capitulo: str = ""
     descripcion: str = ""
@@ -62,16 +62,16 @@ class DesviacionPartida:
     def __post_init__(self) -> None:
         if not self.partida_id:
             raise ValueError("partida_id es obligatorio")
-        if not self.obra_id:
-            raise ValueError("obra_id es obligatorio")
+        if not self.actividad_id:
+            raise ValueError("actividad_id es obligatorio")
 
 
 @dataclass
-class ResumenObra:
-    """Resumen comparativo de una obra completa."""
+class ResumenActividad:
+    """Resumen comparativo de una actividad completa."""
 
-    obra_id: str
-    nombre_obra: str
+    actividad_id: str
+    nombre_actividad: str
     proyecto_id: Optional[str] = None
 
     importe_presupuestado_total: Decimal = Decimal("0")
@@ -92,10 +92,10 @@ class ResumenObra:
     fecha_calculo: Optional[date] = None
 
     def __post_init__(self) -> None:
-        if not self.obra_id:
-            raise ValueError("obra_id es obligatorio")
-        if not self.nombre_obra:
-            raise ValueError("nombre_obra es obligatorio")
+        if not self.actividad_id:
+            raise ValueError("actividad_id es obligatorio")
+        if not self.nombre_actividad:
+            raise ValueError("nombre_actividad es obligatorio")
 
 
 @dataclass

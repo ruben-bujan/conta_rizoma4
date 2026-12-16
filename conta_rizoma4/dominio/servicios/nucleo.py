@@ -6,12 +6,16 @@ from __future__ import annotations
 
 import hashlib
 import json
+import os
 from copy import deepcopy
 from dataclasses import fields, is_dataclass
 from datetime import date, datetime
 from decimal import Decimal
 from enum import Enum
 from typing import Any, Iterable, Optional
+
+import psycopg2
+from psycopg2.extras import Json as PgJson
 
 from ..excepciones import ErrorDominio
 from ..entidades.economicas import EntidadContable, EstadoEpistemologico, EjercicioContable, HechoEconomico
@@ -68,6 +72,16 @@ def _normalizar_json(valor: Any) -> Any:
     raise TypeError(f"Tipo no serializable en evento de dominio: {type(valor).__name__}")
 
 
+def _dumps_json(valor: Any) -> str:
+    """Serializa cualquier objeto a string JSON para almacenar en PostgreSQL."""
+    return json.dumps(_normalizar_json(valor), ensure_ascii=False)
+
+
+def _loads_json(texto: str | None) -> Any:
+    """Deserializa un string JSON de PostgreSQL."""
+    if texto is None:
+        return None
+    return json.loads(texto)
 _MATRIZ_COMPETENCIAS_ROL: dict[str, Rol] = {
     "DECISION": Rol.JEFE_CONTABILIDAD,
     "REPRESENTACION": Rol.JEFE_CONTABILIDAD,
@@ -105,7 +119,147 @@ class NucleoEpistemicoContable:
         self.calificaciones_entidad: dict[str, dict[CalificacionEntidad, bool]] = {}
         self.beneficio_industrial_anterior: dict[str, int] = {}
 
-    def _validar_fecha_evento(self, timestamp: datetime) -> None:
+        # Persistencia en PostgreSQL (coherencia con rizoma4/kernel/persistencia_v2.py)
+        self.pg_url = os.environ.get("CONTA_PG_URL", "postgresql://ruben:x@/run/postgresql:5432/conta_rizoma4")
+        self.pg_conn = None
+        self._inicializar_pg()
+
+    def _inicializar_pg(self):
+        """Conectar a PostgreSQL y crear tablas de persistencia si no existen."""
+        try:
+            self.pg_conn = psycopg2.connect(self.pg_url)
+            self.pg_conn.autocommit = True
+            with self.pg_conn.cursor() as cur:
+                cur.execute("""
+                    CREATE TABLE IF NOT EXISTS entidades_contables (
+                        entidad_id VARCHAR(100) PRIMARY KEY,
+                        data JSONB NOT NULL,
+                        fecha_actualizacion TIMESTAMP NOT NULL DEFAULT NOW()
+                    );
+                    CREATE INDEX IF NOT EXISTS idx_entidades_contables_id ON entidades_contables(entidad_id);
+
+                    CREATE TABLE IF NOT EXISTS actores (
+                        actor_id VARCHAR(100) PRIMARY KEY,
+                        data JSONB NOT NULL,
+                        fecha_actualizacion TIMESTAMP NOT NULL DEFAULT NOW()
+                    );
+                    CREATE INDEX IF NOT EXISTS idx_actores_id ON actores(actor_id);
+
+                    CREATE TABLE IF NOT EXISTS hechos_economicos (
+                        hecho_id VARCHAR(100) PRIMARY KEY,
+                        entidad_id VARCHAR(100) NOT NULL,
+                        tipo VARCHAR(100) NOT NULL,
+                        estado_economico VARCHAR(50) NOT NULL,
+                        estado_epistemologico VARCHAR(50) NOT NULL,
+                        data JSONB NOT NULL,
+                        fecha_registro TIMESTAMP NOT NULL DEFAULT NOW()
+                    );
+                    CREATE INDEX IF NOT EXISTS idx_hechos_entidad ON hechos_economicos(entidad_id);
+                    CREATE INDEX IF NOT EXISTS idx_hechos_estado ON hechos_economicos(estado_epistemologico);
+
+                    CREATE TABLE IF NOT EXISTS representaciones_contables (
+                        representacion_id VARCHAR(100) PRIMARY KEY,
+                        hecho_id VARCHAR(100) NOT NULL,
+                        data JSONB NOT NULL,
+                        fecha_contable DATE,
+                        fecha_registro TIMESTAMP NOT NULL DEFAULT NOW()
+                    );
+                    CREATE INDEX IF NOT EXISTS idx_rep_hecho ON representaciones_contables(hecho_id);
+
+                    CREATE TABLE IF NOT EXISTS lineas_asiento (
+                        id SERIAL PRIMARY KEY,
+                        representacion_id VARCHAR(100) NOT NULL,
+                        cuenta VARCHAR(20) NOT NULL,
+                        debe_centimos BIGINT NOT NULL DEFAULT 0,
+                        haber_centimos BIGINT NOT NULL DEFAULT 0
+                    );
+                    CREATE INDEX IF NOT EXISTS idx_lineas_rep ON lineas_asiento(representacion_id);
+
+                    CREATE TABLE IF NOT EXISTS autorizaciones (
+                        autorizacion_id VARCHAR(100) PRIMARY KEY,
+                        data JSONB NOT NULL,
+                        fecha_registro TIMESTAMP NOT NULL DEFAULT NOW()
+                    );
+                    CREATE INDEX IF NOT EXISTS idx_aut_id ON autorizaciones(autorizacion_id);
+                """)
+        except Exception as e:
+            print(f"Advertencia: No se pudo conectar a PostgreSQL para persistencia: {e}")
+            self.pg_conn = None
+
+        self._cargar_desde_pg()
+
+    def _cargar_desde_pg(self):
+        """Cargar datos existentes de PostgreSQL al núcleo en memoria."""
+        if not self.pg_conn:
+            return
+        try:
+            with self.pg_conn.cursor() as cur:
+                # Cargar entidades
+                cur.execute("SELECT data FROM entidades_contables")
+                for fila in cur.fetchall():
+                    datos = fila[0]
+                    if isinstance(datos, dict):
+                        entidad_id = datos.get("entidad_id")
+                        if entidad_id:
+                            from ..entidades.contables import EntidadContable
+                            ent = EntidadContable(
+                                entidad_id=datos.get("entidad_id"),
+                                nombre=datos.get("nombre", ""),
+                                moneda=datos.get("moneda", "EUR"),
+                            )
+                            self.entidades[entidad_id] = ent
+
+                # Cargar actores
+                cur.execute("SELECT data FROM actores")
+                for fila in cur.fetchall():
+                    datos = fila[0]
+                    if isinstance(datos, dict):
+                        actor_id = datos.get("actor_id")
+                        if actor_id:
+                            from ..entidades.contables import Actor, Rol
+                            actor = Actor(
+                                actor_id=datos.get("actor_id"),
+                                nombre=datos.get("nombre", ""),
+                                tipo=datos.get("tipo", "HUMANO"),
+                                rol=Rol[datos.get("rol", "OPERARIO")] if datos.get("rol") else Rol.OPERARIO,
+                            )
+                            self.actores[actor_id] = actor
+
+                # Cargar hechos
+                cur.execute("SELECT data FROM hechos_economicos")
+                for fila in cur.fetchall():
+                    datos = fila[0]
+                    if isinstance(datos, dict):
+                        hecho_id = datos.get("hecho_id")
+                        if hecho_id:
+                            from ..entidades.economicas import HechoEconomico, EstadoEpistemologico, FechaEconomica, Magnitud
+                            hecho = HechoEconomico(
+                                hecho_id=datos.get("hecho_id"),
+                                entidad_id=datos.get("entidad_id"),
+                                tipo=datos.get("tipo"),
+                                descripcion=datos.get("descripcion", ""),
+                                ocurrido=FechaEconomica(
+                                    tipo=datos.get("ocurrido", {}).get("tipo", "EXACTA"),
+                                    inicio=datetime.fromisoformat(datos.get("ocurrido", {}).get("inicio")) if datos.get("ocurrido", {}).get("inicio") else datetime.now(),
+                                ),
+                                conocido_en=datetime.fromisoformat(datos.get("conocido_en")) if datos.get("conocido_en") else datetime.now(),
+                                registrado_en=datetime.fromisoformat(datos.get("registrado_en")) if datos.get("registrado_en") else datetime.now(),
+                                estado_economico=datos.get("estado_economico", "CONTABILIZADA"),
+                                estado_epistemologico=EstadoEpistemologico[datos.get("estado_epistemologico", "DECLARADO")],
+                                partes=tuple(datos.get("partes", [])),
+                                magnitudes=[
+                                    Magnitud(
+                                        tipo=m.get("tipo"),
+                                        importe=m.get("importe", 0),
+                                        moneda=m.get("moneda", "EUR"),
+                                    )
+                                    for m in datos.get("magnitudes", [])
+                                ],
+                                relaciones=datos.get("relaciones", {}),
+                            )
+                            self.hechos[hecho_id] = hecho
+        except Exception as e:
+            print(f"Advertencia: No se pudo cargar desde PostgreSQL: {e}")
         if not isinstance(timestamp, datetime):
             raise ErrorDominio("El evento requiere fecha y hora de registro")
         if not self.eventos:
@@ -304,8 +458,22 @@ class NucleoEpistemicoContable:
         if actor_id not in self.actores:
             raise ErrorDominio("Actor inexistente")
         self.entidades[entidad.entidad_id] = entidad
+        # Persistir en PostgreSQL
+        if self.pg_conn:
+            try:
+                with self.pg_conn.cursor() as cur:
+                    cur.execute(
+                        """INSERT INTO entidades_contables (entidad_id, data)
+                           VALUES (%s, %s)
+                       ON CONFLICT (entidad_id) DO UPDATE
+                           SET data = EXCLUDED.data,
+                               fecha_actualizacion = NOW()""",
+                        (entidad.entidad_id, _dumps_json(entidad)),
+                    )
+            except Exception as e:
+                print(f"Advertencia: No se pudo persistir entidad en PostgreSQL: {e}")
         self._registrar_evento("ENTIDAD_REGISTRADA", entidad.entidad_id, actor_id, ahora,
-                              None, entidad.__dict__, "Alta de entidad")
+                               None, entidad.__dict__, "Alta de entidad")
         return entidad
 
     def registrar_actor(self, actor: Actor, ahora: datetime) -> Actor:
@@ -313,8 +481,22 @@ class NucleoEpistemicoContable:
         if actor.actor_id in self.actores:
             raise ErrorDominio("Actor duplicado")
         self.actores[actor.actor_id] = actor
+        # Persistir en PostgreSQL
+        if self.pg_conn:
+            try:
+                with self.pg_conn.cursor() as cur:
+                    cur.execute(
+                        """INSERT INTO actores (actor_id, data)
+                           VALUES (%s, %s)
+                       ON CONFLICT (actor_id) DO UPDATE
+                           SET data = EXCLUDED.data,
+                               fecha_actualizacion = NOW()""",
+                        (actor.actor_id, _dumps_json(actor)),
+                    )
+            except Exception as e:
+                print(f"Advertencia: No se pudo persistir actor en PostgreSQL: {e}")
         self._registrar_evento("ACTOR_REGISTRADO", actor.actor_id, actor.actor_id, ahora,
-                              None, actor.__dict__, "Alta de actor")
+                               None, actor.__dict__, "Alta de actor")
         return actor
 
     def registrar_hecho(self, hecho: HechoEconomico, actor_id: str) -> HechoEconomico:
@@ -327,12 +509,30 @@ class NucleoEpistemicoContable:
             raise ErrorDominio("Actor inexistente")
         self.hechos[hecho.hecho_id] = hecho
         anterior = None
-        posterior = hecho.estado_epistemologico.value
+        posterior = hecho.estado_epistemologico
         self._registrar_evento("HECHO_REGISTRADO", hecho.hecho_id, actor_id,
-                              hecho.registrado_en, anterior, posterior,
-                              "Registro inicial del hecho", (hecho.entidad_id,),
-                              {"tipo": hecho.tipo, "estado_economico": hecho.estado_economico,
-                               "hecho": _normalizar_json(hecho)})
+                               hecho.registrado_en, anterior, posterior,
+                               "Registro inicial del hecho", (hecho.entidad_id,),
+                               {"tipo": hecho.tipo, "estado_economico": hecho.estado_economico,
+                                "hecho": _normalizar_json(hecho)})
+        # Persistir en PostgreSQL
+        if self.pg_conn:
+            try:
+                with self.pg_conn.cursor() as cur:
+                    cur.execute(
+                        """INSERT INTO hechos_economicos
+                           (hecho_id, entidad_id, tipo, estado_economico,
+                            estado_epistemologico, data)
+                           VALUES (%s, %s, %s, %s, %s, %s)
+                       ON CONFLICT (hecho_id) DO UPDATE
+                           SET data = EXCLUDED.data,
+                               fecha_registro = NOW()""",
+                        (hecho.hecho_id, hecho.entidad_id, hecho.tipo,
+                         hecho.estado_economico, hecho.estado_epistemologico.value,
+                         _dumps_json(hecho)),
+                    )
+            except Exception as e:
+                print(f"Advertencia: No se pudo persistir hecho en PostgreSQL: {e}")
         return hecho
 
     def relacionar_hechos(self, origen: str, destino: str, relacion: str,
@@ -519,6 +719,12 @@ class NucleoEpistemicoContable:
             anterior, _normalizar_json(autorizacion), motivo.strip(), (autorizacion_id,),
         )
         return autorizacion
+
+    def _validar_fecha_evento(self, momento: datetime) -> None:
+        if momento is None:
+            raise ErrorDominio("La fecha del evento no puede ser nula")
+        if not isinstance(momento, datetime):
+            raise ErrorDominio("La fecha del evento debe ser un datetime")
 
     @staticmethod
     def _validar_autorizacion(autorizacion: Autorizacion, cuando: datetime) -> None:

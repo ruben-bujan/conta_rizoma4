@@ -63,7 +63,7 @@ services:
     volumes:
       - ./config/empresas.yaml:/app/config/empresas.yaml:ro
     ports:
-      - "8004:8001"
+      - "8004:8004"
     depends_on:
       db:
         condition: service_healthy

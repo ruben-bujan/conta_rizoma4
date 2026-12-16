@@ -26,6 +26,10 @@ from datetime import datetime, timedelta, timezone
 from threading import Lock
 from typing import Optional
 
+import psycopg
+
+from ...config.postgresql import PG_URL
+
 
 @dataclass(frozen=True)
 class EventoSeguridad:
@@ -112,6 +116,14 @@ class GestorSeguridadOperativa:
         self._eventos: list[EventoSeguridad] = []
         self._lock = Lock()
         self._contador_eventos = 0
+        self._pg_url = PG_URL
+
+    def _pg_conn(self):
+        """Obtiene una conexión a PostgreSQL, o None si no está disponible."""
+        try:
+            return psycopg.connect(self._pg_url)
+        except Exception:
+            return None
 
     # ── Login ──────────────────────────────────────────────────────────
 
@@ -129,6 +141,20 @@ class GestorSeguridadOperativa:
         Retorna None si puede intentar, o un mensaje de bloqueo si está
         bloqueado por exceso de intentos fallidos.
         """
+        estado_pg = self._leer_estado_login_pg(identificador)
+        if estado_pg is not None:
+            bloqueado_hasta = estado_pg.get("bloqueado_hasta")
+            if (
+                bloqueado_hasta is not None
+                and ahora < bloqueado_hasta
+            ):
+                restantes = int((bloqueado_hasta - ahora).total_seconds())
+                return (
+                    f"Identificador bloqueado por intentos fallidos. "
+                    f"Reintentar en {restantes} segundos."
+                )
+
+        # Caché en memoria
         with self._lock:
             registro = self._intentos_login.get(identificador)
             if registro is not None and registro.esta_bloqueado(ahora):
@@ -138,6 +164,39 @@ class GestorSeguridadOperativa:
                     f"Reintentar en {restantes} segundos."
                 )
         return None
+
+    def _leer_estado_login_pg(
+        self,
+        identificador: str,
+    ) -> Optional[dict]:
+        """Lee el estado de login de un identificador desde PostgreSQL."""
+        conn = self._pg_conn()
+        if conn is None:
+            return None
+        try:
+            with conn.cursor() as cur:
+                cur.execute(
+                    """
+                    SELECT intentos_fallidos, bloqueado_hasta, ultimo_intento
+                    FROM seguridad_login_estado
+                    WHERE identificador = %s
+                    """,
+                    (identificador,),
+                )
+                row = cur.fetchone()
+            if row is None:
+                return None
+            return {
+                "intentos_fallidos": row[0],
+                "bloqueado_hasta": row[1],
+                "ultimo_intento": row[2],
+            }
+        except Exception:
+            return None
+        finally:
+            conn.close()
+
+    # ── Rate limiting ──────────────────────────────────────────────────
 
     def registrar_login_exitoso(
         self,
@@ -157,6 +216,30 @@ class GestorSeguridadOperativa:
                 endpoint="/auth/login",
                 detalle="Login exitoso",
             )
+
+        # Persistir reset de intentos en PostgreSQL
+        conn = self._pg_conn()
+        if conn is not None:
+            try:
+                with conn.cursor() as cur:
+                    cur.execute(
+                        """
+                        INSERT INTO seguridad_login_estado
+                            (identificador, intentos_fallidos, bloqueado_hasta, ultimo_intento, actualizado_en)
+                        VALUES (%s, 0, NULL, %s, %s)
+                        ON CONFLICT (identificador) DO UPDATE
+                            SET intentos_fallidos = 0,
+                                bloqueado_hasta = NULL,
+                                ultimo_intento = EXCLUDED.ultimo_intento,
+                                actualizado_en = EXCLUDED.actualizado_en
+                        """,
+                        (identificador, ahora, ahora),
+                    )
+                conn.commit()
+            except Exception:
+                conn.rollback()
+            finally:
+                conn.close()
 
     def registrar_login_fallido(
         self,
@@ -189,7 +272,56 @@ class GestorSeguridadOperativa:
                 endpoint="/auth/login",
                 detalle=mensaje,
             )
+
+        # Persistir estado de login en PostgreSQL
+        registro = self._intentos_login.get(identificador)
+        if registro is not None:
+            self._persistir_estado_login_pg(
+                identificador=identificador,
+                intentos_fallidos=registro.intentos_fallidos,
+                bloqueado_hasta=registro.bloqueado_hasta,
+                ultimo_intento=registro.ultimo_intento or ahora,
+            )
+
         return mensaje
+
+    def _persistir_estado_login_pg(
+        self,
+        identificador: str,
+        intentos_fallidos: int,
+        bloqueado_hasta: Optional[datetime],
+        ultimo_intento: datetime,
+    ) -> None:
+        """Persiste el estado de login en PostgreSQL."""
+        conn = self._pg_conn()
+        if conn is None:
+            return
+        try:
+            with conn.cursor() as cur:
+                cur.execute(
+                    """
+                    INSERT INTO seguridad_login_estado
+                        (identificador, intentos_fallidos, bloqueado_hasta, ultimo_intento, actualizado_en)
+                    VALUES (%s, %s, %s, %s, %s)
+                    ON CONFLICT (identificador) DO UPDATE
+                        SET intentos_fallidos = EXCLUDED.intentos_fallidos,
+                            bloqueado_hasta = EXCLUDED.bloqueado_hasta,
+                            ultimo_intento = EXCLUDED.ultimo_intento,
+                            actualizado_en = EXCLUDED.actualizado_en
+                    """,
+                    (
+                        identificador,
+                        intentos_fallidos,
+                        bloqueado_hasta,
+                        ultimo_intento,
+                        ultimo_intento,
+                    ),
+                )
+            conn.commit()
+        except Exception:
+            conn.rollback()
+        finally:
+            conn.close()
 
     # ── Rate limiting ──────────────────────────────────────────────────
 
@@ -224,7 +356,11 @@ class GestorSeguridadOperativa:
         actor_id: Optional[str] = None,
         ahora: Optional[datetime] = None,
     ) -> EventoSeguridad:
-        """Registra un evento de seguridad en el ledger inmutable."""
+        """Registra un evento de seguridad en el ledger inmutable.
+
+        Persiste en PostgreSQL (fuente de verdad para auditoría jurídica)
+        y mantiene una copia en memoria para lecturas rápidas.
+        """
         if ahora is None:
             ahora = datetime.now(timezone.utc)
         with self._lock:
@@ -239,6 +375,34 @@ class GestorSeguridadOperativa:
                 detalle=detalle,
             )
             self._eventos.append(evento)
+
+        # Persistencia en PostgreSQL (fuera del lock para no bloquear)
+        conn = self._pg_conn()
+        if conn is not None:
+            try:
+                with conn.cursor() as cur:
+                    cur.execute(
+                        """
+                        INSERT INTO seguridad_eventos
+                            (evento_id, timestamp, tipo, actor_id, ip, endpoint, detalle)
+                        VALUES (%s, %s, %s, %s, %s, %s, %s)
+                        """,
+                        (
+                            evento.evento_id,
+                            evento.timestamp,
+                            evento.tipo,
+                            evento.actor_id,
+                            evento.ip,
+                            evento.endpoint,
+                            evento.detalle,
+                        ),
+                    )
+                conn.commit()
+            except Exception:
+                conn.rollback()
+            finally:
+                conn.close()
+
         return evento
 
     def listar_eventos(self, limite: int = 100) -> tuple[EventoSeguridad, ...]:
@@ -251,7 +415,32 @@ class GestorSeguridadOperativa:
         identificador: str,
         ahora: datetime,
     ) -> dict:
-        """Retorna el estado actual de intentos de login para un identificador."""
+        """Retorna el estado actual de intentos de login para un identificador.
+
+        Lee de PostgreSQL (fuente de verdad) con caché en memoria como
+        fallback.
+        """
+        # Leer de PostgreSQL primero
+        estado_pg = self._leer_estado_login_pg(identificador)
+        if estado_pg is not None:
+            bloqueado_hasta = estado_pg.get("bloqueado_hasta")
+            intentos = estado_pg.get("intentos_fallidos", 0)
+            bloqueado = (
+                bloqueado_hasta is not None
+                and ahora < bloqueado_hasta
+            )
+            segundos = int((bloqueado_hasta - ahora).total_seconds()) if (
+                bloqueado_hasta is not None
+                and ahora < bloqueado_hasta
+            ) else 0
+            return {
+                "identificador": identificador,
+                "intentos_fallidos": intentos,
+                "bloqueado": bloqueado,
+                "segundos_restantes": segundos,
+            }
+
+        # Caché en memoria como fallback
         with self._lock:
             registro = self._intentos_login.get(identificador)
             if registro is None:

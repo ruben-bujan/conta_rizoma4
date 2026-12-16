@@ -30,7 +30,18 @@ from ..dominio.servicios.seguridad_operativa import (
     gestor_seguridad,
     MiddlewareRateLimit,
 )
-from .routers import asientos, empresas, verificar, leases, obras, operarios, documentos, auth, corpus_forense, configuracion as config, construccion, iae, partidas, mediciones, certificados, subcontratas, establecimientos, pedidos, albaranes, fletes, transporte_base, operativo_sectorial, ciencia, clinico, fiabilidad, informatica, juridico, ganaderia, energia, industria_quimica, industria_metales, otras_manufactureras, finanzas, otros_servicios, proyecto, organizacion, clasificacion, medicion_parametrizada, informes_comparativos
+from .routers import (
+    asientos, empresas, verificar, leases, obras, operarios, documentos, auth,
+    corpus_forense, configuracion as config, construccion, iae, partidas,
+    mediciones, certificados, subcontratas, establecimientos, pedidos,
+    albaranes, fletes, transporte_base, operativo_sectorial, ciencia,
+    clinico, fiabilidad, informatica, juridico, ganaderia, energia,
+    industria_quimica, industria_metales, otras_manufactureras, finanzas,
+    otros_servicios, proyecto, organizacion, clasificacion,
+    medicion_parametrizada, informes_comparativos, api_externo,
+    agricultura, educacion, sanidad_privada, inmobiliario, hosteleria,
+    logistica, energia_renovable, tecnologia_saas, consultoria, turismo,
+)
 
 
 app = FastAPI(
@@ -106,6 +117,17 @@ app.include_router(organizacion.router_organizacion)
 app.include_router(clasificacion.router_clasificacion)
 app.include_router(medicion_parametrizada.router_medicion_param)
 app.include_router(informes_comparativos.router_informes)
+app.include_router(api_externo.router_externo)
+app.include_router(agricultura.router_agricultura)
+app.include_router(educacion.router_educacion)
+app.include_router(sanidad_privada.router_sanidad_privada)
+app.include_router(inmobiliario.router_inmobiliario)
+app.include_router(hosteleria.router_hosteleria)
+app.include_router(logistica.router_logistica)
+app.include_router(energia_renovable.router_energia_renovable)
+app.include_router(tecnologia_saas.router_tecnologia_saas)
+app.include_router(consultoria.router_consultoria)
+app.include_router(turismo.router_turismo)
 
 
 # Servir el frontend estático

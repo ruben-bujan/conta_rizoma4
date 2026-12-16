@@ -16,6 +16,7 @@ RUN useradd --create-home --uid 10001 conta
 WORKDIR /app
 
 COPY pyproject.toml README.md /app/
+COPY rizoma4 /app/rizoma4
 COPY conta_rizoma4 /app/conta_rizoma4
 COPY scripts /app/scripts
 COPY migrations /app/migrations
@@ -24,6 +25,7 @@ COPY config/empresas.yaml.example /app/config/empresas.yaml
 COPY config/empresas.yaml.example /app/config/empresas.yaml.example
 
 RUN python -c 'import subprocess, sys, tomllib; datos=tomllib.load(open("/app/pyproject.toml", "rb")); reqs=[r for r in datos["project"]["dependencies"] if not r.startswith("rizoma4")]; subprocess.check_call([sys.executable, "-m", "pip", "install", "--no-cache-dir", "--upgrade", "pip"]); subprocess.check_call([sys.executable, "-m", "pip", "install", "--no-cache-dir", *reqs, "pytest>=9.0"])' \
+    && python -m pip install --no-cache-dir psycopg2-binary \
     && python -m pip install --no-cache-dir --no-deps /app \
     && chown -R conta:conta /app
 

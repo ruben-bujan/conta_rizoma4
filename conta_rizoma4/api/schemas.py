@@ -44,6 +44,17 @@ class AsientoOut(BaseModel):
     operario_visador: Optional[str] = None
 
 
+from pydantic import BaseModel, Field, field_validator
+
+from ..partida_doble.modelo import Linea
+
+
+class LineaIn(BaseModel):
+    cuenta_pgc: str
+    debe_centimos: int = 0
+    haber_centimos: int = 0
+
+
 class AsientoIn(BaseModel):
     empresa_id: str
     caso_id: str = Field(..., min_length=1, pattern=r"^[A-Za-z0-9_-]+$")
@@ -55,6 +66,8 @@ class AsientoIn(BaseModel):
         default_factory=dict,
         description="Parámetros del acto (base_centimos, iva_pct, etc.)",
     )
+    # Líneas personalizadas (opcional). Si se omite, se usan las del código_acto.
+    lineas: Optional[list[LineaIn]] = Field(default=None)
     # Custodia (opcional; si se omite, se crea sin lease, BORRADOR)
     lease_id: Optional[str] = None
     obra_id: Optional[str] = None

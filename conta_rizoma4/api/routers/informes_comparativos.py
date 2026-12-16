@@ -9,7 +9,7 @@ from pydantic import BaseModel
 
 from ...dominio.casos_uso.informe_comparativo import (
     calcular_desviacion_partida,
-    calcular_resumen_obra,
+    calcular_resumen_actividad,
     calcular_resumen_proyecto,
     DatosPartida,
 )
@@ -21,7 +21,7 @@ router_informes = APIRouter(prefix="/informes-comparativos", tags=["informes_com
 
 class PartidaDatosIn(BaseModel):
     partida_id: str
-    obra_id: str
+    actividad_id: str
     proyecto_id: str | None = None
     codigo_capitulo: str
     descripcion: str
@@ -33,9 +33,9 @@ class PartidaDatosIn(BaseModel):
     importe_contabilizado: Decimal
 
 
-class ResumenObraIn(BaseModel):
-    obra_id: str
-    nombre_obra: str
+class ResumenActividadIn(BaseModel):
+    actividad_id: str
+    nombre_actividad: str
     proyecto_id: str | None = None
 
 
@@ -51,7 +51,7 @@ def desviacion_partida(
 ):
     datos = DatosPartida(
         partida_id=entrada.partida_id,
-        obra_id=entrada.obra_id,
+        actividad_id=entrada.actividad_id,
         proyecto_id=entrada.proyecto_id,
         codigo_capitulo=entrada.codigo_capitulo,
         descripcion=entrada.descripcion,
@@ -66,7 +66,7 @@ def desviacion_partida(
     partida = resultado.partida
     return {
         "partida_id": partida.partida_id,
-        "obra_id": partida.obra_id,
+        "actividad_id": partida.actividad_id,
         "proyecto_id": partida.proyecto_id,
         "codigo_capitulo": partida.codigo_capitulo,
         "descripcion": partida.descripcion,
@@ -83,16 +83,16 @@ def desviacion_partida(
     }
 
 
-@router_informes.post("/resumen-obra", status_code=201)
-def resumen_obra(
-    entrada: ResumenObraIn,
+@router_informes.post("/resumen-actividad", status_code=201)
+def resumen_actividad(
+    entrada: ResumenActividadIn,
     desviaciones: list[PartidaDatosIn],
     usuario: dict = Depends(requerir_usuario),
 ):
     partidas = [
         calcular_desviacion_partida(DatosPartida(
             partida_id=d.partida_id,
-            obra_id=d.obra_id,
+            actividad_id=d.actividad_id,
             proyecto_id=d.proyecto_id,
             codigo_capitulo=d.codigo_capitulo,
             descripcion=d.descripcion,
@@ -105,15 +105,15 @@ def resumen_obra(
         )).partida
         for d in desviaciones
     ]
-    resumen = calcular_resumen_obra(
-        obra_id=entrada.obra_id,
-        nombre_obra=entrada.nombre_obra,
+    resumen = calcular_resumen_actividad(
+        actividad_id=entrada.actividad_id,
+        nombre_actividad=entrada.nombre_actividad,
         desviaciones=partidas,
         proyecto_id=entrada.proyecto_id,
     )
     return {
-        "obra_id": resumen.obra_id,
-        "nombre_obra": resumen.nombre_obra,
+        "actividad_id": resumen.actividad_id,
+        "nombre_actividad": resumen.nombre_actividad,
         "proyecto_id": resumen.proyecto_id,
         "importe_presupuestado_total": float(resumen.importe_presupuestado_total),
         "importe_ejecutado_total": float(resumen.importe_ejecutado_total),
@@ -133,17 +133,17 @@ def resumen_obra(
 @router_informes.post("/resumen-proyecto", status_code=201)
 def resumen_proyecto(
     entrada: ResumenProyectoIn,
-    resumenes_obra: list[ResumenObraIn],
-    desviaciones_por_obra: dict[str, list[PartidaDatosIn]],
+    resumenes_actividad: list[ResumenActividadIn],
+    desviaciones_por_actividad: dict[str, list[PartidaDatosIn]],
     usuario: dict = Depends(requerir_usuario),
 ):
     resumenes = []
-    for ro in resumenes_obra:
-        divs = desviaciones_por_obra.get(ro.obra_id, [])
+    for ra in resumenes_actividad:
+        divs = desviaciones_por_actividad.get(ra.actividad_id, [])
         partidas = [
             calcular_desviacion_partida(DatosPartida(
                 partida_id=d.partida_id,
-                obra_id=d.obra_id,
+                actividad_id=d.actividad_id,
                 proyecto_id=d.proyecto_id,
                 codigo_capitulo=d.codigo_capitulo,
                 descripcion=d.descripcion,
@@ -157,9 +157,9 @@ def resumen_proyecto(
             for d in divs
         ]
         resumenes.append(
-            calcular_resumen_obra(
-                obra_id=ro.obra_id,
-                nombre_obra=ro.nombre_obra,
+            calcular_resumen_actividad(
+                actividad_id=ra.actividad_id,
+                nombre_actividad=ra.nombre_actividad,
                 desviaciones=partidas,
                 proyecto_id=entrada.proyecto_id,
             )
@@ -167,7 +167,7 @@ def resumen_proyecto(
     resumen = calcular_resumen_proyecto(
         proyecto_id=entrada.proyecto_id,
         nombre_proyecto=entrada.nombre_proyecto,
-        resumenes_obra=resumenes,
+        resumenes_actividad=resumenes,
     )
     return {
         "proyecto_id": resumen.proyecto_id,
@@ -181,7 +181,7 @@ def resumen_proyecto(
         "porcentaje_avance_global": float(resumen.porcentaje_avance_global),
         "indice_confianza_global": float(resumen.indice_confianza_global),
         "indice_precision_global": float(resumen.indice_precision_global),
-        "numero_obras": resumen.numero_obras,
+        "numero_actividades": resumen.numero_obras,
         "numero_partidas": resumen.numero_partidas,
         "fecha_calculo": resumen.fecha_calculo.isoformat() if resumen.fecha_calculo else None,
     }

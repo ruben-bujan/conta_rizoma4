@@ -29,19 +29,9 @@ from datetime import date, datetime
 from decimal import Decimal, InvalidOperation
 from typing import Optional
 
-from .operativo.acto_economico import leer_ultimo_acto
-from .operativo.justificacion_interna import (
-    crear_justificacion_interna,
-    guardar_justificacion_interna,
-)
-from .operativo.mapeo_abcd import sugerir_cuenta_pgc
-from .operativo.reclasificacion import (
-    ReclasificacionError,
-    justificaciones_pendientes,
-    reclasificar_justificacion,
-)
-from .operativo.repositorio_acto import RepositorioActoEconomico
 from .cli_pd import registrar_subcomandos
+from .config.postgresql import PG_URL
+from .operativo.mapeo_abcd import sugerir_cuenta_pgc
 
 
 def _aviso_deprecated(nombre_antiguo: str, nombre_nuevo: str) -> None:
@@ -107,160 +97,57 @@ def _cmd_sugerir(args) -> int:
 
 
 def _cmd_justificar(args) -> int:
-    repo = RepositorioActoEconomico()
-    # Calcular el siguiente índice de justificación
-    import psycopg
-    from .operativo.acto_economico import PG_URL
-    with psycopg.connect(PG_URL) as conn:
-        with conn.cursor() as cur:
-            cur.execute(
-                "SELECT COALESCE(MAX(indice), -1) + 1 FROM justificacion_interna"
-            )
-            indice = cur.fetchone()[0]
-    just = crear_justificacion_interna(
-        indice=indice,
-        fecha=args.fecha or date.today(),
-        cuenta_pgc=args.cuenta,
-        importe_centimos=args.importe,
-        concepto=args.concepto,
-        creado_por=args.por,
-        obra_ref=args.obra,
-        contrato_ref=args.contrato,
+    print(
+        "[DEPRECATED] 'justificar' usa el modelo antiguo (operativo/). "
+        "Usa 'pd-acto' (partida doble) en su lugar.",
+        file=sys.stderr,
     )
-    guardar_justificacion_interna(just)
-    print(f"✓ JustificacionInterna #{just.indice} creada")
-    print(f"  Cuenta:   {just.cuenta_pgc}")
-    print(f"  Importe:  {_fmt_eur(just.importe_centimos)}")
-    print(f"  Concepto: {just.concepto}")
-    print(f"  Obra:     {just.obra_ref or '-'}")
-    print(f"  Hash:     {just.hash[:16]}...")
-    return 0
+    return 2
 
 
 def _cmd_crear(args) -> int:
-    repo = RepositorioActoEconomico()
-    acto = repo.crear_siguiente(
-        fecha=args.fecha or date.today(),
-        cuenta_pgc=args.cuenta,
-        importe_centimos=args.importe,
-        concepto=args.concepto,
-        creado_por=args.por,
-        cuenta_contrapartida=args.contrapartida,
-        documento_tipo=args.doc,
-        documento_ref=args.ref,
+    print(
+        "[DEPRECATED] 'crear' usa el modelo antiguo (operativo/). "
+        "Usa 'pd-acto crear' (partida doble) en su lugar.",
+        file=sys.stderr,
     )
-    print(f"✓ ActoEconomico #{acto.indice} creado")
-    print(f"  Cuenta:        {acto.cuenta_pgc}")
-    if acto.cuenta_contrapartida:
-        print(f"  Contrapartida: {acto.cuenta_contrapartida}")
-    print(f"  Importe:       {_fmt_eur(acto.importe_centimos)}")
-    print(f"  Concepto:      {acto.concepto}")
-    print(f"  Fecha:         {acto.fecha}")
-    print(f"  Hash:          {acto.hash[:16]}...")
-    print(f"  Hash previo:   {acto.hash_previo[:16]}...")
-    return 0
+    return 2
 
 
 def _cmd_reclasificar(args) -> int:
-    import psycopg
-    from .operativo.acto_economico import PG_URL
-    from .operativo.justificacion_interna import JustificacionInterna
-
-    with psycopg.connect(PG_URL) as conn:
-        with conn.cursor() as cur:
-            cur.execute(
-                "SELECT indice, fecha, cuenta_pgc, importe_centimos, "
-                "concepto, obra_ref, contrato_ref, creado_por, "
-                "huella_contenido, hash_previo, hash "
-                "FROM justificacion_interna WHERE indice = %s",
-                (args.justificacion,),
-            )
-            row = cur.fetchone()
-    if row is None:
-        print(f"✗ JustificacionInterna #{args.justificacion} no encontrada",
-              file=sys.stderr)
-        return 1
-
-    just = JustificacionInterna(
-        indice=row[0], fecha=row[1], cuenta_pgc=row[2],
-        importe_centimos=row[3], concepto=row[4],
-        obra_ref=row[5], contrato_ref=row[6],
-        creado_por=row[7], huella_contenido=row[8],
-        hash_previo=row[9], hash=row[10],
+    print(
+        "[DEPRECATED] 'reclasificar' usa el modelo antiguo (operativo/). "
+        "Usa 'pd-diario' (partida doble) en su lugar.",
+        file=sys.stderr,
     )
-    try:
-        acto = reclasificar_justificacion(
-            just, creado_por=args.por,
-            cuenta_destino=args.cuenta,
-            fecha=args.fecha,
-        )
-    except ReclasificacionError as e:
-        print(f"✗ {e}", file=sys.stderr)
-        return 1
-
-    print(f"✓ ActoEconomico #{acto.indice} creado (reclasifica #{just.indice})")
-    print(f"  De:    {just.cuenta_pgc} ({_fmt_eur(just.importe_centimos)})")
-    print(f"  A:     {acto.cuenta_pgc}")
-    print(f"  Hash:  {acto.hash[:16]}...")
-    return 0
+    return 2
 
 
 def _cmd_listar(args) -> int:
-    repo = RepositorioActoEconomico()
-    actos = repo.listar(
-        indice_desde=args.desde,
-        indice_hasta=args.hasta,
-        cuenta=args.cuenta,
-        limite=args.limite,
+    print(
+        "[DEPRECATED] 'listar' usa el modelo antiguo (operativo/). "
+        "Usa 'pd-diario' (partida doble) en su lugar.",
+        file=sys.stderr,
     )
-    if not actos:
-        print("(sin actos)")
-        return 0
-    print(f"{'#':>5}  {'fecha':<10}  {'cuenta':>6}  {'contra':>6}  "
-          f"{'importe':>14}  concepto")
-    print("-" * 100)
-    for a in actos:
-        print(
-            f"{a['indice']:>5}  {a['fecha']!s:<10}  {a['cuenta_pgc']:>6}  "
-            f"{(a['cuenta_contrapartida'] or '-'):>6}  "
-            f"{_fmt_eur(a['importe_centimos']):>14}  {a['concepto'][:50]}"
-        )
-    print()
-    print(f"Total: {len(actos)} acto(s)")
-    return 0
+    return 2
 
 
 def _cmd_ver(args) -> int:
-    repo = RepositorioActoEconomico()
-    a = repo.obtener(args.indice)
-    if a is None:
-        print(f"✗ Acto #{args.indice} no encontrado", file=sys.stderr)
-        return 1
-    print(f"ActoEconomico #{a['indice']}")
-    print("─" * 70)
-    for k, v in a.items():
-        if k in ("metadatos",) and v:
-            v = f"{v}"[:80]
-        print(f"  {k:25s} {v}")
-    return 0
+    print(
+        "[DEPRECATED] 'ver' usa el modelo antiguo (operativo/). "
+        "Usa 'pd-diario' (partida doble) en su lugar.",
+        file=sys.stderr,
+    )
+    return 2
 
 
 def _cmd_verificar(args) -> int:
-    repo = RepositorioActoEconomico()
-    rep = repo.verificar_cadena(desde=args.desde, hasta=args.hasta)
-    print(f"Actos verificados: {rep.total}")
-    print(f"Rango:             [{rep.desde}, {rep.hasta}]")
-    print()
-    if rep.cadena_valida:
-        print("✓ Cadena VÁLIDA")
-        return 0
-    print(f"✗ Cadena ROTA ({len(rep.roturas)} rotura(s)):")
-    for r in rep.roturas:
-        print(f"  - acto #{r['indice']}: {r['tipo']}")
-        if "esperado" in r:
-            print(f"    esperado: {r['esperado'][:32]}...")
-            print(f"    guardado: {r['guardado'][:32]}...")
-    return 1
+    print(
+        "[DEPRECATED] 'verificar' usa el modelo antiguo (operativo/). "
+        "Usa 'pd-verificar' (partida doble) en su lugar.",
+        file=sys.stderr,
+    )
+    return 2
 
 
 def _cmd_pendientes(args) -> int:

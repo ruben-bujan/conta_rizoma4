@@ -15,7 +15,7 @@ router = APIRouter(prefix="/partidas", tags=["partidas"])
 
 class PartidaIn(BaseModel):
     partida_id: str
-    obra_id: str
+    actividad_id: str
     codigo_capitulo: str
     descripcion: str
     unidad_medida: str
@@ -35,11 +35,11 @@ def crear(
 
 
 @router.get("")
-def listar_por_obra(
-    obra_id: str,
+def listar_por_actividad(
+    actividad_id: str,
     usuario: dict = Depends(requerir_usuario),
 ):
-    return RepositorioPartida().listar_por_obra(obra_id)
+    return RepositorioPartida().listar_por_actividad(actividad_id)
 
 
 @router.get("/{partida_id}")

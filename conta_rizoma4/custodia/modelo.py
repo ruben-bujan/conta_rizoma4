@@ -68,7 +68,7 @@ class Documento:
 @dataclass(frozen=True)
 class PartidaPresupuesto:
     partida_id: str
-    obra_id: str
+    actividad_id: str
     codigo_capitulo: str
     descripcion: str
     unidad_medida: str
@@ -81,7 +81,7 @@ class PartidaPresupuesto:
 @dataclass(frozen=True)
 class Medicion:
     medicion_id: str
-    obra_id: str
+    actividad_id: str
     partida_id: str
     cantidad_medida_centimos: int
     fecha_medicion: date
@@ -92,14 +92,13 @@ class Medicion:
 @dataclass(frozen=True)
 class Certificado:
     certificado_id: str
-    obra_id: str
+    actividad_id: str
     numero_certificado: str
     fecha_emision: date
     importe_base_centimos: int
     tipo_iva_centimos: int
     fecha_vencimiento: Optional[date] = None
     estado: str = "BORRADOR"
-    usa_cuenta_436: bool = False
     motivo_no_facturacion: Optional[str] = None
     notas: Optional[str] = None
 
@@ -243,3 +242,53 @@ class OperacionSectorial:
     tipo_iva_centimos: int = 2100
     estado: str = "BORRADOR"
     observaciones: Optional[str] = None
+
+
+# ─── Programación por camino crítico (CPM/PERT) ───────────────────────────
+
+
+@dataclass(frozen=True)
+class ActividadProgramadaCustodia:
+    actividad_id: str
+    nombre: str
+    tipo_actividad: str = "servicio"
+    subdominio_iae_codigo: str = "0"
+    duracion_horas: Optional[int] = None
+    duracion_unidad: str = "DIAS"
+    fecha_inicio_plan: Optional[date] = None
+    fecha_fin_plan: Optional[date] = None
+    fecha_inicio_real: Optional[date] = None
+    fecha_fin_real: Optional[date] = None
+    estado: str = "PROPUESTA"
+    prioridad: int = 0
+    es_critico: bool = False
+    holgura_total: int = 0
+    holgura_libre: int = 0
+    fecha_inicio_temprano: Optional[date] = None
+    fecha_fin_temprano: Optional[date] = None
+    fecha_inicio_tardio: Optional[date] = None
+    fecha_fin_tardia: Optional[date] = None
+    observaciones: str = ""
+
+
+@dataclass(frozen=True)
+class PrecedenciaActividadCustodia:
+    prelacion_id: str
+    actividad_origen_id: str
+    actividad_destino_id: str
+    tipo_prelacion: str = "FS"
+    retardo_horas: int = 0
+    porcentaje_superposicion: int = 0
+    obligatoria: bool = True
+
+
+@dataclass(frozen=True)
+class HitoCustodia:
+    hito_id: str
+    nombre: str
+    actividad_id: Optional[str] = None
+    tipo: str = "REVISION"
+    fecha_planificada: Optional[date] = None
+    fecha_real: Optional[date] = None
+    critico: bool = False
+

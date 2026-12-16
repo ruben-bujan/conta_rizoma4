@@ -289,10 +289,10 @@ def registrar_medicion(
 
     hecho = HechoEconomico(
         hecho_id=f"HE-MEDICION-{medicion.medicion_id}",
-        entidad_id=medicion.obra_id,
+        entidad_id=medicion.actividad_id,
         tipo="MEDICION",
         descripcion=(
-            f"Medición de obra {medicion.obra_id}, partida "
+            f"Medición de actividad {medicion.actividad_id}, partida "
             f"{medicion.partida_id}: {medicion.cantidad_medida}"
         ),
         ocurrido=FechaEconomica(
@@ -312,7 +312,7 @@ def registrar_medicion(
             ),
         ),
         relaciones={
-            "obra_id": medicion.obra_id,
+            "actividad_id": medicion.actividad_id,
             "partida_id": medicion.partida_id,
             "estado": medicion.estado,
         },
@@ -343,12 +343,11 @@ def emitir_certificado_contabilizado(
     arquetipo_id: str = "ARC-CON-CERTIFICACION",
 ) -> ResultadoCertificado:
     """
-    Emite un certificado de obra y genera el asiento contable propuesto
-    aplicando el arquetipo sectorial seleccionado.
+    Emite un certificado y genera el asiento contable propuesto aplicando
+    el arquetipo sectorial seleccionado.
 
-    Por defecto usa ARC-CON-CERTIFICACION (430 debe / 700 haber + 4721 haber).
-    Si el certificado usa la cuenta especial 436 (obra ejecutada pendiente de
-    facturar), se usa ARC-CON-OBRA-EJECUTADA-PENDIENTE (436 debe / 700 haber).
+    Por defecto usa el arquetipo indicado en arquetipo_id (ej.
+    ARC-CON-CERTIFICACION para construcción, u otro según el subdominio IAE).
 
     El asiento queda como PROPUESTA; requiere visado y aprobación según la
     matriz de competencias del núcleo antes de registrarse.
@@ -361,16 +360,6 @@ def emitir_certificado_contabilizado(
         raise ErrorConstruccion(
             f"Arquetipo de construcción no encontrado: {arquetipo_id}"
         )
-
-    # Seleccionar arquetipo según uso de cuenta especial 436
-    if certificado.usa_cuenta_436:
-        arquetipo = obtener_arquetipo_construccion(
-            "ARC-CON-OBRA-EJECUTADA-PENDIENTE"
-        )
-        if arquetipo is None:
-            raise ErrorConstruccion(
-                "Arquetipo ARC-CON-OBRA-EJECUTADA-PENDIENTE no encontrado"
-            )
 
     # Preparar datos de operación para el arquetipo
     datos_operacion = {
@@ -390,11 +379,11 @@ def emitir_certificado_contabilizado(
     # Registrar el hecho económico de certificación
     hecho = HechoEconomico(
         hecho_id=f"HE-CERT-{certificado.certificado_id}",
-        entidad_id=certificado.obra_id,
+        entidad_id=certificado.actividad_id,
         tipo="CERTIFICACION",
         descripcion=(
-            f"Certificado {certificado.numero_certificado} de obra "
-            f"{certificado.obra_id}: {certificado.importe_total} EUR"
+            f"Certificado {certificado.numero_certificado} de actividad "
+            f"{certificado.actividad_id}: {certificado.importe_total} EUR"
         ),
         ocurrido=FechaEconomica(
             tipo="EXACTA",
@@ -427,7 +416,6 @@ def emitir_certificado_contabilizado(
             "numero_certificado": certificado.numero_certificado,
             "codigo_iae_division": obra_subdominio_iae,
             "arquetipo_aplicado": arquetipo.arquetipo_id,
-            "usa_cuenta_436": str(certificado.usa_cuenta_436),
         },
     )
 
@@ -485,18 +473,18 @@ def certificar_medicion(
     numero_certificado: str,
     fecha_emision: date,
     tipo_iva: Decimal = Decimal("21"),
-    usa_cuenta_436: bool = False,
 ) -> ResultadoCertificarMedicion:
     """
-    Certifica una medición de avance de obra.
+    Certifica una medición de avance de una actividad (obra, proyecto,
+    servicio, alquiler, etc.).
 
-    Flujo cerrado de construcción:
-      1. Calcula el importe base de la medición a partir de la cantidad medida
-         y el precio unitario de la partida de presupuesto.
+    Flujo cerrado sector-agnóstico:
+      1. Calcula el importe base de la medición a partir de la cantidad
+         medida y el precio unitario de la partida de presupuesto.
       2. Crea un Certificado de avance con ese importe.
       3. Emite el certificado contabilizado aplicando el arquetipo
-         ARC-CON-CERTIFICACION (430 debe / 700 haber + 4721 haber), o
-         ARC-CON-OBRA-EJECUTADA-PENDIENTE si usa_cuenta_436 es True.
+         sectorial correspondiente (ARC-CON-CERTIFICACION para construcción,
+         u otro arquetipo según el subdominio IAE de la actividad).
 
     El importe base se redondea a céntimos EUR con ROUND_HALF_UP (regla C3).
     """
@@ -504,8 +492,8 @@ def certificar_medicion(
         raise ErrorConstruccion("Núcleo contable es obligatorio")
 
     # 1. Importe base = cantidad medida (unidades) × precio unitario (EUR)
-    cantidad_unidades = Decimal(medicion.cantidad_medida_centimos) / Decimal(100)
-    precio_eur = Decimal(partida.precio_unitario_presupuesto_centimos) / Decimal(100)
+    cantidad_unidades = medicion.cantidad_medida  # Decimal en unidades
+    precio_eur = partida.precio_unitario_presupuesto  # Decimal en EUR por unidad
     importe_eur = cantidad_unidades * precio_eur
     importe_base_centimos = int(
         (importe_eur * Decimal(100)).quantize(Decimal("1"), rounding=ROUND_HALF_UP)
@@ -515,32 +503,35 @@ def certificar_medicion(
     #    tipo_iva en porcentaje Decimal)
     certificado = Certificado(
         certificado_id=f"CERT-{medicion.medicion_id}",
-        obra_id=medicion.obra_id,
+        actividad_id=medicion.actividad_id,
         numero_certificado=numero_certificado,
         fecha_emision=fecha_emision,
         importe_base=Decimal(importe_base_centimos) / Decimal(100),
         tipo_iva=tipo_iva,
-        usa_cuenta_436=usa_cuenta_436,
-        motivo_no_facturacion=(
-            "Obra ejecutada pendiente de facturar por hito contractual no alcanzado"
-            if usa_cuenta_436 else ""
-        ),
+        motivo_no_facturacion="",
     )
 
-    # Registrar el actor y la entidad de la obra en el núcleo (requisito previo a los hechos)
-    nucleo.registrar_actor(
-        Actor(actor_id=actor_id, nombre=actor_id, tipo="HUMANO", rol=Rol.OPERARIO),
-        ahora=datetime.now(),
-    )
-    nucleo.registrar_entidad(
-        EntidadContable(
-            entidad_id=medicion.obra_id,
-            nombre=f"Obra {medicion.obra_id}",
-            moneda="EUR",
-        ),
-        actor_id=actor_id,
-        ahora=datetime.now(),
-    )
+    # Registrar el actor y la entidad de la actividad en el núcleo
+    # (requisito previo a los hechos)
+    try:
+        nucleo.registrar_actor(
+            Actor(actor_id=actor_id, nombre=actor_id, tipo="HUMANO", rol=Rol.OPERARIO),
+            ahora=datetime.now(),
+        )
+    except ErrorDominio:
+        pass  # Actor ya registrado
+    try:
+        nucleo.registrar_entidad(
+            EntidadContable(
+                entidad_id=medicion.actividad_id,
+                nombre=f"Actividad {medicion.actividad_id}",
+                moneda="EUR",
+            ),
+            actor_id=actor_id,
+            ahora=datetime.now(),
+        )
+    except ErrorDominio:
+        pass  # Entidad ya registrada
 
     # 3. Emitir y contabilizar el certificado
     resultado = emitir_certificado_contabilizado(
