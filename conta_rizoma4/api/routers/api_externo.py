@@ -84,6 +84,7 @@ def _guardar_evento_outbox_asiento(
     linea_cuentas: list[str],
     subdominio_iae: str | None = None,
     tipo_operacion: str | None = None,
+    cur=None,
 ) -> None:
     """Guarda un evento de asiento en el outbox de sincronización.
 
@@ -117,6 +118,7 @@ def _guardar_evento_outbox_asiento(
         evento_tipo=evento_tipo,
         payload=payload,
         idempotency_key=idempotency_key,
+        cur=cur,
     )
 
 

@@ -1,0 +1,269 @@
+{
+  "asiento_creado": {
+    "1": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "AsientoCreado",
+      "type": "object",
+      "required": [
+        "operacion_id",
+        "hecho_id",
+        "empresa_id",
+        "fecha_contable",
+        "asiento_cuadrado"
+      ],
+      "properties": {
+        "schema_version": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "operacion_id": {
+          "type": "string"
+        },
+        "hecho_id": {
+          "type": "string"
+        },
+        "empresa_id": {
+          "type": "string"
+        },
+        "fecha_contable": {
+          "type": "string"
+        },
+        "debe_total_centimos": {
+          "type": "integer"
+        },
+        "haber_total_centimos": {
+          "type": "integer"
+        },
+        "asiento_cuadrado": {
+          "type": "boolean"
+        },
+        "linea_cuentas": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "subdominio_iae": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "tipo_operacion": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "origen": {
+          "type": "string"
+        }
+      },
+      "additionalProperties": true
+    },
+    "2": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "AsientoCreado",
+      "type": "object",
+      "required": [
+        "operacion_id",
+        "hecho_id",
+        "empresa_id",
+        "fecha_contable",
+        "asiento_cuadrado"
+      ],
+      "properties": {
+        "schema_version": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "operacion_id": {
+          "type": "string"
+        },
+        "hecho_id": {
+          "type": "string"
+        },
+        "empresa_id": {
+          "type": "string"
+        },
+        "fecha_contable": {
+          "type": "string"
+        },
+        "debe_total_centimos": {
+          "type": "integer"
+        },
+        "haber_total_centimos": {
+          "type": "integer"
+        },
+        "asiento_cuadrado": {
+          "type": "boolean"
+        },
+        "linea_cuentas": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "subdominio_iae": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "tipo_operacion": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "origen": {
+          "type": "string"
+        }
+      },
+      "additionalProperties": true
+    }
+  },
+  "autorizacion_otorgada": {
+    "1": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "AutorizacionOtorgada",
+      "type": "object",
+      "required": [
+        "autorizacion_id",
+        "otorgante_id",
+        "tipo_competencia",
+        "objeto_id"
+      ],
+      "properties": {
+        "schema_version": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "autorizacion_id": {
+          "type": "string"
+        },
+        "otorgante_id": {
+          "type": "string"
+        },
+        "beneficiario_id": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "tipo_competencia": {
+          "type": "string"
+        },
+        "objeto_id": {
+          "type": "string"
+        },
+        "fecha_otorgamiento": {
+          "type": "string"
+        },
+        "vigente_hasta": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "origen": {
+          "type": "string"
+        },
+        "trace_id": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "span_id": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "padre_id": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      },
+      "additionalProperties": true
+    }
+  },
+  "reclasificacion": {
+    "1": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "Reclasificacion",
+      "type": "object",
+      "required": [
+        "representacion_id_origen",
+        "representacion_id_destino",
+        "motivo"
+      ],
+      "properties": {
+        "schema_version": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "representacion_id_origen": {
+          "type": "string"
+        },
+        "representacion_id_destino": {
+          "type": "string"
+        },
+        "motivo": {
+          "type": "string"
+        },
+        "fecha": {
+          "type": "string"
+        },
+        "actor_id": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "origen": {
+          "type": "string"
+        },
+        "trace_id": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "span_id": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "padre_id": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      },
+      "additionalProperties": true
+    }
+  },
+  "evento_prueba": {
+    "1": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "type": "object",
+      "required": [
+        "campo_obligatorio"
+      ],
+      "properties": {
+        "schema_version": {
+          "type": "integer"
+        },
+        "campo_obligatorio": {
+          "type": "string"
+        }
+      }
+    }
+  }
+}
