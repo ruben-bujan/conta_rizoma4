@@ -40,19 +40,8 @@ from conta_rizoma4.infra.bus_mensajes import publicar_evento, consumir_eventos
 # =============================================================================
 
 @pytest.fixture
-def persistencia(monkeypatch):
-    for k, v in {
-        "CONTA_PG_HOST": "localhost",
-        "CONTA_PG_PORT": "5432",
-        "CONTA_PG_DB": "conta_rizoma4",
-        "CONTA_PG_USER": "postgres",
-        "CONTA_PG_PASSWORD": "postgres",
-        "CONTA_PG_URL": "",
-    }.items():
-        monkeypatch.setenv(k, v)
-    p = PersistenciaContabilidad(
-        "postgresql://postgres:postgres@localhost:5432/conta_rizoma4?connect_timeout=10"
-    )
+def persistencia():
+    p = PersistenciaContabilidad(PG_URL)
     # Crear tablas de outbox (migracion 027) si no existen
     conn = p._conectar()
     try:
@@ -253,6 +242,11 @@ def test_outbox_idempotencia_misma_clave(persistencia):
 def test_worker_publicador_lee_outbox_y_publica(persistencia):
     """Verifica que el worker publicador lee eventos del outbox y los
     publica a través de publicar_evento (mock de RabbitMQ)."""
+    # Otro test inserta <repo>/rizoma4/scripts en sys.path; recuperamos la
+    # prioridad de <repo>/scripts para importar el worker correcto.
+    raiz = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+    if not sys.path or sys.path[0] != raiz:
+        sys.path.insert(0, raiz)
     from scripts.worker_publicador_outbox import (
         leer_eventos_no_procesados,
         publicar_en_rizoma4,
@@ -284,8 +278,9 @@ def test_worker_publicador_lee_outbox_y_publica(persistencia):
         conn.commit()
 
         eventos = leer_eventos_no_procesados(conn)
-        assert len(eventos) == 1
-        assert eventos[0]["idempotency_key"] == clave
+        propios = [e for e in eventos if e["idempotency_key"] == clave]
+        assert len(propios) == 1
+        assert propios[0]["id"] == evento_id
 
         with patch("scripts.worker_publicador_outbox.publicar_evento") as mock_publicar:
             mock_publicar.return_value = None

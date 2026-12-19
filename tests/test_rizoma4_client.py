@@ -2,7 +2,6 @@
 """Pruebas de contrato HTTP del cliente CONTA → RIZOMA4."""
 from __future__ import annotations
 
-from conta_rizoma4.api import rizoma4_client
 from conta_rizoma4.api.rizoma4_client import ClienteRizoma4, Rizoma4Error
 
 
@@ -24,24 +23,27 @@ class RespuestaFalsa:
 def test_listar_casos_usa_catalogo_y_token(monkeypatch):
     capturado = {}
 
-    def get(url, headers, timeout):
-        capturado.update(url=url, headers=headers, timeout=timeout)
+    def request(method, url, headers=None, timeout=None, **kwargs):
+        capturado.update(
+            method=method, url=url, headers=headers, timeout=timeout, **kwargs
+        )
         return RespuestaFalsa({"total": 1, "casos": [{"caso_id": "CASO_1"}]})
 
-    monkeypatch.setattr(rizoma4_client.requests, "get", get)
+    monkeypatch.setattr("cliente.client.requests.request", request)
     cliente = ClienteRizoma4(base_url="http://rizoma.test", token="token-prueba")
     assert cliente.listar_casos() == [{"caso_id": "CASO_1"}]
+    assert capturado["method"] == "GET"
     assert capturado["url"] == "http://rizoma.test/casos"
     assert capturado["headers"]["Authorization"] == "Bearer token-prueba"
 
 
 def test_listar_casos_falla_con_error_http(monkeypatch):
-    def get(*args, **kwargs):
+    def request(*args, **kwargs):
         return RespuestaFalsa({}, status=503)
 
-    monkeypatch.setattr(rizoma4_client.requests, "get", get)
+    monkeypatch.setattr("cliente.client.requests.request", request)
     try:
-        ClienteRizoma4().listar_casos()
+        ClienteRizoma4(base_url="http://rizoma.test").listar_casos()
     except Rizoma4Error:
         pass
     else:
@@ -51,16 +53,19 @@ def test_listar_casos_falla_con_error_http(monkeypatch):
 def test_subida_directa_cas_usa_contrato_de_conta(monkeypatch):
     capturado = {}
 
-    def post(url, headers, data, files, timeout):
-        capturado.update(url=url, data=data, files=files, headers=headers)
+    def request(method, url, headers=None, timeout=None, **kwargs):
+        capturado.update(
+            method=method, url=url, headers=headers, timeout=timeout, **kwargs
+        )
         return RespuestaFalsa({"hash_cas": "a" * 64})
 
-    monkeypatch.setattr(rizoma4_client.requests, "post", post)
+    monkeypatch.setattr("cliente.client.requests.request", request)
     cliente = ClienteRizoma4(base_url="http://rizoma.test")
-    resultado = cliente.guardar_documento(
-        empresa_id="EMPRESA_1", contenido=b"documento", nombre="factura.pdf",
+    resultado = cliente.subir_directo_cas(
+        contenido=b"documento", nombre="factura.pdf", empresa_id="EMPRESA_1",
     )
     assert resultado["hash_cas"] == "a" * 64
+    assert capturado["method"] == "POST"
     assert capturado["url"] == "http://rizoma.test/cas/subir"
     assert capturado["data"] == {"empresa_id": "EMPRESA_1", "nombre": "factura.pdf"}
     assert "contenido" in capturado["files"]

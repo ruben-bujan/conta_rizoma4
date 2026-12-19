@@ -106,8 +106,8 @@ class GestorSeguridadOperativa:
     - Rate limiting por IP y endpoint
     - Eventos de seguridad (ledger inmutable)
 
-    No persiste en base de datos; es responsabilidad del despliegue
-    productivo volcar los eventos a un ledger duradero.
+    Persiste en PostgreSQL (migraciones 025 y 028) y mantiene una caché en
+    memoria como respaldo cuando la base de datos no está disponible.
     """
 
     def __init__(self) -> None:
@@ -338,6 +338,42 @@ class GestorSeguridadOperativa:
 
         Retorna True si se permite, False si excede el límite.
         """
+        ventana_inicio = int(ahora_ts // ventana_seg) * ventana_seg
+        conn = self._pg_conn()
+        if conn is not None:
+            try:
+                with conn.cursor() as cur:
+                    cur.execute(
+                        """
+                        INSERT INTO seguridad_rate_limit
+                            (ip, endpoint, ventana_inicio, contador, actualizado_en)
+                        VALUES (%s, %s, to_timestamp(%s), 1, NOW())
+                        ON CONFLICT (ip, endpoint, ventana_inicio)
+                        DO UPDATE SET
+                            contador = seguridad_rate_limit.contador + 1,
+                            actualizado_en = NOW()
+                        RETURNING contador
+                        """,
+                        (ip, endpoint, ventana_inicio),
+                    )
+                    fila = cur.fetchone()
+                    contador = fila[0] if fila else 1
+                    cur.execute(
+                        "DELETE FROM seguridad_rate_limit "
+                        "WHERE ventana_inicio < to_timestamp(%s) - interval '1 day'",
+                        (ventana_inicio,),
+                    )
+                conn.commit()
+                return contador <= max_peticiones
+            except Exception:
+                try:
+                    conn.rollback()
+                except Exception:
+                    pass
+            finally:
+                conn.close()
+
+        # Respaldo en memoria si PostgreSQL no está disponible.
         clave = (ip, endpoint)
         with self._lock:
             if clave not in self._rate_limit:

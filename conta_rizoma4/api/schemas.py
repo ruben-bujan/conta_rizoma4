@@ -42,6 +42,7 @@ class AsientoOut(BaseModel):
     # fue visado y habilitado para ser proporcionado a rizoma4 u otras apps.
     firma_hex: Optional[str] = None
     operario_visador: Optional[str] = None
+    rol_operario: Optional[str] = None
 
 
 from pydantic import BaseModel, Field, field_validator

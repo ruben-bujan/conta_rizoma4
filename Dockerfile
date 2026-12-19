@@ -18,6 +18,7 @@ WORKDIR /app
 COPY pyproject.toml README.md /app/
 COPY rizoma4 /app/rizoma4
 COPY conta_rizoma4 /app/conta_rizoma4
+COPY gobernanza /app/gobernanza
 COPY scripts /app/scripts
 COPY migrations /app/migrations
 COPY tests/testdata /app/tests/testdata

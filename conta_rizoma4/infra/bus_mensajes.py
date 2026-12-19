@@ -170,7 +170,8 @@ def consumir_eventos(
     conexion = _conexion()
     try:
         canal = conexion.channel()
-        canal.queue_declare(queue=cola, durable=True)
+        if not usar_dlq:
+            canal.queue_declare(queue=cola, durable=True)
         canal.basic_qos(prefetch_count=prefetch)
 
         def _on_message(ch, method, properties, body):

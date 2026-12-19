@@ -1,0 +1,81 @@
+name: tests
+
+on:
+  push:
+    branches: [main, master]
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:15
+        env:
+          POSTGRES_USER: postgres
+          POSTGRES_PASSWORD: postgres
+          POSTGRES_DB: conta_rizoma4
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U postgres -d conta_rizoma4"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 10
+    steps:
+      - name: Descargar conta-rizoma4
+        uses: actions/checkout@v4
+        with:
+          path: conta-rizoma4
+
+      - name: Descargar rizoma4 (dependencia parsers)
+        uses: actions/checkout@v4
+        with:
+          repository: ruben-bujan/rizoma4
+          path: rizoma4
+
+      - name: Instalar cliente PostgreSQL
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends postgresql-client
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Instalar dependencias
+        working-directory: conta-rizoma4
+        run: |
+          python -m pip install --upgrade pip
+          python - <<'PY'
+          import subprocess, sys, tomllib
+          datos = tomllib.load(open("pyproject.toml", "rb"))
+          reqs = [r for r in datos["project"]["dependencies"] if not r.startswith("rizoma4")]
+          subprocess.check_call([sys.executable, "-m", "pip", "install", "--no-cache-dir", *reqs, "psycopg2-binary", "pytest>=9.0"])
+          PY
+
+      - name: Preparar esquema canónico y migraciones
+        working-directory: conta-rizoma4
+        env:
+          CONTA_PG_URL: postgresql://postgres:postgres@127.0.0.1:5432/conta_rizoma4
+          CONTA_PG_HOST: 127.0.0.1
+          CONTA_PG_PORT: "5432"
+          CONTA_PG_DB: conta_rizoma4
+          CONTA_PG_USER: postgres
+          CONTA_PG_PASSWORD: postgres
+        run: |
+          bash scripts/aplicar_ddl_canonico.sh "$CONTA_PG_URL"
+          python scripts/migrate.py
+
+      - name: Ejecutar tests
+        working-directory: conta-rizoma4
+        env:
+          CONTA_PG_URL: postgresql://postgres:postgres@127.0.0.1:5432/conta_rizoma4
+          CONTA_PG_HOST: 127.0.0.1
+          CONTA_PG_PORT: "5432"
+          CONTA_PG_DB: conta_rizoma4
+          CONTA_PG_USER: postgres
+          CONTA_PG_PASSWORD: postgres
+          PYTHONPATH: ${{ github.workspace }}/rizoma4:${{ github.workspace }}/conta-rizoma4
+        run: pytest tests -q --no-header

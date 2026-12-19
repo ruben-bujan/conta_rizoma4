@@ -49,25 +49,29 @@ class ContadorMetricas:
 metricas = ContadorMetricas()
 
 
+def exponer_prometheus() -> str:
+    """Devuelve las métricas en formato de texto Prometheus."""
+    valores = metricas.obtener_todos()
+    lineas = [
+        "# HELP outbox_publicados_total Total de eventos publicados",
+        "# TYPE outbox_publicados_total counter",
+        f"outbox_publicados_total {valores.get('publicados', 0)}",
+        "# HELP outbox_errores_total Total de errores de publicación",
+        "# TYPE outbox_errores_total counter",
+        f"outbox_errores_total {valores.get('errores', 0)}",
+        "# HELP outbox_lotes_total Total de lotes procesados",
+        "# TYPE outbox_lotes_total counter",
+        f"outbox_lotes_total {valores.get('lotes', 0)}",
+    ]
+    return "\n".join(lineas) + "\n"
+
+
 class MetricsHandler(http.server.BaseHTTPRequestHandler):
     """Handler HTTP que expone /metrics en formato Prometheus."""
 
     def do_GET(self) -> None:
         if self.path == "/metrics":
-            valores = metricas.obtener_todos()
-            lineas = [
-                "# HELP outbox_publicados_total Total de eventos publicados",
-                "# TYPE outbox_publicados_total counter",
-                f"outbox_publicados_total {valores.get('publicados', 0)}",
-                "# HELP outbox_errores_total Total de errores de publicación",
-                "# TYPE outbox_errores_total counter",
-                f"outbox_errores_total {valores.get('errores', 0)}",
-                "# HELP outbox_lotes_total Total de lotes procesados",
-                "# TYPE outbox_lotes_total counter",
-                f"outbox_lotes_total {valores.get('lotes', 0)}",
-                "",
-            ]
-            cuerpo = "\n".join(lineas).encode("utf-8")
+            cuerpo = exponer_prometheus().encode("utf-8")
             self.send_response(200)
             self.send_header("Content-Type", "text/plain; version=0.0.4; charset=utf-8")
             self.send_header("Content-Length", str(len(cuerpo)))

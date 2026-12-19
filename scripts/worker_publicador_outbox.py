@@ -156,35 +156,34 @@ def procesar_lote(conn):
     global _ultimo_heartbeat
 
     eventos = leer_eventos_no_procesados(conn)
-    if not eventos:
-        return 0, 0
-
     publicados = 0
     errores = 0
-    for evento in eventos:
-        exito, error = publicar_en_rizoma4(evento)
-        marcar_procesado(conn, evento["id"], exito, error)
-        if exito:
-            publicados += 1
-            metricas.incrementar("publicados")
-            logger.debug(
-                "Evento publicado a rizoma4: id=%s agregado=%s:%s tipo=%s",
-                evento["idempotency_key"],
-                evento["agregado_tipo"],
-                evento["agregado_id"],
-            )
-        else:
-            errores += 1
-            metricas.incrementar("errores")
-            logger.warning(
-                "Error publicando evento %s (intento %d/%d): %s",
-                evento["idempotency_key"],
-                evento["intentos"] + 1,
-                MAX_INTENTOS,
-                error,
-            )
 
-    metricas.incrementar("lotes")
+    if eventos:
+        for evento in eventos:
+            exito, error = publicar_en_rizoma4(evento)
+            marcar_procesado(conn, evento["id"], exito, error)
+            if exito:
+                publicados += 1
+                metricas.incrementar("publicados")
+                logger.debug(
+                    "Evento publicado a rizoma4: id=%s agregado=%s:%s tipo=%s",
+                    evento["idempotency_key"], evento["agregado_tipo"], evento["agregado_id"],
+                )
+            else:
+                errores += 1
+                metricas.incrementar("errores")
+                logger.warning(
+                    "Error publicando evento %s (intento %d/%d): %s",
+                    evento["idempotency_key"],
+                    evento["intentos"] + 1,
+                    MAX_INTENTOS,
+                    error,
+                )
+        metricas.incrementar("lotes")
+
+    # El latido refleja que el ciclo del worker sigue vivo aunque no haya
+    # eventos pendientes en el outbox.
     ahora = time.time()
     if ahora - _ultimo_heartbeat > 30:
         escribir_heartbeat()

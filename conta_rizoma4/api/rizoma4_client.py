@@ -46,7 +46,7 @@ class ClienteRizoma4(_Rizoma4Client):
 
     def __init__(
         self,
-        base_url: str = "http://localhost:8001",
+        base_url: Optional[str] = None,
         token: Optional[str] = None,
         timeout: float = 15.0,
     ):

@@ -1,6 +1,5 @@
-# config/empresas.yaml.example
-# Copia a config/empresas.yaml y adapta.
-# El fichero real NO se versiona (está en .gitignore).
+# config/empresas.yaml
+# Configuración real de empresas (no versionado; está en .gitignore).
 # Cambios: editar + reiniciar servicio. No hay endpoint para editarlo.
 
 version: 1
@@ -25,23 +24,12 @@ marcos_contables:
 
 # Empresas del grupo
 empresas:
-  - empresa_id: "default"
-    nombre: "Empresa por defecto (demo)"
+  - empresa_id: "CFBG"
+    nombre: "CORPORACIÓN FAMILIAR BUJÁN GONZÁLEZ"
     moneda_funcional: EUR
     marco_contable: PGC_ES
     pais: ES
-    grupo: "JV_VECTOR"
-    participacion_matriz: 100.0
-    ejercicio_fiscal:
-      inicio: "01-01"
-      fin: "12-31"
-
-  - empresa_id: "matriz_jv"
-    nombre: "JV-VECTOR Matriz SL"
-    moneda_funcional: EUR
-    marco_contable: PGC_ES
-    pais: ES
-    grupo: "JV_VECTOR"
+    grupo: "CFBG"
     participacion_matriz: 100.0
     ejercicio_fiscal:
       inicio: "01-01"

@@ -462,7 +462,18 @@ def rizomizar(
                  target_empresa, indice),
             )
         conn.commit()
-    return {"ok": True, "estado": "RIZOMIZADO" if entrada.ok else "EN_CUARENTENA"}
+    caso_id = None
+    try:
+        activos = RepositorioCasoRizoma4().listar(target_empresa, solo_activos=True)
+        if activos:
+            caso_id = activos[0].get("caso_id")
+    except Exception:
+        caso_id = None
+    return {
+        "ok": True,
+        "estado": "RIZOMIZADO" if entrada.ok else "EN_CUARENTENA",
+        "caso_id": caso_id,
+    }
 
 
 class RevertirIn(BaseModel):

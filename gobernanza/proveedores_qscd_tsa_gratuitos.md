@@ -63,6 +63,6 @@ No hay proveedor gratuito de QSCD. Requiere hardware criptográfico certificado 
 
 ## Archivos relacionados
 
-- `attestia/` — API de firma actual (RSA-PSS + SHA-256, sin TSA ni QSCD).
+- `attestia/` — API de firma actual (RSA-PSS + SHA-256). Desde el 19/12/2026 integra sello de tiempo RFC 3161 con ACCV (`attestia/integracion/tsa.py`, variable `ATTESTIA_TSA_URL`); sigue sin QSCD y la firma no se declara cualificada.
 - `conta-rizoma4/gobernanza/acta_aprobacion_matriz_competencias.md` — matriz de competencias aprobada (para validar quién firma antes de delegar en attestia).
 - `PLAN_CIERRE_BRECHAS.md` — carencia A pendiente (comercial).

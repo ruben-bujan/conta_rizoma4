@@ -22,7 +22,9 @@ from conta_rizoma4.dominio.casos_uso.cierre import (
 )
 
 
-AHORA = datetime.now()
+# Fecha futura para evitar que la validación de fechas regresivas falle si
+# la colección de la suite tarda más de 2 segundos en llegar a este módulo.
+AHORA = datetime.now() + timedelta(days=1)
 INICIO = AHORA
 FIN = AHORA + timedelta(days=365)
 CIERRE_REGISTRADO = AHORA + timedelta(days=730)

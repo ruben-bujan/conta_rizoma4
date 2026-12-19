@@ -5,7 +5,7 @@ Expone los endpoints que rizoma4 (o cualquier cliente) necesita para
 leer/escribir asientos y verificar la cadena hash.
 
 Arranque:
-    uvicorn conta_rizoma4.api.main:app --port 8001
+    uvicorn conta_rizoma4.api.main:app --port 8004
 
 Endpoints:
     GET  /health                        — health check
@@ -22,8 +22,11 @@ import os
 from datetime import datetime, timezone
 
 from fastapi import FastAPI
+from fastapi.responses import PlainTextResponse
 from fastapi.staticfiles import StaticFiles
 from fastapi.middleware.cors import CORSMiddleware
+
+from ..infra.prometheus_metrics import exponer_prometheus
 
 from ..config import get_config
 from ..dominio.servicios.seguridad_operativa import (
@@ -153,6 +156,12 @@ def health() -> dict:
         "moneda_grupo": cfg.moneda_grupo,
         "marco_default": cfg.marco_contable_default,
     }
+
+
+@app.get("/metrics", response_class=PlainTextResponse)
+def metrics() -> str:
+    """Métricas en formato Prometheus para el scrape de monitoring."""
+    return exponer_prometheus() + "conta_rizoma4_up 1\n"
 
 
 # ── Endpoints de seguridad operativa (ítem 5 carencia D) ──────────────

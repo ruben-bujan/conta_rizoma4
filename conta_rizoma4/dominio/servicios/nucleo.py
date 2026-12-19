@@ -260,15 +260,6 @@ class NucleoEpistemicoContable:
                             self.hechos[hecho_id] = hecho
         except Exception as e:
             print(f"Advertencia: No se pudo cargar desde PostgreSQL: {e}")
-        if not isinstance(timestamp, datetime):
-            raise ErrorDominio("El evento requiere fecha y hora de registro")
-        if not self.eventos:
-            return
-        anterior = self.eventos[-1].timestamp
-        if (timestamp.tzinfo is None) != (anterior.tzinfo is None):
-            raise ErrorDominio("No se pueden mezclar fechas con y sin zona horaria en el ledger")
-        if timestamp < anterior:
-            raise ErrorDominio("No se permite registrar un evento con fecha anterior al último evento")
 
     def _ejercicio_para(self, entidad_id: str | None, momento: datetime) -> str | None:
         if entidad_id is None:

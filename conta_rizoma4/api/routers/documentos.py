@@ -4,7 +4,7 @@ from __future__ import annotations
 
 from typing import Optional
 
-from fastapi import APIRouter, Depends, File, Form, HTTPException, UploadFile
+from fastapi import APIRouter, Depends, File, Form, HTTPException, Query, UploadFile
 
 from ...custodia.repositorios import RepositorioDocumento
 from ...custodia.repositorios import RepositorioObra
@@ -37,9 +37,10 @@ async def subir(
             raise HTTPException(status_code=404, detail="Obra no encontrada para esta empresa")
     # 1. Subir al CAS de rizoma4
     try:
-        res = ClienteRizoma4().guardar_documento(
-            empresa_id=empresa_id, contenido=contenido,
+        res = ClienteRizoma4().subir_directo_cas(
+            contenido=contenido,
             nombre=fichero.filename or "",
+            empresa_id=empresa_id,
         )
     except Rizoma4Error as e:
         raise HTTPException(status_code=503, detail=f"CAS no disponible: {e}")
@@ -57,4 +58,23 @@ async def subir(
         tamano_bytes=len(contenido),
         subido_por=str(usuario.get("sub") or usuario.get("usuario_id")),
     )
+    return doc
+
+
+@router.get("/{hash_cas}")
+def consultar(
+    hash_cas: str,
+    empresa_id: Optional[str] = Query(None),
+    usuario: dict = Depends(requerir_usuario),
+):
+    target_empresa = (
+        empresa_id
+        if usuario.get("rol") == "admin" and empresa_id
+        else usuario.get("empresa_id")
+    )
+    if not target_empresa:
+        raise HTTPException(status_code=403, detail="Usuario sin empresa asociada en el token")
+    doc = RepositorioDocumento().obtener_por_hash(target_empresa, hash_cas)
+    if doc is None:
+        raise HTTPException(status_code=404, detail="Documento no encontrado")
     return doc

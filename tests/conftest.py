@@ -3,10 +3,65 @@
 from __future__ import annotations
 
 import os
+from pathlib import Path
 
 import pytest
 
 os.environ.setdefault("CONTA_PG_URL", "postgresql://test:test@localhost:5432/test")
+
+_MODULOS_CON_NUCLEO = frozenset({
+    "tests/test_casos_uso_cierre.py",
+    "tests/test_casos_uso_rectificaciones.py",
+    "tests/test_cierre_ciclo_construccion.py",
+    "tests/test_dominios_economicos_iae.py",
+    "tests/test_dominios_no_economicos.py",
+    "tests/test_escenarios_dominio.py",
+    "tests/test_migracion_integrada.py",
+    "tests/test_nucleo_dominio.py",
+    "tests/test_programacion_rizomatica.py",
+    "tests/test_repositorio_dominio_memoria.py",
+})
+
+_TABLAS_NUCLEO = (
+    "entidades_contables",
+    "actores",
+    "hechos_economicos",
+    "representaciones_contables",
+    "lineas_asiento",
+    "autorizaciones",
+)
+
+
+def _limpiar_tablas_nucleo() -> None:
+    """El núcleo persiste en PostgreSQL; cada test debe partir de tablas vacías."""
+    url = os.environ.get("CONTA_PG_URL")
+    if not url:
+        return
+    try:
+        import psycopg
+
+        with psycopg.connect(url) as conn, conn.cursor() as cur:
+            cur.execute(
+                "TRUNCATE TABLE " + ", ".join(_TABLAS_NUCLEO) + " RESTART IDENTITY"
+            )
+            conn.commit()
+    except Exception:
+        pass
+
+
+@pytest.fixture(autouse=True)
+def _aislar_nucleo_postgres(request):
+    ruta = Path(str(request.node.path)).resolve()
+    raiz = Path(str(request.config.rootpath)).resolve()
+    try:
+        relativa = ruta.relative_to(raiz).as_posix()
+    except ValueError:
+        relativa = ""
+    if relativa in _MODULOS_CON_NUCLEO:
+        _limpiar_tablas_nucleo()
+    yield
+    if relativa in _MODULOS_CON_NUCLEO:
+        _limpiar_tablas_nucleo()
 
 _MODULOS_CON_POSTGRES = frozenset({
     "tests/test_acto_economico.py",

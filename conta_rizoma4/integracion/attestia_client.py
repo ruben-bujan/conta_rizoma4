@@ -3,6 +3,9 @@
 from __future__ import annotations
 
 import os
+import time
+
+import jwt
 import requests
 
 from gobernanza.validacion_competencia import (
@@ -13,15 +16,38 @@ from gobernanza.validacion_competencia import (
 ATTESTIA_URL = os.environ.get("ATTESTIA_URL", "http://localhost:8002")
 
 
+def _service_token() -> str:
+    """Token de servicio para attestia (mismo SUITE_JWT_SECRET)."""
+    secret = os.environ.get("SUITE_JWT_SECRET") or os.environ.get("CONTA_JWT_SECRET")
+    if not secret:
+        return ""
+    now = int(time.time())
+    payload = {
+        "sub": "servicio-conta-rizoma4",
+        "actor_id": "servicio-conta-rizoma4",
+        "rol": "servicio",
+        "empresa_id": "suite",
+        "iat": now,
+        "exp": now + 300,
+    }
+    return jwt.encode(payload, secret, algorithm="HS256")
+
+
 class AttestiaClient:
     def __init__(self, base_url: str = ATTESTIA_URL):
         self.base = base_url.rstrip("/")
 
+    def _headers(self) -> dict:
+        token = _service_token()
+        return {"Authorization": f"Bearer {token}"} if token else {}
+
     def generar_claves(self):
-        return requests.post(f"{self.base}/claves").json()
+        return requests.post(f"{self.base}/claves", headers=self._headers()).json()
 
     def firmar(self, datos: str):
-        return requests.post(f"{self.base}/firmar", json={"datos": datos}).json()
+        return requests.post(
+            f"{self.base}/firmar", json={"datos": datos}, headers=self._headers()
+        ).json()
 
     def firmar_con_competencia(
         self,
@@ -44,4 +70,5 @@ class AttestiaClient:
         return requests.post(
             f"{self.base}/verificar",
             json={"datos": datos, "firma_hex": firma_hex},
+            headers=self._headers(),
         ).json()

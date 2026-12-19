@@ -48,10 +48,17 @@ class RepositorioAsiento:
         with self._conn() as conn:
             with conn.cursor() as cur:
                 cur.execute(
-                    "SELECT indice, caso_id, documento_ref, fecha, concepto, hash_previo, hash, "
-                    "operario_visador, firma_hex, metadatos "
-                    "FROM asiento_contable "
-                    "WHERE empresa_id = %s AND indice = %s",
+                    "SELECT a.indice, a.caso_id, a.documento_ref, a.fecha, a.concepto, "
+                    "a.hash_previo, a.hash, a.operario_visador, a.firma_hex, a.metadatos, "
+                    "CASE u.rol "
+                    "WHEN 'visador' THEN 'JEFE_CONTABILIDAD' "
+                    "WHEN 'aprobador' THEN 'SUBDIRECTOR' "
+                    "WHEN 'admin' THEN 'ADMIN' "
+                    "WHEN 'aux_obra' THEN 'AUXILIAR' "
+                    "ELSE u.rol END AS rol_operario "
+                    "FROM asiento_contable a "
+                    "LEFT JOIN usuarios u ON u.usuario_id = a.operario_visador "
+                    "WHERE a.empresa_id = %s AND a.indice = %s",
                     (self._empresa_id, indice),
                 )
                 cab = cur.fetchone()
